@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#09090B" />
+  <g opacity="0.18" stroke="#323747" stroke-width="1">
+    <path d="M0 126H1200M0 252H1200M0 378H1200M0 504H1200" />
+    <path d="M150 0V630M300 0V630M450 0V630M600 0V630M750 0V630M900 0V630M1050 0V630" />
+  </g>
+  <rect x="72" y="72" width="1056" height="486" rx="20" fill="#111216" stroke="#232631" stroke-width="2" />
+  <circle cx="960" cy="230" r="110" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" />
+  <circle cx="960" cy="230" r="64" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.5" />
+  <circle cx="960" cy="230" r="9" fill="#38BDF8" />
+  <circle cx="885" cy="175" r="5" fill="#F4F5F7" />
+  <circle cx="1040" cy="195" r="5" fill="#F4F5F7" />
+  <circle cx="920" cy="310" r="5" fill="#10B981" />
+  <path d="M885 175L960 230L1040 195M960 230L920 310" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1.5" />
+  <rect x="128" y="138" width="248" height="34" rx="17" fill="#171920" stroke="#232631" />
+  <circle cx="150" cy="155" r="5" fill="#38BDF8" />
+  <text x="166" y="160" fill="#A1A8B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="14">ISAR LOIOLA // PORTFÓLIO</text>
+  <text x="128" y="254" fill="#F4F5F7" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="64" font-weight="700">Isar Loiola</text>
+  <text x="128" y="308" fill="#38BDF8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="28" font-weight="500">Desenvolvedor de Sistemas e Soluções Tecnológicas</text>
+  <text x="128" y="388" fill="#A1A8B8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24">“Não desenvolvo apenas aplicações. Transformo problemas reais</text>
+  <text x="128" y="422" fill="#A1A8B8" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="24">em soluções tecnológicas.”</text>
+  <text x="128" y="502" fill="#707789" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">SISTEMAS CORPORATIVOS · AUTOMAÇÃO · ARQUITETURA DE SOFTWARE · LABORATÓRIO</text>
+</svg>

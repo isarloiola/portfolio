@@ -1,0 +1,17 @@
+# Dependências e builds
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# Ambiente local
+.env
+.env*.local
+
+# TypeScript e logs
+*.tsbuildinfo
+next-env.d.ts
+npm-debug.log*
+.DS_Store
+Thumbs.db

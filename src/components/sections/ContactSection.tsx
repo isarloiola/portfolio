@@ -45,7 +45,7 @@ export function ContactSection() {
         />
 
         <div className="grid gap-8 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-5">
+          <div className="min-w-0 space-y-5 lg:col-span-5">
             <Reveal>
               <TiltCard3D tone="emerald" className="border-status-live/40 p-6">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-status-live">
@@ -89,13 +89,13 @@ export function ContactSection() {
                       }
                       className="group/ch flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-surface-elevated/50 p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent/50"
                     >
-                      <div className="flex items-center gap-3">
+                      <div className="flex min-w-0 items-center gap-3">
                         <ChannelIcon id={channel.id} />
-                        <div>
+                        <div className="min-w-0">
                           <p className="text-xs text-foreground-muted">
                             {channel.label}
                           </p>
-                          <p className="text-sm font-medium text-foreground">
+                          <p className="break-all text-sm font-medium text-foreground">
                             {channel.displayValue}
                           </p>
                         </div>
@@ -111,7 +111,7 @@ export function ContactSection() {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="min-w-0 lg:col-span-7">
             <Reveal delay={0.1}>
               <ContactForm />
             </Reveal>

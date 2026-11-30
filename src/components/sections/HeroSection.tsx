@@ -47,7 +47,7 @@ export function HeroSection() {
 
       <div className="relative mx-auto max-w-6xl px-4 pt-12 pb-16 sm:px-6 sm:pt-18 sm:pb-20 lg:px-8 lg:pt-22">
         <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-6 lg:col-span-7">
+          <div className="min-w-0 space-y-6 lg:col-span-7">
             <Reveal>
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/90 px-3.5 py-1.5 text-xs text-foreground-secondary">
                 <LiveDot color="live" />
@@ -138,7 +138,7 @@ export function HeroSection() {
             </Reveal>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="min-w-0 lg:col-span-5">
             <Reveal delay={0.12}>
               <TiltCard3D tone="accent" className="bg-surface/95 p-5 shadow-sm backdrop-blur-xs sm:p-6">
                 <div className="flex items-center gap-4 border-b border-border/80 pb-4">

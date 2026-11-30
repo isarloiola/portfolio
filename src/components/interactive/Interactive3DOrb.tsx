@@ -121,7 +121,7 @@ export function Interactive3DOrb() {
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
-      canvas.style.width = `${width}px`;
+      canvas.style.width = "100%";
       canvas.style.height = `${height}px`;
     };
 
@@ -260,7 +260,7 @@ export function Interactive3DOrb() {
   return (
     <div
       ref={containerRef}
-      className="relative overflow-hidden rounded-xl border border-border/80 bg-canvas/75"
+      className="relative min-w-0 max-w-full overflow-hidden rounded-xl border border-border/80 bg-canvas/75"
     >
       <canvas
         ref={canvasRef}

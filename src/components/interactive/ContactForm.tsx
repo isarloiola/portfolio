@@ -163,7 +163,7 @@ export function ContactForm() {
   ].filter(Boolean).length;
 
   return (
-    <div className="rounded-2xl border border-border bg-surface p-5 sm:p-7">
+    <div className="min-w-0 max-w-full overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:p-7">
       <div className="mb-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="font-display text-lg font-semibold text-foreground">
@@ -413,7 +413,7 @@ export function ContactForm() {
             </Button>
           </div>
 
-          <pre className="max-h-40 overflow-auto rounded-lg border border-border bg-canvas p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-foreground-secondary">
+          <pre className="max-h-40 w-full max-w-full overflow-auto rounded-lg border border-border bg-canvas p-3 font-sans text-xs leading-relaxed break-words whitespace-pre-wrap text-foreground-secondary">
             {outcome.messagePreview}
           </pre>
         </div>

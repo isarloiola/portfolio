@@ -174,8 +174,8 @@ export function HokageApiPlayground() {
   };
 
   return (
-    <div className="flex h-full flex-col justify-between space-y-5 rounded-2xl border border-border bg-surface p-5 sm:p-6">
-      <div className="space-y-4">
+    <div className="flex h-full min-w-0 max-w-full flex-col justify-between space-y-5 overflow-hidden rounded-2xl border border-border bg-surface p-5 sm:p-6">
+      <div className="min-w-0 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] text-foreground-secondary">
             <LiveDot color="live" />
@@ -217,10 +217,10 @@ export function HokageApiPlayground() {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.16 }}
-              className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
+              className="min-w-0 space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <code className="font-mono text-[11px] text-accent">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <code className="break-all font-mono text-[11px] text-accent">
                   GET /v1/passaportes?u=hokage22b&amp;include_avatar=false
                 </code>
                 <button
@@ -255,7 +255,7 @@ export function HokageApiPlayground() {
                       </span>
                     ) : null}
                   </div>
-                  <pre className="max-h-40 overflow-auto rounded-lg border border-border bg-surface p-3 font-mono text-[11px] leading-relaxed text-foreground-secondary">
+                  <pre className="max-h-40 w-full max-w-full overflow-auto rounded-lg border border-border bg-surface p-3 font-mono text-[11px] leading-relaxed text-foreground-secondary">
                     {passportJson}
                   </pre>
                 </div>
@@ -276,7 +276,7 @@ export function HokageApiPlayground() {
               transition={{ duration: 0.16 }}
               className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
             >
-              <code className="block font-mono text-[11px] text-accent">
+              <code className="block break-all font-mono text-[11px] text-accent">
                 GET /v1/tools/convert?amount={convertAmount}&amp;from=
                 {convertPair.split("->")[0]}&amp;to={convertPair.split("->")[1]}
               </code>
@@ -364,8 +364,8 @@ export function HokageApiPlayground() {
               transition={{ duration: 0.16 }}
               className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <code className="font-mono text-[11px] text-accent">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <code className="break-all font-mono text-[11px] text-accent">
                   POST /v1/tools/validate-wallet
                 </code>
                 <div className="flex flex-wrap gap-1.5">
@@ -395,7 +395,7 @@ export function HokageApiPlayground() {
                   type="text"
                   value={walletInput}
                   onChange={(e) => setWalletInput(e.target.value)}
-                  className="w-full rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-[11px] text-foreground focus:border-accent focus:outline-none"
+                  className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-[11px] text-foreground focus:border-accent focus:outline-none"
                 />
                 <button
                   type="button"
@@ -445,8 +445,8 @@ export function HokageApiPlayground() {
               transition={{ duration: 0.16 }}
               className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <code className="font-mono text-[11px] text-accent">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <code className="break-all font-mono text-[11px] text-accent">
                   GET /v1/badge?u=hokage22b&amp;theme={badgeTheme}
                 </code>
                 <div className="flex gap-1.5">
@@ -510,8 +510,8 @@ export function HokageApiPlayground() {
               transition={{ duration: 0.16 }}
               className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <code className="font-mono text-[11px] text-accent">
+              <div className="flex min-w-0 flex-wrap items-center justify-between gap-2">
+                <code className="break-all font-mono text-[11px] text-accent">
                   GET /v1/openapi.json
                 </code>
                 <Badge variant="accent">OpenAPI 3.1 · 13 rotas</Badge>
@@ -545,7 +545,7 @@ export function HokageApiPlayground() {
         </AnimatePresence>
       </div>
 
-      <div className="space-y-3 border-t border-border/80 pt-4">
+      <div className="min-w-0 space-y-3 border-t border-border/80 pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <AnimatedTabs
             tabs={CODE_TABS}
@@ -588,7 +588,7 @@ export function HokageApiPlayground() {
           </button>
         </div>
 
-        <pre className="overflow-x-auto rounded-xl border border-border bg-canvas p-3.5 font-mono text-[11px] leading-relaxed text-foreground-secondary">
+        <pre className="w-full max-w-full overflow-x-auto rounded-xl border border-border bg-canvas p-3.5 font-mono text-[11px] leading-relaxed text-foreground-secondary">
           <code>{CODE_SNIPPETS[codeTab]}</code>
         </pre>
 

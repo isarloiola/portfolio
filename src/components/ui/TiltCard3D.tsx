@@ -72,7 +72,7 @@ export function TiltCard3D({
   };
 
   return (
-    <div style={{ perspective: 1100 }} className="h-full">
+    <div style={{ perspective: 1100 }} className="h-full min-w-0 max-w-full">
       <motion.div
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
@@ -86,7 +86,7 @@ export function TiltCard3D({
               }
         }
         className={cn(
-          "relative h-full overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 active:scale-[0.995]",
+          "relative h-full min-w-0 overflow-hidden rounded-2xl border border-border bg-surface transition-colors duration-200 active:scale-[0.995]",
           BORDER_GLOW[tone],
           className,
         )}
@@ -98,7 +98,7 @@ export function TiltCard3D({
             style={{ background: glareBg }}
           />
         ) : null}
-        <div className="relative z-10 h-full">{children}</div>
+        <div className="relative z-10 h-full min-w-0">{children}</div>
       </motion.div>
     </div>
   );

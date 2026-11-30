@@ -314,10 +314,10 @@ export default async function ProjectDetailPage({
               Experimente ao vivo: Passaporte + API Pública
             </h2>
             <div className="grid items-stretch gap-6 lg:grid-cols-12">
-              <div className="lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <HokagePassportCard />
               </div>
-              <div className="lg:col-span-6">
+              <div className="min-w-0 lg:col-span-6">
                 <HokageApiPlayground />
               </div>
             </div>

@@ -21,7 +21,7 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
         delay,
         ease: [0.22, 1, 0.36, 1],
       }}
-      className={cn(className)}
+      className={cn("min-w-0", className)}
     >
       {children}
     </motion.div>
@@ -48,7 +48,7 @@ export function StaggerContainer({
           },
         },
       }}
-      className={cn(className)}
+      className={cn("min-w-0", className)}
     >
       {children}
     </motion.div>
@@ -75,7 +75,7 @@ export function StaggerItem({
           },
         },
       }}
-      className={cn(className)}
+      className={cn("min-w-0", className)}
     >
       {children}
     </motion.div>

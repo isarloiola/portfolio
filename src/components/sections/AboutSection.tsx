@@ -75,7 +75,7 @@ export function AboutSection() {
         />
 
         <div className="grid gap-10 lg:grid-cols-12">
-          <div className="space-y-5 lg:col-span-7">
+          <div className="min-w-0 space-y-5 lg:col-span-7">
             <Reveal>
               <div className="space-y-4 text-base leading-relaxed text-foreground-secondary">
                 {profileData.about.paragraphs.map((paragraph) => (
@@ -171,7 +171,7 @@ export function AboutSection() {
             </Reveal>
           </div>
 
-          <div className="space-y-4 lg:col-span-5">
+          <div className="min-w-0 space-y-4 lg:col-span-5">
             <Reveal delay={0.1}>
               <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
                 {profileData.about.facts.map((fact) => {

@@ -123,7 +123,9 @@ export default function RootLayout({
           </a>
           <ReadingProgress />
           <Header />
-          <main id="conteudo-principal">{children}</main>
+          <main id="conteudo-principal" className="overflow-x-clip">
+            {children}
+          </main>
           <Footer />
         </Providers>
 

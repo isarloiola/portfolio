@@ -88,7 +88,7 @@ export function LabSection() {
           <div
             role="tabpanel"
             aria-label={activeTrack.area}
-            className="lg:col-span-7"
+            className="min-w-0 lg:col-span-7"
           >
             <TiltCard3D tone="accent" className="p-6 sm:p-8">
               <AnimatePresence mode="wait" initial={false}>

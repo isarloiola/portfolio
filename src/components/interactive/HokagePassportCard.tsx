@@ -233,7 +233,7 @@ export function HokagePassportCard({
     : null;
 
   return (
-    <div className="space-y-3">
+    <div className="min-w-0 max-w-full space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <AnimatedTabs
           tabs={WIDGET_MODES}
@@ -260,7 +260,7 @@ export function HokagePassportCard({
         <label htmlFor="hokage-id-search" className="sr-only">
           Buscar Passaporte por usuário Hokage ID
         </label>
-        <div className="relative flex min-w-[180px] flex-1 items-center">
+        <div className="relative flex min-w-0 flex-1 items-center">
           <Search
             className="pointer-events-none absolute left-2.5 h-3.5 w-3.5 text-foreground-muted"
             aria-hidden="true"
@@ -299,7 +299,7 @@ export function HokagePassportCard({
         </div>
       ) : null}
 
-      <div style={{ perspective: 1100 }}>
+      <div style={{ perspective: 1100 }} className="min-w-0 max-w-full">
         <motion.div
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
@@ -548,7 +548,7 @@ export function HokagePassportCard({
                   type="button"
                   onClick={handleCopyWallet}
                   title="Copiar chave pública Pi"
-                  className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-border bg-canvas px-3 py-1.5 font-mono text-[11px] text-foreground-secondary transition-colors hover:border-amber-500/50 hover:text-foreground"
+                  className="inline-flex min-w-0 max-w-full cursor-pointer items-center gap-2 rounded-lg border border-border bg-canvas px-3 py-1.5 font-mono text-[11px] text-foreground-secondary transition-colors hover:border-amber-500/50 hover:text-foreground"
                 >
                   <Wallet className="h-3.5 w-3.5 text-amber-500" aria-hidden="true" />
                   <span>Pi: {formatShortWallet(activePassport.walletAddress)}</span>

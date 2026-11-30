@@ -18,10 +18,10 @@ export function HokageShowcaseSection() {
         />
 
         <div className="grid items-stretch gap-6 lg:grid-cols-12">
-          <Reveal className="lg:col-span-6">
+          <Reveal className="min-w-0 lg:col-span-6">
             <HokagePassportCard />
           </Reveal>
-          <Reveal delay={0.08} className="lg:col-span-6">
+          <Reveal delay={0.08} className="min-w-0 lg:col-span-6">
             <HokageApiPlayground />
           </Reveal>
         </div>

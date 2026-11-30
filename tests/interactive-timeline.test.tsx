@@ -5,7 +5,7 @@ import { InteractiveTimeline } from "@/components/interactive/InteractiveTimelin
 import { timelineEntries } from "@/data/timeline";
 
 describe("InteractiveTimeline", () => {
-  it("filters timeline entries by category and toggles expansion", async () => {
+  it("filters timeline entries by category cleanly", async () => {
     const user = userEvent.setup();
     render(<InteractiveTimeline entries={timelineEntries} />);
 
@@ -13,7 +13,7 @@ describe("InteractiveTimeline", () => {
       screen.getByText("Análise e Desenvolvimento de Sistemas"),
     ).toBeInTheDocument();
 
-    await user.click(screen.getByRole("tab", { name: "Profissional" }));
+    await user.click(screen.getByRole("tab", { name: "Experiência" }));
     expect(
       screen.queryByText("Análise e Desenvolvimento de Sistemas"),
     ).not.toBeInTheDocument();

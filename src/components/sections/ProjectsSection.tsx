@@ -11,10 +11,10 @@ type FilterValue = "todos" | ProjectCategory;
 
 const PROJECT_FILTERS: Array<{ id: FilterValue; label: string }> = [
   { id: "todos", label: "Todos" },
-  { id: "sistemas-corporativos", label: "Sistemas Corporativos" },
-  { id: "gestao-operacional", label: "Gestão Operacional" },
-  { id: "ecossistema-web3", label: "Ecossistema Web3" },
-  { id: "automacao-documental", label: "Automação Documental" },
+  { id: "sistemas-corporativos", label: "Para Empresas" },
+  { id: "automacao-documental", label: "Automação" },
+  { id: "ecossistema-digital", label: "Plataforma Digital" },
+  { id: "ferramentas-internas", label: "Produtividade Interna" },
 ];
 
 export function ProjectsSection() {
@@ -30,9 +30,9 @@ export function ProjectsSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="02"
-          eyebrow="Projetos"
-          title="Sistemas e ecossistemas em construção e operação"
-          description="Cada projeto apresenta contexto, problema real, solução proposta e estado atual com transparência — preservando confidencialidade onde aplicável e sem métricas fictícias."
+          eyebrow="Projetos reais"
+          title="Soluções que já saíram do papel"
+          description="Veja o que cada projeto resolve na prática para quem usa. Se você for recrutador ou da área técnica, basta clicar em “Ver detalhes técnicos” em qualquer card."
         />
 
         <div
@@ -50,7 +50,7 @@ export function ProjectsSection() {
                 aria-selected={selected}
                 onClick={() => setSelectedCategory(filter.id)}
                 className={cn(
-                  "cursor-pointer rounded-lg border px-3.5 py-2 font-mono text-xs transition-colors",
+                  "cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors",
                   selected
                     ? "border-accent/50 bg-accent-soft text-accent"
                     : "border-border bg-surface text-foreground-secondary hover:border-border-strong hover:text-foreground",

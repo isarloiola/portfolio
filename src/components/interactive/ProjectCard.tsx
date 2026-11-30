@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowUpRight, ChevronDown, Lock } from "lucide-react";
+import { ArrowUpRight, ChevronDown, Code2, ExternalLink, Lock } from "lucide-react";
 import Link from "next/link";
 import { useState, type MouseEvent } from "react";
 import { ProjectSchematic } from "@/components/interactive/ProjectSchematic";
 import { Badge } from "@/components/ui/Badge";
+import { GitHubIcon } from "@/components/ui/BrandIcons";
 import { cn } from "@/lib/cn";
 import { withBasePath } from "@/lib/paths";
 import type { ProjectItem } from "@/types/portfolio";
@@ -15,7 +16,7 @@ interface ProjectCardProps {
 }
 
 export function ProjectCard({ project }: ProjectCardProps) {
-  const [expanded, setExpanded] = useState(false);
+  const [techOpen, setTechOpen] = useState(false);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();
@@ -55,7 +56,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             {project.confidential ? (
               <Badge variant="confidential">
                 <Lock className="h-3 w-3" aria-hidden="true" />
-                <span>Confidencial</span>
+                <span>Privado</span>
               </Badge>
             ) : null}
             <span className="font-mono text-[11px] text-foreground-muted">
@@ -94,54 +95,80 @@ export function ProjectCard({ project }: ProjectCardProps) {
           {project.summary}
         </p>
 
-        {project.confirmedTechnologies.length > 0 ? (
-          <div className="flex flex-wrap gap-1.5">
-            {project.confirmedTechnologies.map((tech) => (
-              <Badge key={tech} variant="subtle">
-                {tech}
-              </Badge>
-            ))}
-          </div>
-        ) : (
-          <p className="font-mono text-[11px] leading-relaxed text-foreground-muted">
-            {project.technologyNote}
-          </p>
-        )}
+        <div className="rounded-xl border border-border/70 bg-surface-elevated/50 px-3.5 py-2.5 text-xs leading-relaxed text-foreground">
+          <span className="font-semibold text-accent">Na prática: </span>
+          {project.plainBenefit}
+        </div>
       </div>
 
       <div className="relative z-10 mt-5 border-t border-border/80 pt-4">
         <AnimatePresence initial={false}>
-          {expanded ? (
+          {techOpen ? (
             <motion.div
-              key="details"
+              key="tech-details"
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: "auto" }}
               exit={{ opacity: 0, height: 0 }}
               transition={{ duration: 0.2 }}
               className="mb-4 overflow-hidden"
             >
-              <div className="space-y-2.5 rounded-xl border border-border/80 bg-surface-elevated/60 p-3.5 text-xs">
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
-                    Problema abordado
-                  </span>
-                  <p className="mt-0.5 leading-relaxed text-foreground-secondary">
-                    {project.problem}
-                  </p>
-                </div>
-                <div>
-                  <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
-                    Funcionalidades-chave
-                  </span>
-                  <ul className="mt-1 space-y-1 text-foreground-secondary">
-                    {project.features.slice(0, 3).map((feature) => (
-                      <li key={feature} className="flex items-start gap-2">
-                        <span className="mt-1.5 h-1 w-1 shrink-0 rounded-full bg-accent" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+              <div className="space-y-3 rounded-xl border border-border/80 bg-surface-elevated/60 p-3.5 text-xs">
+                {project.confirmedTechnologies.length > 0 ? (
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-wider text-accent">
+                      Tecnologias utilizadas
+                    </span>
+                    <div className="mt-2 flex flex-wrap gap-1.5">
+                      {project.confirmedTechnologies.map((tech) => (
+                        <Badge key={tech} variant="subtle">
+                          {tech}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
+
+                <p className="leading-relaxed text-foreground-secondary">
+                  {project.technicalNotes || project.technologyNote}
+                </p>
+
+                {project.repoUrl || project.liveUrl || project.apiDocsUrl ? (
+                  <div className="flex flex-wrap gap-3 pt-1">
+                    {project.repoUrl ? (
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 font-mono text-[11px] text-accent hover:underline"
+                      >
+                        <GitHubIcon className="h-3.5 w-3.5" />
+                        <span>Código no GitHub</span>
+                      </a>
+                    ) : null}
+                    {project.liveUrl ? (
+                      <a
+                        href={project.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline"
+                      >
+                        <span>Acessar site</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                    {project.apiDocsUrl ? (
+                      <a
+                        href={project.apiDocsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline"
+                      >
+                        <span>API Aberta (/construir)</span>
+                        <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                      </a>
+                    ) : null}
+                  </div>
+                ) : null}
               </div>
             </motion.div>
           ) : null}
@@ -150,15 +177,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <button
             type="button"
-            onClick={() => setExpanded((prev) => !prev)}
-            aria-expanded={expanded}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md py-1 font-mono text-xs text-foreground-secondary transition-colors hover:text-foreground"
+            onClick={() => setTechOpen((prev) => !prev)}
+            aria-expanded={techOpen}
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-md py-1 text-xs font-medium text-foreground-secondary transition-colors hover:text-foreground"
           >
-            <span>{expanded ? "Ocultar resumo" : "Resumo rápido"}</span>
+            <Code2 className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+            <span>
+              {techOpen ? "Ocultar detalhes técnicos" : "Ver detalhes técnicos"}
+            </span>
             <ChevronDown
               className={cn(
                 "h-3.5 w-3.5 transition-transform duration-200",
-                expanded && "rotate-180",
+                techOpen && "rotate-180",
               )}
               aria-hidden="true"
             />
@@ -168,7 +198,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
             href={`/projetos/${project.slug}/`}
             className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:text-accent"
           >
-            <span>Ver detalhes</span>
+            <span>Ver projeto</span>
             <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
           </Link>
         </div>

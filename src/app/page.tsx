@@ -3,10 +3,10 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { HeroSection } from "@/components/sections/HeroSection";
+import { HokageShowcaseSection } from "@/components/sections/HokageShowcaseSection";
 import { LabSection } from "@/components/sections/LabSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
-import { TerminalSection } from "@/components/sections/TerminalSection";
 
 export default function HomePage() {
   return (
@@ -15,7 +15,7 @@ export default function HomePage() {
       <HeroSection />
       <AboutSection />
       <ProjectsSection />
-      <TerminalSection />
+      <HokageShowcaseSection />
       <ExperienceSection />
       <LabSection />
       <ServicesSection />

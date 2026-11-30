@@ -46,9 +46,9 @@ export function ServicesSection() {
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
           index="05"
-          eyebrow="Serviços"
-          title="Possibilidades de atuação e desenvolvimento sob medida"
-          description="Projetos avaliados de forma transparente quanto a escopo, prazo e viabilidade técnica antes de qualquer compromisso de entrega."
+          eyebrow="Como posso ajudar"
+          title="Serviços e soluções para o seu negócio"
+          description="Conversamos primeiro sobre a sua necessidade para entender o que realmente faz sentido construir — sem promessas irreais e com foco em resolver o problema."
         />
 
         <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -94,9 +94,9 @@ export function ServicesSection() {
                     <button
                       type="button"
                       onClick={() => handleSelectService(service.subjectKey)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 font-mono text-xs text-accent transition-opacity hover:opacity-80"
+                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-accent transition-opacity hover:opacity-80"
                     >
-                      <span>Solicitar avaliação de escopo</span>
+                      <span>Quero conversar sobre isso</span>
                       <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
                     </button>
                   </div>

@@ -1,6 +1,5 @@
 import {
   ArrowLeft,
-  ArrowRight,
   CheckCircle2,
   ExternalLink,
   Lock,
@@ -11,7 +10,9 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ProjectSchematic } from "@/components/interactive/ProjectSchematic";
 import { Badge } from "@/components/ui/Badge";
+import { GitHubIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { buttonVariants } from "@/components/ui/Button";
+import { DEFAULT_WHATSAPP_HREF } from "@/data/contact";
 import { getProjectBySlug, projects } from "@/data/projects";
 import { cn } from "@/lib/cn";
 import { withBasePath } from "@/lib/paths";
@@ -86,7 +87,7 @@ export default async function ProjectDetailPage({
         <nav aria-label="Navegação estrutural" className="mb-8">
           <Link
             href="/#projetos"
-            className="inline-flex items-center gap-2 font-mono text-xs text-foreground-secondary transition-colors hover:text-accent"
+            className="inline-flex items-center gap-2 text-xs font-medium text-foreground-secondary transition-colors hover:text-accent"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Voltar para projetos</span>
@@ -100,7 +101,7 @@ export default async function ProjectDetailPage({
             {project.confidential ? (
               <Badge variant="confidential">
                 <Lock className="h-3 w-3" aria-hidden="true" />
-                <span>Confidencialidade corporativa</span>
+                <span>Sistema privado</span>
               </Badge>
             ) : null}
           </div>
@@ -111,6 +112,11 @@ export default async function ProjectDetailPage({
           <p className="max-w-3xl text-base leading-relaxed text-foreground-secondary sm:text-lg">
             {project.subtitle}
           </p>
+
+          <div className="rounded-xl border border-accent/25 bg-accent-soft/60 px-4 py-3 text-sm text-foreground">
+            <strong className="font-semibold text-accent">Na prática: </strong>
+            {project.plainBenefit}
+          </div>
         </header>
 
         {project.confidential && project.confidentialityNote ? (
@@ -138,18 +144,18 @@ export default async function ProjectDetailPage({
               />
             )}
           </div>
-          <p className="font-mono text-xs text-foreground-muted">
+          <p className="text-xs text-foreground-muted">
             {project.screenshot.caption}
           </p>
         </section>
 
         <section
-          aria-label="Contexto e solução"
+          aria-label="O que o projeto resolve"
           className="mt-10 grid gap-5 md:grid-cols-3"
         >
           <div className="rounded-2xl border border-border bg-surface p-5">
             <h2 className="font-mono text-xs uppercase tracking-wider text-accent">
-              Problema
+              O problema
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-foreground-secondary">
               {project.problem}
@@ -158,7 +164,7 @@ export default async function ProjectDetailPage({
 
           <div className="rounded-2xl border border-border bg-surface p-5">
             <h2 className="font-mono text-xs uppercase tracking-wider text-accent">
-              Objetivo
+              O objetivo
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-foreground-secondary">
               {project.objective}
@@ -167,7 +173,7 @@ export default async function ProjectDetailPage({
 
           <div className="rounded-2xl border border-border bg-surface p-5">
             <h2 className="font-mono text-xs uppercase tracking-wider text-accent">
-              Solução
+              Como funciona
             </h2>
             <p className="mt-2.5 text-sm leading-relaxed text-foreground-secondary">
               {project.solution}
@@ -176,12 +182,12 @@ export default async function ProjectDetailPage({
         </section>
 
         <section
-          aria-label="Funcionalidades e tecnologia"
+          aria-label="Recursos e detalhes técnicos"
           className="mt-8 grid gap-6 lg:grid-cols-12"
         >
           <div className="rounded-2xl border border-border bg-surface p-6 lg:col-span-7">
             <h2 className="font-display text-lg font-semibold text-foreground">
-              Funcionalidades principais
+              Principais recursos
             </h2>
             <ul className="mt-4 space-y-3">
               {project.features.map((feature) => (
@@ -202,7 +208,7 @@ export default async function ProjectDetailPage({
           <div className="space-y-6 lg:col-span-5">
             <div className="rounded-2xl border border-border bg-surface p-6">
               <h2 className="font-display text-lg font-semibold text-foreground">
-                Tecnologias confirmadas
+                Detalhes técnicos
               </h2>
               {project.confirmedTechnologies.length > 0 ? (
                 <div className="mt-3 flex flex-wrap gap-2">
@@ -213,14 +219,41 @@ export default async function ProjectDetailPage({
                   ))}
                 </div>
               ) : null}
-              <p className="mt-3 text-xs leading-relaxed text-foreground-muted">
-                {project.technologyNote}
+              <p className="mt-3 text-xs leading-relaxed text-foreground-secondary">
+                {project.technicalNotes || project.technologyNote}
               </p>
+
+              {project.repoUrl || project.liveUrl || project.apiDocsUrl ? (
+                <div className="mt-4 flex flex-wrap gap-3 border-t border-border/80 pt-3">
+                  {project.repoUrl ? (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-accent hover:underline"
+                    >
+                      <GitHubIcon className="h-3.5 w-3.5" />
+                      <span>Repositório</span>
+                    </a>
+                  ) : null}
+                  {project.apiDocsUrl ? (
+                    <a
+                      href={project.apiDocsUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                    >
+                      <span>API Aberta</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ) : null}
+                </div>
+              ) : null}
             </div>
 
             <div className="rounded-2xl border border-border bg-surface p-6">
               <h2 className="font-display text-lg font-semibold text-foreground">
-                Estado atual do projeto
+                Situação atual
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
                 {project.currentState}
@@ -230,37 +263,44 @@ export default async function ProjectDetailPage({
         </section>
 
         <section
-          aria-label="Demonstração"
+          aria-label="Acessar ou conversar sobre o projeto"
           className="mt-8 flex flex-col justify-between gap-4 rounded-2xl border border-border bg-surface-elevated/70 p-6 sm:flex-row sm:items-center"
         >
           <div className="space-y-1">
             <h2 className="font-display text-lg font-semibold text-foreground">
-              Demonstração
+              Quer ver mais ou conversar sobre este projeto?
             </h2>
             <p className="max-w-2xl text-sm text-foreground-secondary">
               {project.demo.note}
             </p>
           </div>
 
-          {project.demo.url ? (
-            <a
-              href={project.demo.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={cn(buttonVariants({ variant: "primary", size: "md" }))}
-            >
-              <span>{project.demo.label}</span>
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
-            </a>
-          ) : (
-            <Link
-              href="/#contato"
-              className={cn(buttonVariants({ variant: "primary", size: "md" }))}
-            >
-              <span>{project.demo.label}</span>
-              <ArrowRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
-          )}
+          <div className="flex flex-wrap gap-2.5">
+            {project.demo.url ? (
+              <a
+                href={project.demo.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(buttonVariants({ variant: "primary", size: "md" }))}
+              >
+                <span>{project.demo.label}</span>
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </a>
+            ) : (
+              <a
+                href={DEFAULT_WHATSAPP_HREF}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={cn(
+                  buttonVariants({ variant: "primary", size: "md" }),
+                  "bg-status-live text-white hover:opacity-90",
+                )}
+              >
+                <WhatsAppIcon className="h-4 w-4" />
+                <span>Conversar no WhatsApp</span>
+              </a>
+            )}
+          </div>
         </section>
 
         <nav

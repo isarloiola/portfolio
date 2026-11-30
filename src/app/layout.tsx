@@ -87,7 +87,7 @@ export default function RootLayout({
   children: ReactNode;
 }>) {
   const sameAs = getConfiguredChannels()
-    .filter((ch) => ch.id !== "email" && ch.href)
+    .filter((ch) => (ch.id === "github" || ch.id === "website" || ch.id === "linkedin") && ch.href)
     .map((ch) => ch.href as string);
 
   const structuredData = {

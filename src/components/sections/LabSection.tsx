@@ -26,16 +26,16 @@ export function LabSection() {
     <section id="laboratorio" className="border-b border-border bg-surface/35 py-20 sm:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <SectionHeading
-          index="04"
-          eyebrow="Laboratório"
-          title="Pesquisa aplicada e experimentação tecnológica"
-          description="Espaço dedicado a testar ideias, arquiteturas e tecnologias emergentes antes de levá-las para sistemas em produção."
+          index="04.1"
+          eyebrow="Estudos e Experimentos"
+          title="O que continuo pesquisando e testando"
+          description="Áreas em que exploro novas ferramentas para criar soluções cada vez mais rápidas, simples e úteis."
         />
 
         <div className="grid gap-6 lg:grid-cols-12">
           <div
             role="tablist"
-            aria-label="Áreas do laboratório"
+            aria-label="Áreas de estudo"
             className="grid gap-2.5 sm:grid-cols-2 lg:col-span-5 lg:grid-cols-1"
           >
             {labTracks.map((track) => {
@@ -108,7 +108,7 @@ export function LabSection() {
 
               <div className="rounded-xl border border-border/80 bg-surface-elevated/60 px-4 py-3">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-foreground-muted">
-                  Foco principal
+                  Objetivo
                 </span>
                 <p className="mt-0.5 text-sm font-medium text-foreground">
                   {activeTrack.focus}
@@ -121,7 +121,7 @@ export function LabSection() {
 
               <div>
                 <p className="mb-2.5 font-mono text-xs uppercase tracking-wider text-foreground-muted">
-                  Frentes exploradas
+                  Exemplos na prática
                 </p>
                 <ul className="space-y-2">
                   {activeTrack.explorations.map((item) => (

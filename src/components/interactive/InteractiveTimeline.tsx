@@ -14,10 +14,10 @@ interface InteractiveTimelineProps {
 type FilterOption = "todos" | TimelineKind;
 
 const FILTERS: Array<{ id: FilterOption; label: string }> = [
-  { id: "todos", label: "Todos" },
-  { id: "profissional", label: "Profissional" },
-  { id: "academico", label: "Acadêmico" },
-  { id: "projetos", label: "Projetos & Pesquisa" },
+  { id: "todos", label: "Tudo" },
+  { id: "profissional", label: "Experiência" },
+  { id: "academico", label: "Formação" },
+  { id: "projetos", label: "Criações próprias" },
 ];
 
 export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {

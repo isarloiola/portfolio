@@ -2,13 +2,13 @@ import { z } from "zod";
 import type { ContactSubjectKey } from "@/types/portfolio";
 
 export const CONTACT_SUBJECT_LABELS: Record<ContactSubjectKey, string> = {
+  "sistema-personalizado": "Quero um sistema para minha empresa",
+  "automacao-processos": "Quero automatizar tarefas ou documentos",
+  "sistema-interno": "Quero um painel interno para minha equipe",
+  "site-institucional": "Quero criar um site profissional",
+  "integracao-sistemas": "Quero integrar ferramentas que já uso",
   "oportunidade-profissional": "Oportunidade profissional / Recrutamento",
-  "sistema-personalizado": "Desenvolvimento de sistema personalizado",
-  "automacao-processos": "Automação de processos e documentos",
-  "sistema-interno": "Sistema interno empresarial",
-  "site-institucional": "Site institucional",
-  "integracao-sistemas": "Integração de sistemas",
-  "demonstracao-projeto": "Apresentação técnica de projeto",
+  "demonstracao-projeto": "Quero conhecer melhor um projeto",
   outro: "Outro assunto",
 };
 
@@ -16,32 +16,32 @@ export const contactFormSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, "Informe seu nome (mínimo de 2 caracteres).")
+    .min(2, "Por favor, informe seu nome.")
     .max(100, "O nome pode ter no máximo 100 caracteres."),
   email: z
     .string()
     .trim()
-    .email("Informe um endereço de e-mail válido."),
+    .email("Informe um e-mail válido para retorno."),
   subject: z.enum([
-    "oportunidade-profissional",
     "sistema-personalizado",
     "automacao-processos",
     "sistema-interno",
     "site-institucional",
     "integracao-sistemas",
+    "oportunidade-profissional",
     "demonstracao-projeto",
     "outro",
   ]),
   organization: z
     .string()
     .trim()
-    .max(120, "Empresa ou organização pode ter no máximo 120 caracteres.")
+    .max(120, "O nome da empresa pode ter no máximo 120 caracteres.")
     .optional()
     .or(z.literal("")),
   message: z
     .string()
     .trim()
-    .min(15, "Descreva sua demanda ou mensagem com pelo menos 15 caracteres.")
+    .min(10, "Conte em poucas palavras como posso ajudar (mínimo de 10 caracteres).")
     .max(2000, "A mensagem pode ter no máximo 2000 caracteres."),
   website: z
     .string()

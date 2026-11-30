@@ -5,15 +5,15 @@ export type ProjectStatus =
 
 export type ProjectCategory =
   | "sistemas-corporativos"
-  | "gestao-operacional"
-  | "ecossistema-web3"
-  | "automacao-documental";
+  | "automacao-documental"
+  | "ecossistema-digital"
+  | "ferramentas-internas";
 
 export type SchematicVariant =
   | "entregas"
-  | "marcenaria"
+  | "autodocs"
   | "hokage"
-  | "autodocs";
+  | "cpd";
 
 export interface ProjectScreenshot {
   src: string | null;
@@ -41,12 +41,17 @@ export interface ProjectItem {
   confidential?: boolean;
   confidentialityNote?: string;
   summary: string;
+  plainBenefit: string;
   problem: string;
   objective: string;
   solution: string;
   features: string[];
   confirmedTechnologies: string[];
   technologyNote: string;
+  technicalNotes?: string;
+  repoUrl?: string | null;
+  liveUrl?: string | null;
+  apiDocsUrl?: string | null;
   currentState: string;
   screenshot: ProjectScreenshot;
   demo: ProjectDemo;
@@ -98,12 +103,12 @@ export type ServiceIconName =
   | "plug";
 
 export type ContactSubjectKey =
-  | "oportunidade-profissional"
   | "sistema-personalizado"
   | "automacao-processos"
   | "sistema-interno"
   | "site-institucional"
   | "integracao-sistemas"
+  | "oportunidade-profissional"
   | "demonstracao-projeto"
   | "outro";
 
@@ -117,7 +122,12 @@ export interface ServiceOffering {
   iconName: ServiceIconName;
 }
 
-export type ContactChannelId = "email" | "linkedin" | "github" | "whatsapp";
+export type ContactChannelId =
+  | "whatsapp"
+  | "email"
+  | "github"
+  | "website"
+  | "linkedin";
 
 export interface ContactChannel {
   id: ContactChannelId;
@@ -134,14 +144,28 @@ export interface EngineeringPrinciple {
   description: string;
 }
 
+export interface HeroHighlight {
+  title: string;
+  description: string;
+}
+
+export interface TechStackGroup {
+  group: string;
+  items: string[];
+}
+
 export interface ProfileData {
   name: string;
   monogram: string;
   role: string;
+  location: string;
+  avatarSrc: string;
   positioning: string;
   heroDescription: string;
   availabilityBanner: string;
   futureDomain: string;
+  heroHighlights: HeroHighlight[];
+  confirmedStack: TechStackGroup[];
   about: {
     lead: string;
     paragraphs: string[];
@@ -149,4 +173,29 @@ export interface ProfileData {
     interests: string[];
     principles: EngineeringPrinciple[];
   };
+}
+
+export interface HokageSocials {
+  youtubeUrl?: string;
+  twitterUrl?: string;
+  instagramUrl?: string;
+}
+
+export interface HokageProduct {
+  title: string;
+  badge: string | null;
+  link: string;
+  cta: string;
+  imageUrl: string | null;
+}
+
+export interface HokagePassportData {
+  username: string;
+  handle: string;
+  profileUrl: string;
+  levelName: string;
+  bio: string;
+  socials: HokageSocials;
+  products: HokageProduct[];
+  isLiveFromApi: boolean;
 }

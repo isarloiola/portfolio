@@ -14,7 +14,7 @@ interface MobileNavProps {
   onClose: () => void;
   sections: NavSectionItem[];
   activeId: string;
-  onNavigateTerminal: () => void;
+  onOpenDevMode: () => void;
 }
 
 export function MobileNav({
@@ -22,7 +22,7 @@ export function MobileNav({
   onClose,
   sections,
   activeId,
-  onNavigateTerminal,
+  onOpenDevMode,
 }: MobileNavProps) {
   useEffect(() => {
     if (!open) {
@@ -115,15 +115,15 @@ export function MobileNav({
 
             <div className="border-t border-border pt-4">
               <Button
-                variant="secondary"
-                className="w-full justify-center"
+                variant="ghost"
+                className="w-full justify-center text-xs"
                 onClick={() => {
                   onClose();
-                  onNavigateTerminal();
+                  onOpenDevMode();
                 }}
               >
-                <Terminal className="h-4 w-4 text-accent" aria-hidden="true" />
-                <span>Abrir terminal interativo</span>
+                <Terminal className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
+                <span>Modo Dev (terminal)</span>
               </Button>
             </div>
           </motion.nav>

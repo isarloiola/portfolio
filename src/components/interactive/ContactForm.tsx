@@ -1,18 +1,16 @@
 "use client";
 
-import {
-  Check,
-  Copy,
-  Download,
-  ExternalLink,
-  RotateCcw,
-  Send,
-} from "lucide-react";
+import { Check, Copy, Mail, Send } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
+import { WhatsAppIcon } from "@/components/ui/BrandIcons";
 import { Button } from "@/components/ui/Button";
-import { getPrimaryEmail } from "@/data/contact";
+import { getPrimaryEmail, getWhatsAppNumber } from "@/data/contact";
 import { cn } from "@/lib/cn";
-import { buildMailtoHref, formatContactBrief } from "@/lib/contact-brief";
+import {
+  buildMailtoHref,
+  buildWhatsAppHref,
+  formatContactBrief,
+} from "@/lib/contact-brief";
 import {
   CONTACT_SUBJECT_LABELS,
   contactFormSchema,
@@ -24,15 +22,16 @@ import type { ContactSubjectKey } from "@/types/portfolio";
 type FieldErrors = Partial<Record<keyof ContactFormValues, string>>;
 
 interface SubmissionOutcome {
-  mode: "endpoint-sent" | "mailto-ready" | "static-brief";
-  briefText: string;
-  mailtoHref?: string;
+  mode: "endpoint-sent" | "direct-ready";
+  messagePreview: string;
+  whatsappHref: string;
+  mailtoHref: string | null;
 }
 
 const INITIAL_VALUES: ContactFormValues = {
   name: "",
   email: "",
-  subject: "oportunidade-profissional",
+  subject: "sistema-personalizado",
   organization: "",
   message: "",
   website: "",
@@ -88,7 +87,10 @@ export function ContactForm() {
     }
 
     const validData = parsed.data;
-    const briefText = formatContactBrief(validData);
+    const messagePreview = formatContactBrief(validData);
+    const primaryEmail = getPrimaryEmail();
+    const whatsappHref = buildWhatsAppHref(getWhatsAppNumber(), validData);
+    const mailtoHref = primaryEmail ? buildMailtoHref(primaryEmail, validData) : null;
 
     if (CONTACT_ENDPOINT) {
       setIsSubmitting(true);
@@ -114,19 +116,19 @@ export function ContactForm() {
 
         setOutcome({
           mode: "endpoint-sent",
-          briefText,
+          messagePreview,
+          whatsappHref,
+          mailtoHref,
         });
       } catch {
         setSubmitError(
-          "Não foi possível concluir o envio remoto agora. Você ainda pode copiar ou baixar o briefing estruturado abaixo.",
+          "Não foi possível enviar automaticamente agora. Você pode enviar com 1 clique pelo WhatsApp ou E-mail logo abaixo.",
         );
-        const primaryEmail = getPrimaryEmail();
         setOutcome({
-          mode: primaryEmail ? "mailto-ready" : "static-brief",
-          briefText,
-          ...(primaryEmail
-            ? { mailtoHref: buildMailtoHref(primaryEmail, validData) }
-            : {}),
+          mode: "direct-ready",
+          messagePreview,
+          whatsappHref,
+          mailtoHref,
         });
       } finally {
         setIsSubmitting(false);
@@ -134,58 +136,44 @@ export function ContactForm() {
       return;
     }
 
-    const primaryEmail = getPrimaryEmail();
-    if (primaryEmail) {
-      setOutcome({
-        mode: "mailto-ready",
-        briefText,
-        mailtoHref: buildMailtoHref(primaryEmail, validData),
-      });
-      return;
-    }
-
     setOutcome({
-      mode: "static-brief",
-      briefText,
+      mode: "direct-ready",
+      messagePreview,
+      whatsappHref,
+      mailtoHref,
     });
   };
 
-  const handleCopyBrief = async () => {
+  const handleCopyMessage = async () => {
     if (!outcome) return;
     try {
-      await navigator.clipboard.writeText(outcome.briefText);
+      await navigator.clipboard.writeText(outcome.messagePreview);
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2400);
     } catch {
-      setSubmitError("Não foi possível acessar a área de transferência do navegador.");
+      setSubmitError("Não foi possível copiar automaticamente. Selecione o texto abaixo.");
     }
-  };
-
-  const handleDownloadBrief = () => {
-    if (!outcome) return;
-    const blob = new Blob([outcome.briefText], {
-      type: "text/plain;charset=utf-8",
-    });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = "briefing-contato-isar-loiola.txt";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
-    URL.revokeObjectURL(url);
   };
 
   return (
     <div className="rounded-2xl border border-border bg-surface p-5 sm:p-7">
-      <form onSubmit={handleSubmit} noValidate className="space-y-5">
+      <div className="mb-5 space-y-1">
+        <h3 className="font-display text-lg font-semibold text-foreground">
+          Envie sua mensagem
+        </h3>
+        <p className="text-sm text-foreground-secondary">
+          Preencha os campos abaixo e escolha se prefere mandar direto pelo WhatsApp ou por e-mail.
+        </p>
+      </div>
+
+      <form onSubmit={handleSubmit} noValidate className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="space-y-1.5">
             <label
               htmlFor="contact-name"
-              className="block font-mono text-xs uppercase tracking-wider text-foreground-secondary"
+              className="block text-xs font-medium text-foreground-secondary"
             >
-              Nome *
+              Seu nome *
             </label>
             <input
               id="contact-name"
@@ -195,7 +183,7 @@ export function ContactForm() {
               onChange={(e) => updateField("name", e.target.value)}
               aria-invalid={Boolean(errors.name)}
               aria-describedby={errors.name ? "contact-name-error" : undefined}
-              placeholder="Seu nome completo"
+              placeholder="Ex: João Silva"
               className={cn(
                 "w-full rounded-lg border bg-canvas px-3.5 py-2.5 text-sm text-foreground placeholder:text-foreground-muted focus:border-accent focus:outline-none",
                 errors.name ? "border-rose-500" : "border-border",
@@ -215,9 +203,9 @@ export function ContactForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="contact-email"
-              className="block font-mono text-xs uppercase tracking-wider text-foreground-secondary"
+              className="block text-xs font-medium text-foreground-secondary"
             >
-              E-mail *
+              Seu e-mail *
             </label>
             <input
               id="contact-email"
@@ -249,9 +237,9 @@ export function ContactForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="contact-subject"
-              className="block font-mono text-xs uppercase tracking-wider text-foreground-secondary"
+              className="block text-xs font-medium text-foreground-secondary"
             >
-              Assunto *
+              Como posso ajudar? *
             </label>
             <select
               id="contact-subject"
@@ -273,9 +261,9 @@ export function ContactForm() {
           <div className="space-y-1.5">
             <label
               htmlFor="contact-organization"
-              className="block font-mono text-xs uppercase tracking-wider text-foreground-secondary"
+              className="block text-xs font-medium text-foreground-secondary"
             >
-              Empresa / Contexto
+              Empresa ou projeto (opcional)
             </label>
             <input
               id="contact-organization"
@@ -283,13 +271,13 @@ export function ContactForm() {
               type="text"
               value={values.organization ?? ""}
               onChange={(e) => updateField("organization", e.target.value)}
-              placeholder="Opcional"
+              placeholder="Nome da empresa, se houver"
               className="w-full rounded-lg border border-border bg-canvas px-3.5 py-2.5 text-sm text-foreground placeholder:text-foreground-muted focus:border-accent focus:outline-none"
             />
           </div>
         </div>
 
-        {/* Campo honeypot invisível para proteção básica contra bots */}
+        {/* Campo oculto para proteção simples contra envios automáticos */}
         <div className="hidden" aria-hidden="true">
           <label htmlFor="contact-website">Website</label>
           <input
@@ -306,19 +294,19 @@ export function ContactForm() {
         <div className="space-y-1.5">
           <label
             htmlFor="contact-message"
-            className="block font-mono text-xs uppercase tracking-wider text-foreground-secondary"
+            className="block text-xs font-medium text-foreground-secondary"
           >
-            Mensagem / Escopo *
+            Sua mensagem *
           </label>
           <textarea
             id="contact-message"
             name="message"
-            rows={5}
+            rows={4}
             value={values.message}
             onChange={(e) => updateField("message", e.target.value)}
             aria-invalid={Boolean(errors.message)}
             aria-describedby={errors.message ? "contact-message-error" : undefined}
-            placeholder="Descreva a oportunidade profissional, o problema operacional ou o projeto que deseja discutir..."
+            placeholder="Explique com suas palavras o que você precisa ou a oportunidade que deseja conversar..."
             className={cn(
               "w-full rounded-lg border bg-canvas px-3.5 py-2.5 text-sm text-foreground placeholder:text-foreground-muted focus:border-accent focus:outline-none",
               errors.message ? "border-rose-500" : "border-border",
@@ -344,30 +332,13 @@ export function ContactForm() {
           </p>
         ) : null}
 
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <Button type="submit" disabled={isSubmitting} size="lg">
+        <div className="pt-1">
+          <Button type="submit" disabled={isSubmitting} size="lg" className="w-full sm:w-auto">
             <Send className="h-4 w-4" aria-hidden="true" />
             <span>
-              {isSubmitting ? "Processando..." : "Validar e estruturar contato"}
+              {isSubmitting ? "Preparando..." : "Continuar para enviar"}
             </span>
           </Button>
-
-          {outcome ? (
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={() => {
-                setValues(INITIAL_VALUES);
-                setErrors({});
-                setOutcome(null);
-                setSubmitError(null);
-              }}
-            >
-              <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Limpar</span>
-            </Button>
-          ) : null}
         </div>
       </form>
 
@@ -378,56 +349,52 @@ export function ContactForm() {
           className="mt-6 space-y-4 rounded-xl border border-accent/35 bg-surface-elevated/80 p-4 sm:p-5"
         >
           <div className="space-y-1">
-            <p className="font-mono text-xs uppercase tracking-wider text-accent">
+            <p className="font-display text-sm font-semibold text-foreground">
               {outcome.mode === "endpoint-sent"
-                ? "Mensagem enviada via endpoint configurado"
-                : outcome.mode === "mailto-ready"
-                  ? "Briefing validado — pronto para envio por e-mail"
-                  : "Briefing validado (modo estático sem servidor)"}
+                ? "Mensagem enviada com sucesso!"
+                : "Mensagem pronta para enviar!"}
             </p>
             <p className="text-xs leading-relaxed text-foreground-secondary">
               {outcome.mode === "endpoint-sent"
-                ? "Sua mensagem foi transmitida com sucesso. Abaixo está uma cópia do resumo enviado."
-                : outcome.mode === "mailto-ready"
-                  ? "Clique no botão abaixo para abrir seu cliente de e-mail já preenchido ou copie o briefing estruturado."
-                  : "Como este site roda em hospedagem estática e o endereço de envio direto ainda não foi configurado, o formulário não envia e-mails automaticamente. Você já pode copiar ou baixar o resumo validado abaixo."}
+                ? "Recebi seus dados e retornarei pelo e-mail informado. Se preferir, também pode chamar direto no WhatsApp:"
+                : "Escolha abaixo como deseja enviar sua mensagem com 1 clique (ela já vai preenchida):"}
             </p>
           </div>
 
-          <pre className="max-h-48 overflow-auto rounded-lg border border-border bg-canvas p-3 font-mono text-[11px] leading-relaxed text-foreground-secondary">
-            {outcome.briefText}
-          </pre>
-
           <div className="flex flex-wrap gap-2.5">
+            <a
+              href={outcome.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-10 items-center gap-2 rounded-lg bg-status-live px-4 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+            >
+              <WhatsAppIcon className="h-4 w-4" />
+              <span>Enviar pelo WhatsApp</span>
+            </a>
+
             {outcome.mailtoHref ? (
               <a
                 href={outcome.mailtoHref}
-                className="inline-flex h-9 items-center gap-2 rounded-lg bg-accent px-3.5 text-xs font-medium text-accent-foreground transition-opacity hover:opacity-90"
+                className="inline-flex h-10 items-center gap-2 rounded-lg bg-accent px-4 text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90"
               >
-                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>Abrir no cliente de e-mail</span>
+                <Mail className="h-4 w-4" aria-hidden="true" />
+                <span>Enviar por e-mail</span>
               </a>
             ) : null}
 
-            <Button type="button" variant="secondary" size="sm" onClick={handleCopyBrief}>
+            <Button type="button" variant="outline" size="md" onClick={handleCopyMessage}>
               {copied ? (
                 <Check className="h-3.5 w-3.5 text-status-live" aria-hidden="true" />
               ) : (
                 <Copy className="h-3.5 w-3.5" aria-hidden="true" />
               )}
-              <span>{copied ? "Briefing copiado" : "Copiar briefing"}</span>
-            </Button>
-
-            <Button
-              type="button"
-              variant="outline"
-              size="sm"
-              onClick={handleDownloadBrief}
-            >
-              <Download className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Baixar .txt</span>
+              <span>{copied ? "Texto copiado" : "Copiar texto"}</span>
             </Button>
           </div>
+
+          <pre className="max-h-40 overflow-auto rounded-lg border border-border bg-canvas p-3 font-sans text-xs leading-relaxed whitespace-pre-wrap text-foreground-secondary">
+            {outcome.messagePreview}
+          </pre>
         </div>
       ) : null}
     </div>

@@ -26,7 +26,7 @@ describe("InteractiveTerminal", () => {
 
     const log = screen.getByRole("log");
     expect(within(log).getByText(/entregas-tecnicas/i)).toBeInTheDocument();
-    expect(within(log).getByText(/marcenaria-pro/i)).toBeInTheDocument();
+    expect(within(log).getByText(/cpd-core/i)).toBeInTheDocument();
 
     await user.keyboard("{ArrowUp}");
     expect(input).toHaveValue("projects");

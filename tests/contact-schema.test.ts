@@ -1,5 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { buildMailtoHref, formatContactBrief } from "@/lib/contact-brief";
+import {
+  buildMailtoHref,
+  buildWhatsAppHref,
+  formatContactBrief,
+} from "@/lib/contact-brief";
 import { contactFormSchema } from "@/lib/contact-schema";
 
 describe("contact-schema and brief", () => {
@@ -9,7 +13,7 @@ describe("contact-schema and brief", () => {
       email: "maria@empresa.com.br",
       subject: "sistema-personalizado",
       organization: "Empresa Exemplo",
-      message: "Precisamos estruturar um sistema interno para controle operacional.",
+      message: "Precisamos organizar nossos atendimentos internos.",
       website: "",
     });
     expect(parsed.success).toBe(true);
@@ -33,21 +37,23 @@ describe("contact-schema and brief", () => {
     }
   });
 
-  it("formats structured brief and builds mailto href", () => {
+  it("builds friendly WhatsApp and mailto links", () => {
     const payload = {
       name: "Carlos Souza",
       email: "carlos@tech.dev",
-      subject: "oportunidade-profissional" as const,
+      subject: "sistema-personalizado" as const,
       organization: "Tech Corp",
-      message: "Gostaríamos de agendar uma conversa sobre vaga de desenvolvimento.",
+      message: "Gostaria de conversar sobre um sistema para nossa equipe.",
       website: "",
     };
-    const brief = formatContactBrief(payload);
-    expect(brief).toContain("Carlos Souza");
-    expect(brief).toContain("Oportunidade profissional / Recrutamento");
+    const preview = formatContactBrief(payload);
+    expect(preview).toContain("Carlos Souza");
+    expect(preview).toContain("Quero um sistema para minha empresa");
 
-    const href = buildMailtoHref("contato@exemplo.com", payload);
-    expect(href).toMatch(/^mailto:contato@exemplo\.com\?subject=/);
-    expect(href).toContain("body=");
+    const waHref = buildWhatsAppHref("5521985987820", payload);
+    expect(waHref).toMatch(/^https:\/\/wa\.me\/5521985987820\?text=/);
+
+    const mailHref = buildMailtoHref("contato@hokage22b.com", payload);
+    expect(mailHref).toMatch(/^mailto:contato@hokage22b\.com\?subject=/);
   });
 });

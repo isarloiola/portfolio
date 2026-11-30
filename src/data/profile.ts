@@ -4,69 +4,110 @@ export const profileData: ProfileData = {
   name: "Isar Loiola",
   monogram: "IL",
   role: "Desenvolvedor de Sistemas e Soluções Tecnológicas",
+  location: "Rio de Janeiro, RJ",
+  avatarSrc: "/images/isar-avatar.jpg",
   positioning:
     "Não desenvolvo apenas aplicações. Transformo problemas reais em soluções tecnológicas.",
   heroDescription:
-    "Projeto e construo sistemas sob medida, fluxos de automação e produtos digitais orientados à operação real — unindo visão de produto, clareza arquitetural e execução prática para empresas e equipes de tecnologia.",
+    "Crio sistemas, automações e sites que tiram tarefas repetitivas da mão da sua equipe e organizam o dia a dia do negócio — de forma simples, rápida e fácil de usar.",
   availabilityBanner:
-    "Aberto a oportunidades em engenharia de software e projetos sob avaliação de escopo",
+    "Disponível para projetos e oportunidades · Rio de Janeiro, RJ",
   futureDomain: "isarloiola.com.br",
+  heroHighlights: [
+    {
+      title: "Sistemas sob medida",
+      description:
+        "Organiza entregas, atendimentos e rotinas internas sem depender de planilhas soltas ou mensagens perdidas.",
+    },
+    {
+      title: "Automação de documentos",
+      description:
+        "Lê arquivos PDF e gera documentos prontos automaticamente, economizando tempo e evitando erros de digitação.",
+    },
+    {
+      title: "Sites e plataformas digitais",
+      description:
+        "Páginas rápidas, profissionais e pensadas para funcionar com clareza tanto no celular quanto no computador.",
+    },
+  ],
+  confirmedStack: [
+    {
+      group: "Linguagens",
+      items: ["Python", "Java", "TypeScript", "JavaScript"],
+    },
+    {
+      group: "Interfaces & Web",
+      items: ["React", "Next.js", "HTML5", "CSS3", "Tailwind CSS"],
+    },
+    {
+      group: "Back-end & APIs",
+      items: ["Node.js", "Express", "Flask", "REST APIs"],
+    },
+    {
+      group: "Bancos de Dados",
+      items: ["PostgreSQL", "MySQL", "SQLite", "Supabase"],
+    },
+    {
+      group: "Infra & Ferramentas",
+      items: ["Git", "GitHub", "Docker", "Linux", "Prisma"],
+    },
+  ],
   about: {
-    lead: "Formação em Análise e Desenvolvimento de Sistemas aliada à vivência prática em TI, sustentação operacional e construção de sistemas aplicados a rotinas reais.",
+    lead: "Sou do Rio de Janeiro, estudante de Análise e Desenvolvimento de Sistemas, com experiência prática em TI e na criação de ferramentas que resolvem problemas reais de trabalho.",
     paragraphs: [
-      "Minha trajetória em tecnologia nasceu da proximidade com operações reais: entender gargalos no dia a dia, mapear processos que dependem de controles manuais e transformá-los em ferramentas confiáveis e fáceis de usar.",
-      "Com formação em Análise e Desenvolvimento de Sistemas e experiência prática em TI e desenvolvimento, busco atuar onde engenharia de software e visão de negócio se encontram — seja integrando times técnicos em empresas ou desenhando soluções personalizadas para clientes.",
-      "Mantenho estudo contínuo e experimentação prática em engenharia de software, automação de processos e inteligência artificial aplicada, sempre priorizando código limpo, sustentabilidade técnica e utilidade concreta.",
+      "Meu foco é simples: olhar para o que trava o dia a dia de uma equipe ou empresa — papelada, controles manuais, informações espalhadas — e transformar isso em um sistema claro que qualquer pessoa consiga usar.",
+      "Conciliando trabalho e faculdade em Análise e Desenvolvimento de Sistemas, ganhei vivência prática tanto no suporte de TI quanto no desenvolvimento completo de aplicações usadas na rotina real de operações.",
+      "Além dos projetos para empresas, mantenho estudos e criações próprias nas áreas de Inteligência Artificial prática, automação de tarefas e plataformas digitais abertas.",
     ],
     facts: [
+      {
+        label: "Base",
+        value: "Rio de Janeiro, RJ",
+      },
       {
         label: "Formação",
         value: "Análise e Desenvolvimento de Sistemas",
       },
       {
-        label: "Atuação",
-        value: "TI, Desenvolvimento de Sistemas e Automação",
+        label: "Experiência",
+        value: "TI na prática e criação de sistemas",
       },
       {
-        label: "Frentes de interesse",
-        value: "Engenharia de Software, Automação e IA",
-      },
-      {
-        label: "Foco de entrega",
-        value: "Sistemas úteis, confiáveis e sustentáveis",
+        label: "Foco atual",
+        value: "Sistemas web, automação e IA aplicada",
       },
     ],
     interests: [
-      "Engenharia de Software",
-      "Automação de Processos",
-      "Inteligência Artificial Aplicada",
-      "Arquitetura Modular",
-      "Sistemas Operacionais Internos",
+      "Sistemas para Empresas",
+      "Automação de Documentos",
+      "Inteligência Artificial na Prática",
+      "Ferramentas Internas",
+      "Plataformas Digitais e Web3",
     ],
     principles: [
       {
         id: "problema-real",
-        title: "Engenharia orientada ao problema",
+        title: "Simples para quem usa",
         description:
-          "Antes de escolher ferramentas, entendo quem opera o processo, onde ocorrem falhas e o que gera valor real.",
+          "De nada adianta um sistema cheio de recursos se a equipe tem dificuldade para operar no dia a dia.",
       },
       {
         id: "clareza-arquitetural",
-        title: "Clareza e manutenibilidade",
+        title: "Bem estruturado por dentro",
         description:
-          "Separação de responsabilidades, contratos tipados e código legível para que o sistema evolua sem retrabalho.",
+          "Código organizado e confiável para que o sistema funcione bem hoje e possa crescer sem dor de cabeça.",
       },
       {
         id: "automacao-proposito",
-        title: "Automação com propósito",
+        title: "Menos trabalho repetitivo",
         description:
-          "Automatizar fluxos repetitivos e documentais para reduzir atrito operacional com segurança e rastreabilidade.",
+          "Deixar o computador fazer o serviço repetitivo de conferir, preencher e organizar documentos.",
       },
       {
         id: "evolucao-continua",
-        title: "Evolução incremental",
+        title: "Feito com pé no chão",
         description:
-          "Entregas consistentes em ciclos curtos, validadas com quem usa o sistema no cotidiano.",
+          "Entregas claras, alinhadas com a necessidade real de quem vai utilizar a ferramenta.",
       },
     ],
   },

@@ -5,20 +5,25 @@ import {
 
 export function formatContactBrief(data: ContactFormValues): string {
   const subjectLabel = CONTACT_SUBJECT_LABELS[data.subject];
+  const org = data.organization?.trim();
   const lines = [
-    "=== BRIEFING DE CONTATO — ISAR LOIOLA ===",
+    `Olá Isar! Meu nome é ${data.name}${org ? ` (${org})` : ""}.`,
     `Assunto: ${subjectLabel}`,
-    `Nome: ${data.name}`,
-    `E-mail de retorno: ${data.email}`,
-    `Empresa / Contexto: ${data.organization?.trim() || "Não informado"}`,
+    `Meu e-mail para retorno: ${data.email}`,
     "",
-    "Mensagem:",
     data.message.trim(),
-    "",
-    `Gerado em: ${new Date().toISOString()}`,
   ];
 
   return lines.join("\n");
+}
+
+export function buildWhatsAppHref(
+  phoneNumber: string,
+  data: ContactFormValues,
+): string {
+  const cleanPhone = phoneNumber.replace(/\D+/g, "");
+  const text = encodeURIComponent(formatContactBrief(data));
+  return `https://wa.me/${cleanPhone}?text=${text}`;
 }
 
 export function buildMailtoHref(
@@ -26,7 +31,7 @@ export function buildMailtoHref(
   data: ContactFormValues,
 ): string {
   const subjectLabel = CONTACT_SUBJECT_LABELS[data.subject];
-  const subject = encodeURIComponent(`[Portfólio] ${subjectLabel} — ${data.name}`);
+  const subject = encodeURIComponent(`${subjectLabel} — ${data.name}`);
   const body = encodeURIComponent(formatContactBrief(data));
   return `mailto:${recipientEmail}?subject=${subject}&body=${body}`;
 }

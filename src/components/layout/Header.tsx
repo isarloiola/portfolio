@@ -3,8 +3,9 @@
 import { motion } from "motion/react";
 import { Menu, Terminal } from "lucide-react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
+import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
+import { DevModeModal } from "@/components/interactive/DevModeModal";
 import { MobileNav } from "@/components/layout/MobileNav";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { MonogramLogo } from "@/components/ui/BrandIcons";
@@ -16,7 +17,6 @@ import { cn } from "@/lib/cn";
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
-  const router = useRouter();
 
   const isHome = pathname === "/" || pathname === "";
   const sectionIds = useMemo(() => navigationSections.map((s) => s.id), []);
@@ -27,20 +27,8 @@ export function Header() {
       ? "projetos"
       : "";
 
-  const handleOpenTerminal = () => {
-    if (isHome) {
-      const terminalEl = document.getElementById("terminal");
-      if (terminalEl) {
-        terminalEl.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-      const inputEl = document.getElementById("terminal-command-input");
-      if (inputEl instanceof HTMLInputElement) {
-        window.setTimeout(() => inputEl.focus({ preventScroll: true }), 260);
-      }
-      return;
-    }
-
-    router.push("/#terminal");
+  const handleOpenDevMode = () => {
+    window.dispatchEvent(new CustomEvent("isar:open-dev-mode"));
   };
 
   return (
@@ -56,8 +44,8 @@ export function Header() {
               <span className="font-display text-sm font-semibold tracking-tight text-foreground">
                 Isar Loiola
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-foreground-muted">
-                Sistemas &amp; Tecnologia
+              <span className="text-[11px] text-foreground-muted">
+                Sistemas &amp; Soluções
               </span>
             </div>
           </Link>
@@ -92,14 +80,15 @@ export function Header() {
 
           <div className="flex items-center gap-2">
             <Button
-              variant="outline"
+              variant="ghost"
               size="sm"
-              onClick={handleOpenTerminal}
+              onClick={handleOpenDevMode}
               className="hidden sm:inline-flex"
-              aria-label="Ir para o terminal interativo"
+              aria-label="Abrir Modo Dev com terminal interativo"
+              title="Atalho para área técnica / console"
             >
               <Terminal className="h-3.5 w-3.5 text-accent" aria-hidden="true" />
-              <span className="font-mono text-xs">Terminal</span>
+              <span className="font-mono text-xs">Modo Dev</span>
             </Button>
 
             <ThemeToggle />
@@ -123,8 +112,10 @@ export function Header() {
         onClose={() => setMobileOpen(false)}
         sections={navigationSections}
         activeId={activeId}
-        onNavigateTerminal={handleOpenTerminal}
+        onOpenDevMode={handleOpenDevMode}
       />
+
+      <DevModeModal />
     </>
   );
 }

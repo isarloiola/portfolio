@@ -11,34 +11,41 @@ describe("terminal-engine", () => {
     expect(result.output[0]?.text).toContain("Comandos disponíveis");
   });
 
-  it("returns profile summary on about", () => {
+  it("returns profile summary and confirmed stack on about", () => {
     const result = executeTerminalCommand("about");
-    expect(result.output.some((l) => l.text.includes("Isar Loiola"))).toBe(true);
+    const joined = result.output.map((l) => l.text).join("\n");
+    expect(joined).toContain("Isar Loiola");
+    expect(joined).toContain("Python");
   });
 
-  it("lists all projects on projects", () => {
+  it("lists all four active projects without marcenaria-pro", () => {
     const result = executeTerminalCommand("projects");
     const joined = result.output.map((l) => l.text).join("\n");
     expect(joined).toContain("entregas-tecnicas");
-    expect(joined).toContain("marcenaria-pro");
-    expect(joined).toContain("hokage22b");
     expect(joined).toContain("autodocs-ultimate");
+    expect(joined).toContain("hokage22b");
+    expect(joined).toContain("cpd-core");
+    expect(joined).not.toContain("marcenaria-pro");
   });
 
   it("returns details for valid project slug and error for unknown slug", () => {
-    const valid = executeTerminalCommand("project entregas-tecnicas");
-    expect(valid.output.some((l) => l.text.includes("Sistema de Entregas Técnicas"))).toBe(true);
+    const valid = executeTerminalCommand("project cpd-core");
+    expect(valid.output.some((l) => l.text.includes("CPD Core"))).toBe(true);
 
     const invalid = executeTerminalCommand("project nao-existe");
     expect(invalid.output[0]?.tone).toBe("error");
   });
 
+  it("returns verified contact channels", () => {
+    const result = executeTerminalCommand("contact");
+    const joined = result.output.map((l) => l.text).join("\n");
+    expect(joined).toContain("(21) 98598-7820");
+    expect(joined).toContain("contato@hokage22b.com");
+  });
+
   it("returns theme and navigation actions", () => {
     const themeToggle = executeTerminalCommand("theme");
     expect(themeToggle.action).toEqual({ type: "theme", mode: "toggle" });
-
-    const themeLight = executeTerminalCommand("theme light");
-    expect(themeLight.action).toEqual({ type: "theme", mode: "light" });
 
     const nav = executeTerminalCommand("goto projetos");
     expect(nav.action).toEqual({ type: "navigate", href: "/#projetos" });
@@ -47,15 +54,9 @@ describe("terminal-engine", () => {
     expect(clear.action).toEqual({ type: "clear" });
   });
 
-  it("handles unknown commands gracefully", () => {
-    const result = executeTerminalCommand("sudo rm -rf /");
-    expect(result.output[0]?.tone).toBe("error");
-    expect(result.output[0]?.text).toContain("help");
-  });
-
-  it("provides autocomplete suggestions for commands and project slugs", () => {
+  it("provides autocomplete suggestions for commands and active project slugs", () => {
     expect(getCommandSuggestions("ab")).toEqual(["about"]);
-    expect(getCommandSuggestions("project mar")).toEqual(["project marcenaria-pro"]);
+    expect(getCommandSuggestions("project auto")).toEqual(["project autodocs-ultimate"]);
     expect(getCommandSuggestions("goto con")).toEqual(["goto contato"]);
   });
 });

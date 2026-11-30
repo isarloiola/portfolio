@@ -4,169 +4,206 @@ export const projects: ProjectItem[] = [
   {
     slug: "entregas-tecnicas",
     title: "Sistema de Entregas Técnicas",
-    subtitle: "Apoio operacional para entregadores técnicos em grupo de concessionárias",
+    subtitle: "Ferramenta usada no dia a dia por entregadores técnicos em grupo de concessionárias",
     featured: true,
     category: "sistemas-corporativos",
-    categoryLabel: "Sistemas Corporativos",
+    categoryLabel: "Para Empresas",
     status: "em-producao",
     statusLabel: "Em uso real",
     confidential: true,
     confidentialityNote:
-      "Projeto corporativo em operação com usuários reais. Informações internas, dados de clientes, nomes comerciais e código-fonte proprietário são mantidos sob confidencialidade.",
+      "Sistema em uso dentro de operação corporativa. Dados internos, nomes de clientes e código proprietário são preservados por confidencialidade.",
     summary:
-      "Aplicação concebida para apoiar o trabalho diário de entregadores técnicos em um grupo de concessionárias, organizando rotinas e etapas de entrega em campo.",
+      "Aplicação feita para organizar a rotina de quem realiza entregas técnicas de veículos em um grupo de concessionárias, substituindo controles soltos por um fluxo simples no celular e no computador.",
+    plainBenefit:
+      "Ajuda a equipe de campo a acompanhar cada entrega passo a passo, sem perder informações entre setores.",
     problem:
-      "Rotinas de entrega técnica em múltiplas operações envolvem etapas sequenciais, conferências e comunicação entre equipes que, sem apoio digital dedicado, ficam sujeitas a controles dispersos e ruído operacional.",
+      "Acompanhar entregas técnicas entre diferentes equipes envolve horários, conferências e etapas que, sem um sistema dedicado, dependem de mensagens soltas e controles manuais.",
     objective:
-      "Estruturar uma ferramenta prática e centralizada para apoiar os entregadores técnicos no acompanhamento das entregas, conferências e registro organizado das etapas do atendimento.",
+      "Dar aos entregadores técnicos e à operação uma ferramenta direta para registrar e acompanhar cada etapa da entrega com clareza.",
     solution:
-      "Desenvolvimento de uma aplicação web orientada ao fluxo real da equipe de entregas técnicas, priorizando clareza de interface, agilidade no preenchimento em campo e organização das rotinas sem expor complexidade desnecessária ao operador.",
+      "Construção de uma aplicação web focada em agilidade e facilidade de uso para quem está na linha de frente da entrega, mantendo tudo organizado em um só lugar.",
     features: [
-      "Fluxo estruturado para apoio à rotina dos entregadores técnicos",
-      "Registro organizado das etapas da entrega técnica",
-      "Interface direta pensada para uso ágil no ambiente de operação",
-      "Estrutura preparada para atendimento em grupo de concessionárias",
+      "Acompanhamento organizado das entregas do dia",
+      "Registro claro de cada etapa e conferência da entrega técnica",
+      "Interface direta pensada para uso rápido no ambiente de trabalho",
+      "Estrutura adaptada à rotina de grupo de concessionárias",
     ],
     confirmedTechnologies: [],
     technologyNote:
-      "Detalhes internos de stack, integrações e infraestrutura são reservados por confidencialidade e podem ser apresentados em conversa técnica controlada.",
+      "Por ser um sistema corporativo em uso privado, detalhes internos de tecnologia e telas reais podem ser apresentados em conversa reservada.",
+    technicalNotes:
+      "Sistema privado utilizado em ambiente corporativo real, com foco em fluxo operacional de campo e proteção de dados internos.",
+    repoUrl: null,
+    liveUrl: null,
+    apiDocsUrl: null,
     currentState:
-      "Aplicação ativa com usuários reais em ambiente corporativo, passando por acompanhamento e melhorias contínuas conforme as demandas da operação.",
+      "Em operação ativa com usuários reais no dia a dia, recebendo ajustes conforme a necessidade da equipe.",
     screenshot: {
       src: null,
-      alt: "Diagrama conceitual da arquitetura operacional do Sistema de Entregas Técnicas",
+      alt: "Esquema visual simplificado do funcionamento do Sistema de Entregas Técnicas",
       caption:
-        "Diagrama conceitual de fluxo operacional — capturas reais da interface foram omitidas para preservar dados internos e de clientes.",
+        "Visão ilustrativa de como o sistema organiza o fluxo — capturas reais não são exibidas para proteger dados da empresa.",
       isConceptualFallback: true,
       schematicVariant: "entregas",
     },
     demo: {
       url: null,
-      label: "Solicitar apresentação controlada",
-      note: "Ambiente privado de uso interno. Disponível para demonstração contextual em entrevistas ou reuniões técnicas sem exposição de dados sensíveis.",
-    },
-  },
-  {
-    slug: "marcenaria-pro",
-    title: "Marcenaria Pro",
-    subtitle: "Sistema de gestão para marcenaria com foco em clientes, orçamentos e produção",
-    category: "gestao-operacional",
-    categoryLabel: "Gestão Operacional",
-    status: "em-desenvolvimento",
-    statusLabel: "Em desenvolvimento",
-    summary:
-      "Sistema voltado à organização completa da rotina de marcenarias, conectando atendimento ao cliente, elaboração de orçamentos e acompanhamento de etapas produtivas.",
-    problem:
-      "Oficinas e marcenarias frequentemente gerenciam pedidos personalizados entre planilhas, mensagens soltas e anotações físicas, dificultando saber o status real de cada orçamento e etapa na produção.",
-    objective:
-      "Centralizar em um único sistema o cadastro de clientes, a composição e acompanhamento de orçamentos e a visibilidade clara das etapas de produção.",
-    solution:
-      "Arquitetura modular organizada em torno do ciclo completo do pedido na marcenaria — da entrada do cliente e levantamento de orçamento até o acompanhamento das fases de execução.",
-    features: [
-      "Gerenciamento centralizado de clientes e histórico de demandas",
-      "Estruturação e acompanhamento de orçamentos",
-      "Controle visual das etapas de produção por projeto",
-      "Organização do fluxo operacional do atendimento à entrega",
-    ],
-    confirmedTechnologies: [],
-    technologyNote:
-      "As camadas técnicas definitivas estão sendo consolidadas e serão documentadas aqui após validação final do produto.",
-    currentState:
-      "Projeto em desenvolvimento ativo com modelagem dos módulos principais de clientes, orçamentos e controle de produção.",
-    screenshot: {
-      src: null,
-      alt: "Esquema conceitual dos módulos do sistema Marcenaria Pro",
-      caption:
-        "Esquema conceitual dos módulos de gestão — capturas visuais reais serão adicionadas em public/projects/ conforme a evolução das telas.",
-      isConceptualFallback: true,
-      schematicVariant: "marcenaria",
-    },
-    demo: {
-      url: null,
-      label: "Solicitar prévia do projeto",
-      note: "Prévia funcional em preparação. Entre em contato caso queira conhecer o desenho dos fluxos e módulos.",
-    },
-  },
-  {
-    slug: "hokage22b",
-    title: "Hokage22b",
-    subtitle: "Ecossistema digital com Web3, Pi Network, tokenização de empresas e produtos digitais",
-    category: "ecossistema-web3",
-    categoryLabel: "Ecossistema Web3",
-    status: "em-evolucao",
-    statusLabel: "Em evolução",
-    summary:
-      "Projeto de ecossistema digital que explora a integração entre Web3, Pi Network, modelos de tokenização empresarial e oferta de produtos digitais.",
-    problem:
-      "A aproximação entre negócios tradicionais, produtos digitais e infraestrutura Web3 exige pontes compreensíveis, arquitetura bem definida e casos de uso que vão além de especulação técnica.",
-    objective:
-      "Construir a base conceitual e técnica de um ecossistema digital integrando Web3 e Pi Network para viabilizar produtos digitais e modelos de tokenização de empresas.",
-    solution:
-      "Estruturação do ecossistema em pilares independentes — identidade digital, camada de produtos, modelos de tokenização e conexão com a rede Pi Network — permitindo evolução modular.",
-    features: [
-      "Concepção de ecossistema voltado a produtos digitais",
-      "Exploração de integração com Web3 e Pi Network",
-      "Modelagem conceitual para tokenização de empresas",
-      "Arquitetura preparada para expansão gradual de módulos",
-    ],
-    confirmedTechnologies: ["Web3", "Pi Network"],
-    technologyNote:
-      "Frentes tecnológicas confirmadas do ecossistema; demais componentes de aplicação e contrato serão listados após consolidação.",
-    currentState:
-      "Ecossistema em evolução contínua, combinando pesquisa aplicada em Web3, experimentação com Pi Network e definição de produtos digitais.",
-    screenshot: {
-      src: null,
-      alt: "Diagrama conceitual da arquitetura do ecossistema Hokage22b",
-      caption:
-        "Diagrama conceitual do ecossistema digital — ilustra os pilares previstos de Web3, Pi Network, tokenização e produtos digitais.",
-      isConceptualFallback: true,
-      schematicVariant: "hokage",
-    },
-    demo: {
-      url: null,
-      label: "Conversar sobre o ecossistema",
-      note: "Projeto em evolução. Disponível para troca técnica sobre arquitetura e visão do ecossistema.",
+      label: "Conversar sobre este projeto",
+      note: "Como é um sistema privado da empresa, posso explicar o funcionamento e a arquitetura em uma conversa.",
     },
   },
   {
     slug: "autodocs-ultimate",
     title: "AutoDocs Ultimate",
-    subtitle: "Sistema de automação e processamento de documentos",
+    subtitle: "Automação que lê PDFs e gera documentos prontos sem digitação manual",
     category: "automacao-documental",
-    categoryLabel: "Automação Documental",
+    categoryLabel: "Automação",
     status: "em-evolucao",
-    statusLabel: "Em evolução",
+    statusLabel: "Projeto ativo",
     summary:
-      "Sistema dedicado à automação e ao processamento estruturado de documentos para reduzir tarefas manuais repetitivas e padronizar fluxos documentais.",
+      "Sistema de automação de documentos que extrai informações direto de arquivos PDF (como notas fiscais e propostas) e preenche automaticamente arquivos prontos para uso.",
+    plainBenefit:
+      "Elimina o trabalho repetitivo de copiar dados de PDFs na mão para montar contratos, planilhas e termos.",
     problem:
-      "Rotinas administrativas e operacionais consomem horas com conferência, organização, preenchimento e tratamento manual de documentos em múltiplos formatos.",
+      "Equipes administrativas perdem muito tempo copiando dados de PDFs (como notas fiscais e propostas) para preencher documentos em Word, planilhas e formulários, correndo risco de erros de digitação.",
     objective:
-      "Automatizar etapas de entrada, tratamento e saída documental com previsibilidade, menor margem de erro humano e ganho de agilidade no fluxo.",
+      "Automatizar a leitura dos dados e a criação dos pacotes de documentos, garantindo padronização e agilidade no atendimento.",
     solution:
-      "Desenvolvimento de um pipeline orientado à automação documental, estruturando o processamento em etapas claras de leitura, tratamento, validação e geração organizada.",
+      "Plataforma web com extração automática de PDFs, organização de agendamentos/entregas e geração automática de documentos preenchidos (.docx, .odt, .xlsx e .pdf).",
     features: [
-      "Automação de rotinas repetitivas envolvendo documentos",
-      "Processamento estruturado em etapas bem definidas",
-      "Padronização de organização e geração documental",
-      "Base pensada para integração com outros fluxos de trabalho",
+      "Leitura automática de dados a partir de arquivos PDF",
+      "Geração automática de documentos e pacotes em .zip ou .pdf",
+      "Controle organizado de etapas, pendências e horários",
+      "Controle de acesso por perfil de usuário na plataforma",
     ],
-    confirmedTechnologies: [],
+    confirmedTechnologies: ["Python", "Flask", "SQLite", "Gunicorn", "pdfplumber"],
     technologyNote:
-      "Stack técnica em consolidação conforme avanço das rotinas de processamento e validação.",
+      "Construído em Python com Flask e banco SQLite em modo otimizado, pronto para rodar em servidores Linux.",
+    technicalNotes:
+      "Arquitetura web stateless e API-first preparada para Linux, com extração inteligente de PDFs via pdfplumber, controle de acesso (RBAC) e geração automatizada de documentos.",
+    repoUrl: "https://github.com/isarloiola/autodocs_ultimate",
+    liveUrl: null,
+    apiDocsUrl: null,
     currentState:
-      "Sistema em evolução com foco no refinamento do fluxo de automação e confiabilidade do processamento de documentos.",
+      "Repositório ativo no GitHub com núcleo de leitura de PDFs e geração documental estruturado.",
     screenshot: {
       src: null,
-      alt: "Fluxo conceitual de processamento do AutoDocs Ultimate",
+      alt: "Esquema visual do funcionamento do AutoDocs Ultimate",
       caption:
-        "Fluxo conceitual do pipeline de documentos — capturas de interface serão publicadas após consolidação visual.",
+        "Representação de como um documento entra em PDF, tem seus dados lidos automaticamente e sai pronto e padronizado.",
       isConceptualFallback: true,
       schematicVariant: "autodocs",
     },
     demo: {
-      url: null,
-      label: "Consultar detalhes do fluxo",
-      note: "Demonstração técnica disponível sob solicitação para casos de automação documental.",
+      url: "https://github.com/isarloiola/autodocs_ultimate",
+      label: "Ver projeto no GitHub",
+      note: "Código e documentação técnica disponíveis publicamente no repositório do projeto.",
+    },
+  },
+  {
+    slug: "hokage22b",
+    title: "Hokage22B",
+    subtitle: "Plataforma digital de conhecimento, e-books, perfis verificados e API aberta",
+    category: "ecossistema-digital",
+    categoryLabel: "Plataforma Digital",
+    status: "em-producao",
+    statusLabel: "No ar",
+    summary:
+      "Projeto digital criado do zero reunindo publicações práticas sobre Inteligência Artificial e Web3, página de perfil verificado (Passaporte) e ferramentas abertas para outros desenvolvedores.",
+    plainBenefit:
+      "Reúne conteúdos educativos, vitrine digital e uma infraestrutura aberta que já funciona no ar com custo zero de servidor.",
+    problem:
+      "Muitas pessoas têm dificuldade para entender na prática temas novos como Inteligência Artificial e Web3/Pi Network sem cair em conteúdos confusos ou inseguros.",
+    objective:
+      "Criar um portal claro com materiais educativos acessíveis, perfil digital verificável e ferramentas prontas para quem quer integrar recursos sem precisar montar um servidor do zero.",
+    solution:
+      "Portal publicado online com sistema de Passaporte do Pioneiro, catálogo de materiais (como o guia IA na Prática) e área /construir com API pública e componentes prontos.",
+    features: [
+      "Página de Passaporte digital com perfil, redes e materiais públicos",
+      "Publicações e guias práticos sobre IA e ecossistema Pi Network",
+      "Validador de segurança para endereços digitais e cotação em tempo real",
+      "Área /construir permitindo integrar o Passaporte em outros sites",
+    ],
+    confirmedTechnologies: [
+      "JavaScript",
+      "HTML5",
+      "CSS3",
+      "Supabase",
+      "GitHub Pages",
+      "REST API",
+      "Web3",
+      "Pi Network",
+    ],
+    technologyNote:
+      "Opera em produção com GitHub Pages + Supabase Edge Functions, oferecendo API aberta (CORS *) e mini-SDK leve.",
+    technicalNotes:
+      "Arquitetura de custo zero (GitHub Pages + Supabase Edge Functions), API pública com cache de borda em /construir, SDK de ~3KB sem dependências e Starter Kit open source.",
+    repoUrl: "https://github.com/isarloiola/hokage22b",
+    liveUrl: "https://hokage22b.com",
+    apiDocsUrl: "https://hokage22b.com/construir",
+    currentState:
+      "No ar e em evolução contínua — inclusive a seção Hokage22B deste portfólio consome os dados públicos dela ao vivo.",
+    screenshot: {
+      src: null,
+      alt: "Esquema visual da plataforma Hokage22B",
+      caption:
+        "Estrutura da plataforma conectando conteúdos educativos, Passaporte digital e API aberta em hokage22b.com/construir.",
+      isConceptualFallback: true,
+      schematicVariant: "hokage",
+    },
+    demo: {
+      url: "https://hokage22b.com",
+      label: "Acessar Hokage22B online",
+      note: "Projeto público no ar — você também pode testar a API aberta em hokage22b.com/construir.",
+    },
+  },
+  {
+    slug: "cpd-core",
+    title: "CPD Core",
+    subtitle: "Painel interno que centraliza atalhos, avisos, ramais, CEP, CNPJ e rede",
+    category: "ferramentas-internas",
+    categoryLabel: "Produtividade Interna",
+    status: "em-evolucao",
+    statusLabel: "Código aberto",
+    summary:
+      "Painel de produtividade para equipes de TI e escritórios, reunindo em um só lugar os sistemas da empresa, aviso de quedas em tempo real, busca de CEP/CNPJ e troca rápida de textos ou imagens na rede.",
+    plainBenefit:
+      "Evita que a equipe fique abrindo dezenas de abas ou perdendo tempo procurando ramal, CEP ou link de sistema interno.",
+    problem:
+      "No dia a dia de empresas e equipes de TI, ferramentas úteis (links internos, ramais, consulta de CEP/CNPJ e envio rápido de arquivos entre computadores) ficam espalhadas.",
+    objective:
+      "Criar um portal interno leve, que rode direto sem instalações pesadas e centralize as tarefas rápidas da equipe.",
+    solution:
+      "Aplicação web rápida desenvolvida em Python puro (sem depender de bibliotecas externas pesadas), com verificação automática se os sistemas da empresa estão no ar e ferramentas integradas.",
+    features: [
+      "Central de atalhos que verifica automaticamente se cada sistema está online",
+      "Mural de avisos e lista de ramais da equipe em fácil acesso",
+      "Buscador de CEP e consulta cadastral de CNPJ integrados",
+      "Troca rápida de textos e imagens (Cola Rápida) entre computadores da mesma rede",
+    ],
+    confirmedTechnologies: ["Python", "HTML5", "CSS3", "JavaScript"],
+    technologyNote:
+      "Feito com Python (biblioteca padrão, zero dependências externas) + HTML5, CSS3 e JavaScript puro.",
+    technicalNotes:
+      "Servidor HTTP multithread nativo em Python (ThreadingHTTPServer) com checagem paralela de status/latência via ThreadPoolExecutor e interface responsiva sem frameworks pesados.",
+    repoUrl: "https://github.com/isarloiola/cpd_core",
+    liveUrl: null,
+    apiDocsUrl: null,
+    currentState:
+      "Disponível publicamente no GitHub como ferramenta leve para redes locais e equipes de TI.",
+    screenshot: {
+      src: null,
+      alt: "Esquema visual do painel interno CPD Core",
+      caption:
+        "Visão dos módulos do painel interno: monitoramento de sistemas, mural/ramais, CEP/CNPJ e rede local.",
+      isConceptualFallback: true,
+      schematicVariant: "cpd",
+    },
+    demo: {
+      url: "https://github.com/isarloiola/cpd_core",
+      label: "Ver código no GitHub",
+      note: "Projeto aberto no GitHub com instruções para rodar localmente em segundos.",
     },
   },
 ];

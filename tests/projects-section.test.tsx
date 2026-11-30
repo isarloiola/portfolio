@@ -20,7 +20,7 @@ vi.mock("next/link", () => ({
 }));
 
 describe("ProjectsSection", () => {
-  it("renders all four initial projects and filters by category", async () => {
+  it("renders all four real projects, filters by category, and toggles technical details", async () => {
     const user = userEvent.setup();
     render(<ProjectsSection />);
 
@@ -28,21 +28,32 @@ describe("ProjectsSection", () => {
       screen.getByRole("heading", { name: "Sistema de Entregas Técnicas" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { name: "Marcenaria Pro" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "Hokage22b" }),
-    ).toBeInTheDocument();
-    expect(
       screen.getByRole("heading", { name: "AutoDocs Ultimate" }),
     ).toBeInTheDocument();
-
-    await user.click(screen.getByRole("tab", { name: "Ecossistema Web3" }));
     expect(
-      screen.getByRole("heading", { name: "Hokage22b" }),
+      screen.getByRole("heading", { name: "Hokage22B" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "CPD Core" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "Marcenaria Pro" }),
     ).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "Automação" }));
+    expect(
+      screen.getByRole("heading", { name: "AutoDocs Ultimate" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("heading", { name: "CPD Core" }),
+    ).not.toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("button", { name: /ver detalhes técnicos/i }),
+    );
+    expect(screen.getByText("pdfplumber")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: /código no github/i }),
+    ).toHaveAttribute("href", "https://github.com/isarloiola/autodocs_ultimate");
   });
 });

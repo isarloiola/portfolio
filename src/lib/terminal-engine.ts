@@ -52,14 +52,14 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "ajuda":
       return {
         output: [
-          { text: "Comandos disponíveis neste portfólio:", tone: "accent" },
-          { text: "  about               — Apresentação profissional e trajetória" },
-          { text: "  projects            — Lista dos projetos cadastrados" },
-          { text: "  project <slug>      — Detalhes rápidos (ex: project entregas-tecnicas)" },
-          { text: "  experience          — Linha do tempo profissional e acadêmica" },
-          { text: "  lab                 — Frentes de experimentação e pesquisa" },
-          { text: "  services            — Possibilidades de contratação e escopo" },
-          { text: "  contact             — Status dos canais e acesso ao formulário" },
+          { text: "Comandos disponíveis neste portfólio (Modo Dev):", tone: "accent" },
+          { text: "  about               — Apresentação, cidade e stack técnica" },
+          { text: "  projects            — Lista dos 4 projetos publicados" },
+          { text: "  project <slug>      — Detalhes técnicos (ex: project autodocs-ultimate)" },
+          { text: "  experience          — Trajetória acadêmica, profissional e projetos" },
+          { text: "  lab                 — Frentes de estudo e experimentação" },
+          { text: "  services            — Possibilidades de desenvolvimento sob medida" },
+          { text: "  contact             — WhatsApp, e-mail e links verificados" },
           { text: "  theme [dark|light]  — Alterna o tema visual da interface" },
           { text: "  goto <secao>        — Navega para uma seção (ex: goto projetos)" },
           { text: "  clear               — Limpa o histórico exibido no terminal" },
@@ -70,13 +70,13 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "sobre":
       return {
         output: [
-          { text: `${profileData.name} — ${profileData.role}`, tone: "accent" },
+          { text: `${profileData.name} — ${profileData.role} (${profileData.location})`, tone: "accent" },
           { text: `"${profileData.positioning}"`, tone: "muted" },
           { text: profileData.about.lead },
-          {
-            text: `Interesses: ${profileData.about.interests.join(" · ")}`,
-            tone: "muted",
-          },
+          ...profileData.confirmedStack.map((group) => ({
+            text: `  ${group.group}: ${group.items.join(", ")}`,
+            tone: "muted" as const,
+          })),
         ],
       };
 
@@ -84,13 +84,13 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "projetos":
       return {
         output: [
-          { text: `Projetos registrados (${projects.length}):`, tone: "accent" },
+          { text: `Projetos publicados (${projects.length}):`, tone: "accent" },
           ...projects.map((p) => ({
             text: `  [${p.slug}] ${p.title} — ${p.statusLabel}`,
             tone: p.featured ? ("success" as const) : ("default" as const),
           })),
           {
-            text: "Use 'project <slug>' para resumo ou 'goto projetos' para visualizar os cards.",
+            text: "Use 'project <slug>' para stack e links ou 'goto projetos' para visualizar.",
             tone: "muted",
           },
         ],
@@ -102,7 +102,7 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
         return {
           output: [
             {
-              text: `Informe o identificador do projeto. Slugs disponíveis: ${projects.map((p) => p.slug).join(", ")}`,
+              text: `Informe o identificador do projeto. Slugs: ${projects.map((p) => p.slug).join(", ")}`,
               tone: "error",
             },
           ],
@@ -113,7 +113,7 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
         return {
           output: [
             {
-              text: `Projeto '${arg}' não encontrado. Slugs disponíveis: ${projects.map((p) => p.slug).join(", ")}`,
+              text: `Projeto '${arg}' não encontrado. Slugs: ${projects.map((p) => p.slug).join(", ")}`,
               tone: "error",
             },
           ],
@@ -122,18 +122,18 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
       return {
         output: [
           { text: `${match.title} (${match.statusLabel})`, tone: "accent" },
-          { text: `Categoria: ${match.categoryLabel}`, tone: "muted" },
-          { text: `Problema: ${match.problem}` },
-          { text: `Solução: ${match.solution}` },
+          { text: `Resumo: ${match.plainBenefit}` },
           ...(match.confirmedTechnologies.length > 0
             ? [
                 {
-                  text: `Tecnologias confirmadas: ${match.confirmedTechnologies.join(", ")}`,
+                  text: `Stack: ${match.confirmedTechnologies.join(", ")}`,
                   tone: "success" as const,
                 },
               ]
             : [{ text: match.technologyNote, tone: "muted" as const }]),
-          { text: `Página do projeto: /projetos/${match.slug}/`, tone: "accent" },
+          ...(match.repoUrl ? [{ text: `GitHub: ${match.repoUrl}`, tone: "muted" as const }] : []),
+          ...(match.liveUrl ? [{ text: `Site: ${match.liveUrl}`, tone: "muted" as const }] : []),
+          { text: `Página: /projetos/${match.slug}/`, tone: "accent" },
         ],
       };
     }
@@ -142,7 +142,7 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "experiencia":
       return {
         output: [
-          { text: "Linha do tempo profissional e acadêmica:", tone: "accent" },
+          { text: "Trajetória profissional e acadêmica:", tone: "accent" },
           ...timelineEntries.map((entry) => ({
             text: `  [${entry.kindLabel}] ${entry.title} — ${entry.context}`,
           })),
@@ -153,7 +153,7 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "laboratorio":
       return {
         output: [
-          { text: "Laboratório de experimentação tecnológica:", tone: "accent" },
+          { text: "Frentes de estudo e experimentação:", tone: "accent" },
           ...labTracks.map((track) => ({
             text: `  • ${track.area}: ${track.title} (${track.status})`,
           })),
@@ -164,12 +164,12 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "servicos":
       return {
         output: [
-          { text: "Possibilidades de atuação e contratação:", tone: "accent" },
+          { text: "Como posso ajudar:", tone: "accent" },
           ...serviceOfferings.map((service) => ({
             text: `  • ${service.title} — ${service.scopeStatus}`,
           })),
           {
-            text: "Use 'goto contato' para enviar um briefing de escopo.",
+            text: "Use 'goto contato' para enviar uma mensagem direta.",
             tone: "muted",
           },
         ],
@@ -178,24 +178,9 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "contact":
     case "contato": {
       const configured = getConfiguredChannels();
-      if (configured.length === 0) {
-        return {
-          output: [
-            { text: "Canais de contato:", tone: "accent" },
-            {
-              text: "Canais externos diretos ainda estão em configuração no portfólio.",
-              tone: "muted",
-            },
-            {
-              text: "O formulário validado na seção Contato está ativo para estruturar e encaminhar sua mensagem.",
-            },
-            { text: "Dica: execute 'goto contato' para ir direto ao formulário.", tone: "muted" },
-          ],
-        };
-      }
       return {
         output: [
-          { text: "Canais configurados:", tone: "accent" },
+          { text: "Canais de contato:", tone: "accent" },
           ...configured.map((ch) => ({
             text: `  • ${ch.label}: ${ch.displayValue}`,
             tone: "success" as const,
@@ -208,7 +193,7 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
     case "tema": {
       if (arg === "dark" || arg === "escuro") {
         return {
-          output: [{ text: "Tema alterado para escuro (grafite).", tone: "success" }],
+          output: [{ text: "Tema alterado para escuro.", tone: "success" }],
           action: { type: "theme", mode: "dark" },
         };
       }

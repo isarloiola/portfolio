@@ -32,18 +32,18 @@ export const timelineEntries: TimelineEntry[] = [
     ],
   },
   {
-    id: "entregas-tecnicas-prod",
+    id: "autodocs-entregas",
     kind: "profissional",
-    kindLabel: "Projeto em uso",
-    periodLabel: "Em operação",
-    title: "Sistema de Entregas Técnicas",
-    context: "Grupo de concessionárias · Usuários reais",
+    kindLabel: "Sistema em produção",
+    periodLabel: "Em uso real",
+    title: "AutoDocs Ultimate — Sistema de Entregas Técnicas",
+    context: "Grupo de concessionárias · Plataforma completa em operação",
     summary:
-      "Desenvolvimento de aplicação usada na rotina diária de entregadores técnicos para acompanhar etapas e organizar entregas em campo.",
+      "Plataforma completa desenvolvida para a rotina de entregas técnicas de veículos: agendamento, leitura automática de PDFs, geração de documentos por filial e confirmações multicanal.",
     highlights: [
-      "Sistema validado por pessoas reais trabalhando em campo",
-      "Melhorias contínuas guiadas pelo retorno de quem opera",
-      "Cuidado rigoroso com privacidade e confidencialidade corporativa",
+      "Utilizado por usuários reais no fluxo diário das entregas",
+      "Automação completa de documentos (.docx, .odt, .xlsx e .pdf) e Google Forms",
+      "Arquitetura multi-loja com segurança de acesso e proteção de dados internos",
     ],
   },
   {
@@ -51,14 +51,14 @@ export const timelineEntries: TimelineEntry[] = [
     kind: "projetos",
     kindLabel: "Criações próprias",
     periodLabel: "Construção contínua",
-    title: "AutoDocs Ultimate, CPD Core e Hokage22B",
-    context: "Automação documental, ferramentas internas e plataforma digital",
+    title: "Hokage22B e CPD Core",
+    context: "Plataforma digital no ar e ferramentas internas em código aberto",
     summary:
-      "Projetos autorais que combinam automação de PDFs, painéis internos sem peso e uma plataforma digital própria no ar com API aberta e guias práticos.",
+      "Projetos autorais que combinam uma plataforma digital própria publicada online (com guias de IA e API aberta) e um painel corporativo leve para equipes de TI.",
     highlights: [
-      "AutoDocs Ultimate: leitura de PDFs e geração automática de documentos",
-      "CPD Core: painel leve para equipes com busca de CEP/CNPJ e avisos",
       "Hokage22B: portal publicado, e-books práticos e API aberta (/construir)",
+      "CPD Core: painel leve para equipes com status de sistemas, CEP/CNPJ e avisos",
+      "Soluções mantidas com documentação clara e foco em utilidade real",
     ],
   },
 ];

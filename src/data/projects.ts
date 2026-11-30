@@ -2,103 +2,69 @@ import type { ProjectItem } from "@/types/portfolio";
 
 export const projects: ProjectItem[] = [
   {
-    slug: "entregas-tecnicas",
-    title: "Sistema de Entregas Técnicas",
-    subtitle: "Ferramenta usada no dia a dia por entregadores técnicos em grupo de concessionárias",
+    slug: "autodocs-ultimate",
+    title: "AutoDocs Ultimate — Sistema de Entregas Técnicas",
+    subtitle:
+      "Plataforma completa de agendamento, gestão de entregas de veículos e automação de documentos",
     featured: true,
     category: "sistemas-corporativos",
-    categoryLabel: "Para Empresas",
+    categoryLabel: "Sistema em Produção",
     status: "em-producao",
     statusLabel: "Em uso real",
     confidential: true,
     confidentialityNote:
-      "Sistema em uso dentro de operação corporativa. Dados internos, nomes de clientes e código proprietário são preservados por confidencialidade.",
+      "Sistema em uso real em um grupo de concessionárias. Dados internos de filiais, clientes e modelos proprietários de documentos (pasta lojas/) são mantidos privados; a arquitetura e o código-base da plataforma estão abertos no GitHub.",
     summary:
-      "Aplicação feita para organizar a rotina de quem realiza entregas técnicas de veículos em um grupo de concessionárias, substituindo controles soltos por um fluxo simples no celular e no computador.",
+      "Plataforma web usada na rotina de entregas técnicas em um grupo de concessionárias: organiza agendamentos, lê PDFs automaticamente (DANFE e propostas), gera os documentos prontos da entrega e dispara confirmações por WhatsApp, e-mail e Google Forms.",
     plainBenefit:
-      "Ajuda a equipe de campo a acompanhar cada entrega passo a passo, sem perder informações entre setores.",
+      "Reúne em um único sistema o controle das entregas do dia e o preenchimento automático da papelada — evitando digitação manual, erros e retrabalho entre setores.",
     problem:
-      "Acompanhar entregas técnicas entre diferentes equipes envolve horários, conferências e etapas que, sem um sistema dedicado, dependem de mensagens soltas e controles manuais.",
+      "A rotina de entregas técnicas envolve controlar horários, chassis, acessórios, pendências financeiras ou de oficina e ainda preencher diversos documentos por veículo — o que, sem automação, consome horas e gera erros manuais.",
     objective:
-      "Dar aos entregadores técnicos e à operação uma ferramenta direta para registrar e acompanhar cada etapa da entrega com clareza.",
+      "Unificar o acompanhamento das entregas técnicas e a geração automática de documentos em uma plataforma web única, organizada por filial e fácil de usar pela equipe.",
     solution:
-      "Construção de uma aplicação web focada em agilidade e facilidade de uso para quem está na linha de frente da entrega, mantendo tudo organizado em um só lugar.",
+      "Sistema completo que lê automaticamente PDFs (DANFE e propostas comerciais), preenche modelos Word/Excel/LibreOffice por loja e gera pacotes .zip ou PDFs prontos para impressão, além de integrar envio com Google Forms, WhatsApp, e-mail e chat interno.",
     features: [
-      "Acompanhamento organizado das entregas do dia",
-      "Registro claro de cada etapa e conferência da entrega técnica",
-      "Interface direta pensada para uso rápido no ambiente de trabalho",
-      "Estrutura adaptada à rotina de grupo de concessionárias",
+      "Agendamento e controle completo de entregas (horários, chassis, propostas, acessórios, revisões e pendências)",
+      "Leitura automática de PDFs (DANFE e propostas comerciais) sem digitação manual",
+      "Preenchimento automático de documentos Word, Excel e LibreOffice (.docx, .odt, .ods, .xlsx) com download em .zip ou impressão direta em PDF",
+      "Integração automática com Google Forms configurável por filial (envio unitário ou em lote)",
+      "Confirmações por WhatsApp e e-mail (SMTP por loja), chat interno e histórico auditável",
+      "Gestão multi-loja com perfis de acesso e cadastro flexível de vendedores com migração em 1 clique",
     ],
-    confirmedTechnologies: [],
-    technologyNote:
-      "Por ser um sistema corporativo em uso privado, detalhes internos de tecnologia e telas reais podem ser apresentados em conversa reservada.",
-    technicalNotes:
-      "Sistema privado utilizado em ambiente corporativo real, com foco em fluxo operacional de campo e proteção de dados internos.",
-    repoUrl: null,
-    liveUrl: null,
-    apiDocsUrl: null,
-    currentState:
-      "Em operação ativa com usuários reais no dia a dia, recebendo ajustes conforme a necessidade da equipe.",
-    screenshot: {
-      src: null,
-      alt: "Esquema visual simplificado do funcionamento do Sistema de Entregas Técnicas",
-      caption:
-        "Visão ilustrativa de como o sistema organiza o fluxo — capturas reais não são exibidas para proteger dados da empresa.",
-      isConceptualFallback: true,
-      schematicVariant: "entregas",
-    },
-    demo: {
-      url: null,
-      label: "Conversar sobre este projeto",
-      note: "Como é um sistema privado da empresa, posso explicar o funcionamento e a arquitetura em uma conversa.",
-    },
-  },
-  {
-    slug: "autodocs-ultimate",
-    title: "AutoDocs Ultimate",
-    subtitle: "Automação que lê PDFs e gera documentos prontos sem digitação manual",
-    category: "automacao-documental",
-    categoryLabel: "Automação",
-    status: "em-evolucao",
-    statusLabel: "Projeto ativo",
-    summary:
-      "Sistema de automação de documentos que extrai informações direto de arquivos PDF (como notas fiscais e propostas) e preenche automaticamente arquivos prontos para uso.",
-    plainBenefit:
-      "Elimina o trabalho repetitivo de copiar dados de PDFs na mão para montar contratos, planilhas e termos.",
-    problem:
-      "Equipes administrativas perdem muito tempo copiando dados de PDFs (como notas fiscais e propostas) para preencher documentos em Word, planilhas e formulários, correndo risco de erros de digitação.",
-    objective:
-      "Automatizar a leitura dos dados e a criação dos pacotes de documentos, garantindo padronização e agilidade no atendimento.",
-    solution:
-      "Plataforma web com extração automática de PDFs, organização de agendamentos/entregas e geração automática de documentos preenchidos (.docx, .odt, .xlsx e .pdf).",
-    features: [
-      "Leitura automática de dados a partir de arquivos PDF",
-      "Geração automática de documentos e pacotes em .zip ou .pdf",
-      "Controle organizado de etapas, pendências e horários",
-      "Controle de acesso por perfil de usuário na plataforma",
+    confirmedTechnologies: [
+      "Python",
+      "Flask",
+      "Gunicorn",
+      "SQLite (WAL)",
+      "Tailwind CSS",
+      "Alpine.js",
+      "HTMX",
+      "pdfplumber",
+      "LibreOffice Headless",
+      "Redis",
     ],
-    confirmedTechnologies: ["Python", "Flask", "SQLite", "Gunicorn", "pdfplumber"],
     technologyNote:
-      "Construído em Python com Flask e banco SQLite em modo otimizado, pronto para rodar em servidores Linux.",
+      "Plataforma web em Python/Flask com leitura de PDFs (pdfplumber), conversão via LibreOffice Headless, SQLite em modo WAL e suporte opcional a Redis.",
     technicalNotes:
-      "Arquitetura web stateless e API-first preparada para Linux, com extração inteligente de PDFs via pdfplumber, controle de acesso (RBAC) e geração automatizada de documentos.",
+      "Plataforma 100% web stateless e API-First (/api/v1/* com OpenAPI e healthchecks /healthz e /readyz), segurança Zero Trust com revalidação no banco a cada requisição, RBAC em 5 níveis com proteção Anti-IDOR por loja, PBKDF2-SHA256 (260 mil iterações), CSRF, rate limiting e suíte de testes automatizados (unittest).",
     repoUrl: "https://github.com/isarloiola/autodocs_ultimate",
     liveUrl: null,
     apiDocsUrl: null,
     currentState:
-      "Repositório ativo no GitHub com núcleo de leitura de PDFs e geração documental estruturado.",
+      "Sistema em uso real no ambiente corporativo, com código-base e suíte de testes mantidos no GitHub (sem dados internos de clientes ou filiais).",
     screenshot: {
       src: null,
-      alt: "Esquema visual do funcionamento do AutoDocs Ultimate",
+      alt: "Esquema visual do fluxo completo do AutoDocs Ultimate — Sistema de Entregas Técnicas",
       caption:
-        "Representação de como um documento entra em PDF, tem seus dados lidos automaticamente e sai pronto e padronizado.",
+        "Visão ilustrativa do fluxo completo: entrada de agendamentos e PDFs, geração automática de documentos e confirmações — telas internas privadas omitidas por confidencialidade.",
       isConceptualFallback: true,
       schematicVariant: "autodocs",
     },
     demo: {
       url: "https://github.com/isarloiola/autodocs_ultimate",
-      label: "Ver projeto no GitHub",
-      note: "Código e documentação técnica disponíveis publicamente no repositório do projeto.",
+      label: "Ver código no GitHub",
+      note: "Código-base e documentação técnica públicos no GitHub (sem dados internos de clientes ou filiais). Também posso apresentar o funcionamento em conversa.",
     },
   },
   {

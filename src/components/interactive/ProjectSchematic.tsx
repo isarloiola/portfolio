@@ -13,34 +13,6 @@ export function ProjectSchematic({ variant, title }: ProjectSchematicProps) {
         <span>{variant}</span>
       </div>
 
-      {variant === "entregas" ? (
-        <svg
-          viewBox="0 0 360 150"
-          role="img"
-          aria-label={`Esquema simplificado do funcionamento: ${title}`}
-          className="h-36 w-full"
-        >
-          <rect x="8" y="42" width="88" height="62" rx="8" className="fill-surface stroke-border-strong" strokeWidth="1.2" />
-          <text x="52" y="69" textAnchor="middle" className="fill-foreground font-mono text-[10px]">AGENDA</text>
-          <text x="52" y="86" textAnchor="middle" className="fill-foreground-muted font-mono text-[9px]">Entregas do dia</text>
-
-          <path d="M96 73H134" className="stroke-accent" strokeWidth="1.5" strokeDasharray="3 3" />
-          <circle cx="115" cy="73" r="3" className="fill-accent" />
-
-          <rect x="134" y="28" width="96" height="90" rx="10" className="fill-surface-elevated stroke-accent" strokeWidth="1.4" />
-          <text x="182" y="57" textAnchor="middle" className="fill-accent font-mono text-[10px]">EQUIPE</text>
-          <text x="182" y="75" textAnchor="middle" className="fill-foreground font-mono text-[9px]">Entregador</text>
-          <text x="182" y="92" textAnchor="middle" className="fill-foreground-muted font-mono text-[9px]">Conferências</text>
-
-          <path d="M230 73H264" className="stroke-accent" strokeWidth="1.5" strokeDasharray="3 3" />
-          <circle cx="247" cy="73" r="3" className="fill-accent" />
-
-          <rect x="264" y="42" width="88" height="62" rx="8" className="fill-surface stroke-border-strong" strokeWidth="1.2" />
-          <text x="308" y="69" textAnchor="middle" className="fill-foreground font-mono text-[10px]">REGISTRO</text>
-          <text x="308" y="86" textAnchor="middle" className="fill-status-live font-mono text-[9px]">Tudo em ordem</text>
-        </svg>
-      ) : null}
-
       {variant === "autodocs" ? (
         <svg
           viewBox="0 0 360 150"
@@ -48,22 +20,27 @@ export function ProjectSchematic({ variant, title }: ProjectSchematicProps) {
           aria-label={`Esquema simplificado do funcionamento: ${title}`}
           className="h-36 w-full"
         >
-          <rect x="12" y="34" width="76" height="82" rx="8" className="fill-surface stroke-border-strong" />
-          <text x="50" y="66" textAnchor="middle" className="fill-foreground font-mono text-[9px]">PDF / NOTA</text>
-          <text x="50" y="83" textAnchor="middle" className="fill-foreground-muted font-mono text-[8px]">Envio simples</text>
+          <rect x="8" y="30" width="82" height="90" rx="8" className="fill-surface stroke-border-strong" />
+          <text x="49" y="61" textAnchor="middle" className="fill-foreground font-mono text-[9px]">AGENDA</text>
+          <text x="49" y="77" textAnchor="middle" className="fill-foreground font-mono text-[9px]">+ PDFs</text>
+          <text x="49" y="95" textAnchor="middle" className="fill-foreground-muted font-mono text-[8px]">DANFE / Proposta</text>
 
-          <path d="M88 75H116" className="stroke-accent" strokeWidth="1.5" />
+          <path d="M90 75H116" className="stroke-accent" strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle cx="103" cy="75" r="3" className="fill-accent" />
 
-          <rect x="116" y="34" width="124" height="82" rx="8" className="fill-surface-elevated stroke-accent" strokeWidth="1.4" />
-          <text x="178" y="62" textAnchor="middle" className="fill-accent font-mono text-[10px]">AUTODOCS</text>
-          <text x="178" y="79" textAnchor="middle" className="fill-foreground font-mono text-[9px]">Lê e preenche</text>
-          <text x="178" y="96" textAnchor="middle" className="fill-foreground-muted font-mono text-[8px]">Sem digitação manual</text>
+          <rect x="116" y="24" width="128" height="102" rx="10" className="fill-surface-elevated stroke-accent" strokeWidth="1.4" />
+          <text x="180" y="54" textAnchor="middle" className="fill-accent font-mono text-[10px]">AUTODOCS</text>
+          <text x="180" y="72" textAnchor="middle" className="fill-foreground font-mono text-[9px]">Entregas + Docs</text>
+          <text x="180" y="89" textAnchor="middle" className="fill-foreground-muted font-mono text-[8px]">Lê PDF e preenche</text>
+          <text x="180" y="104" textAnchor="middle" className="fill-foreground-muted font-mono text-[8px]">Multi-loja · RBAC</text>
 
-          <path d="M240 75H268" className="stroke-accent" strokeWidth="1.5" />
+          <path d="M244 75H270" className="stroke-accent" strokeWidth="1.5" strokeDasharray="3 3" />
+          <circle cx="257" cy="75" r="3" className="fill-accent" />
 
-          <rect x="268" y="34" width="80" height="82" rx="8" className="fill-surface stroke-border-strong" />
-          <text x="308" y="66" textAnchor="middle" className="fill-foreground font-mono text-[9px]">ARQUIVOS</text>
-          <text x="308" y="83" textAnchor="middle" className="fill-status-live font-mono text-[8px]">Prontos (.zip)</text>
+          <rect x="270" y="30" width="82" height="90" rx="8" className="fill-surface stroke-border-strong" />
+          <text x="311" y="61" textAnchor="middle" className="fill-foreground font-mono text-[9px]">SAÍDAS</text>
+          <text x="311" y="77" textAnchor="middle" className="fill-status-live font-mono text-[9px]">ZIP / PDF</text>
+          <text x="311" y="95" textAnchor="middle" className="fill-foreground-muted font-mono text-[8px]">Forms · WA · Mail</text>
         </svg>
       ) : null}
 

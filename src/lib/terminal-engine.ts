@@ -54,7 +54,7 @@ export function executeTerminalCommand(rawInput: string): TerminalExecutionResul
         output: [
           { text: "Comandos disponíveis neste portfólio (Modo Dev):", tone: "accent" },
           { text: "  about               — Apresentação, cidade e stack técnica" },
-          { text: "  projects            — Lista dos 4 projetos publicados" },
+          { text: "  projects            — Lista dos projetos publicados" },
           { text: "  project <slug>      — Detalhes técnicos (ex: project autodocs-ultimate)" },
           { text: "  experience          — Trajetória acadêmica, profissional e projetos" },
           { text: "  lab                 — Frentes de estudo e experimentação" },

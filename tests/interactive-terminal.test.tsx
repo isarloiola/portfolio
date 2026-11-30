@@ -25,7 +25,7 @@ describe("InteractiveTerminal", () => {
     await user.type(input, "projects{Enter}");
 
     const log = screen.getByRole("log");
-    expect(within(log).getByText(/entregas-tecnicas/i)).toBeInTheDocument();
+    expect(within(log).getByText(/autodocs-ultimate/i)).toBeInTheDocument();
     expect(within(log).getByText(/cpd-core/i)).toBeInTheDocument();
 
     await user.keyboard("{ArrowUp}");

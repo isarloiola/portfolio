@@ -37,7 +37,7 @@ const QUICK_COMMANDS = [
   "help",
   "about",
   "projects",
-  "project entregas-tecnicas",
+  "project autodocs-ultimate",
   "lab",
   "contact",
   "theme",

@@ -18,19 +18,23 @@ describe("terminal-engine", () => {
     expect(joined).toContain("Python");
   });
 
-  it("lists all four active projects without marcenaria-pro", () => {
+  it("lists the three unified real projects", () => {
     const result = executeTerminalCommand("projects");
     const joined = result.output.map((l) => l.text).join("\n");
-    expect(joined).toContain("entregas-tecnicas");
     expect(joined).toContain("autodocs-ultimate");
     expect(joined).toContain("hokage22b");
     expect(joined).toContain("cpd-core");
+    expect(joined).not.toContain("entregas-tecnicas");
     expect(joined).not.toContain("marcenaria-pro");
   });
 
   it("returns details for valid project slug and error for unknown slug", () => {
-    const valid = executeTerminalCommand("project cpd-core");
-    expect(valid.output.some((l) => l.text.includes("CPD Core"))).toBe(true);
+    const valid = executeTerminalCommand("project autodocs-ultimate");
+    expect(
+      valid.output.some((l) =>
+        l.text.includes("AutoDocs Ultimate — Sistema de Entregas Técnicas"),
+      ),
+    ).toBe(true);
 
     const invalid = executeTerminalCommand("project nao-existe");
     expect(invalid.output[0]?.tone).toBe("error");

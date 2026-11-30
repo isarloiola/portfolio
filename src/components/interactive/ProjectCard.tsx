@@ -13,9 +13,10 @@ import type { ProjectItem } from "@/types/portfolio";
 
 interface ProjectCardProps {
   project: ProjectItem;
+  className?: string;
 }
 
-export function ProjectCard({ project }: ProjectCardProps) {
+export function ProjectCard({ project, className }: ProjectCardProps) {
   const [techOpen, setTechOpen] = useState(false);
 
   const handleMouseMove = (event: MouseEvent<HTMLElement>) => {
@@ -38,6 +39,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
         "group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-border-strong sm:p-6",
         "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:transition-opacity before:duration-300 group-hover:before:opacity-100",
         "before:bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),var(--accent-soft),transparent_65%)]",
+        className,
       )}
     >
       <div className="relative z-10 space-y-4">

@@ -11,8 +11,7 @@ type FilterValue = "todos" | ProjectCategory;
 
 const PROJECT_FILTERS: Array<{ id: FilterValue; label: string }> = [
   { id: "todos", label: "Todos" },
-  { id: "sistemas-corporativos", label: "Para Empresas" },
-  { id: "automacao-documental", label: "Automação" },
+  { id: "sistemas-corporativos", label: "Sistema em Produção" },
   { id: "ecossistema-digital", label: "Plataforma Digital" },
   { id: "ferramentas-internas", label: "Produtividade Interna" },
 ];
@@ -32,7 +31,7 @@ export function ProjectsSection() {
           index="02"
           eyebrow="Projetos reais"
           title="Soluções que já saíram do papel"
-          description="Veja o que cada projeto resolve na prática para quem usa. Se você for recrutador ou da área técnica, basta clicar em “Ver detalhes técnicos” em qualquer card."
+          description="Veja o que cada projeto resolve na prática para quem usa. Se você for recrutador ou da área técnica, clique em “Ver detalhes técnicos” em qualquer card."
         />
 
         <div
@@ -64,7 +63,15 @@ export function ProjectsSection() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {filteredProjects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
+            <ProjectCard
+              key={project.slug}
+              project={project}
+              className={
+                selectedCategory === "todos" && project.featured
+                  ? "md:col-span-2"
+                  : undefined
+              }
+            />
           ))}
         </div>
       </div>

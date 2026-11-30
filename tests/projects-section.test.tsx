@@ -20,15 +20,14 @@ vi.mock("next/link", () => ({
 }));
 
 describe("ProjectsSection", () => {
-  it("renders all four real projects, filters by category, and toggles technical details", async () => {
+  it("renders the unified flagship AutoDocs Ultimate project plus Hokage22B and CPD Core", async () => {
     const user = userEvent.setup();
     render(<ProjectsSection />);
 
     expect(
-      screen.getByRole("heading", { name: "Sistema de Entregas Técnicas" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { name: "AutoDocs Ultimate" }),
+      screen.getByRole("heading", {
+        name: "AutoDocs Ultimate — Sistema de Entregas Técnicas",
+      }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: "Hokage22B" }),
@@ -36,13 +35,12 @@ describe("ProjectsSection", () => {
     expect(
       screen.getByRole("heading", { name: "CPD Core" }),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("heading", { name: "Marcenaria Pro" }),
-    ).not.toBeInTheDocument();
 
-    await user.click(screen.getByRole("tab", { name: "Automação" }));
+    await user.click(screen.getByRole("tab", { name: "Sistema em Produção" }));
     expect(
-      screen.getByRole("heading", { name: "AutoDocs Ultimate" }),
+      screen.getByRole("heading", {
+        name: "AutoDocs Ultimate — Sistema de Entregas Técnicas",
+      }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "CPD Core" }),

@@ -5,12 +5,10 @@ export type ProjectStatus =
 
 export type ProjectCategory =
   | "sistemas-corporativos"
-  | "automacao-documental"
   | "ecossistema-digital"
   | "ferramentas-internas";
 
 export type SchematicVariant =
-  | "entregas"
   | "autodocs"
   | "hokage"
   | "cpd";

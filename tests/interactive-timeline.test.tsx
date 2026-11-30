@@ -18,7 +18,7 @@ describe("InteractiveTimeline", () => {
       screen.queryByText("Análise e Desenvolvimento de Sistemas"),
     ).not.toBeInTheDocument();
     expect(
-      screen.getByText("Sistema de Entregas Técnicas"),
+      screen.getByText("AutoDocs Ultimate — Sistema de Entregas Técnicas"),
     ).toBeInTheDocument();
   });
 });

@@ -5,8 +5,10 @@ import {
   LinkedInIcon,
   WhatsAppIcon,
 } from "@/components/ui/BrandIcons";
+import { LiveDot } from "@/components/ui/LiveDot";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { TiltCard3D } from "@/components/ui/TiltCard3D";
 import {
   DEFAULT_WHATSAPP_HREF,
   WHATSAPP_DISPLAY,
@@ -45,11 +47,12 @@ export function ContactSection() {
         <div className="grid gap-8 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-5">
             <Reveal>
-              <div className="rounded-2xl border border-status-live/35 bg-surface p-6">
-                <p className="font-mono text-[11px] uppercase tracking-wider text-status-live">
-                  Atendimento direto
-                </p>
-                <h3 className="mt-1 font-display text-lg font-semibold text-foreground">
+              <TiltCard3D tone="emerald" className="border-status-live/40 p-6">
+                <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-status-live">
+                  <LiveDot color="live" />
+                  <span>Atendimento direto</span>
+                </div>
+                <h3 className="mt-1.5 font-display text-lg font-semibold text-foreground">
                   Prefere falar rápido no WhatsApp?
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground-secondary">
@@ -59,12 +62,12 @@ export function ContactSection() {
                   href={DEFAULT_WHATSAPP_HREF}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-status-live px-4 text-xs font-semibold text-white transition-opacity hover:opacity-90"
+                  className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-status-live px-4 text-xs font-semibold text-white transition-all hover:opacity-90 active:scale-[0.98]"
                 >
                   <WhatsAppIcon className="h-4 w-4" />
                   <span>Chamar no WhatsApp</span>
                 </a>
-              </div>
+              </TiltCard3D>
             </Reveal>
 
             <Reveal delay={0.08}>
@@ -84,7 +87,7 @@ export function ContactSection() {
                           ? undefined
                           : "noopener noreferrer"
                       }
-                      className="flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-surface-elevated/50 p-3.5 transition-colors hover:border-accent/50"
+                      className="group/ch flex items-center justify-between gap-3 rounded-xl border border-border/80 bg-surface-elevated/50 p-3.5 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent/50"
                     >
                       <div className="flex items-center gap-3">
                         <ChannelIcon id={channel.id} />
@@ -98,7 +101,7 @@ export function ContactSection() {
                         </div>
                       </div>
                       <ExternalLink
-                        className="h-4 w-4 shrink-0 text-foreground-muted"
+                        className="h-4 w-4 shrink-0 text-foreground-muted transition-transform duration-150 group-hover/ch:translate-x-0.5 group-hover/ch:-translate-y-0.5 group-hover/ch:text-accent"
                         aria-hidden="true"
                       />
                     </a>

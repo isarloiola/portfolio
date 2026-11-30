@@ -1,4 +1,6 @@
 import type {
+  HokageConversionData,
+  HokageCurrencyCode,
   HokageJourneyTier,
   HokagePassportData,
   HokagePiPriceData,
@@ -9,10 +11,25 @@ import type {
 export const HOKAGE_API_BASE =
   "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1";
 
-export const HOKAGE_PASSPORT_API_URL = `${HOKAGE_API_BASE}/passaportes?u=hokage22b`;
+export const HOKAGE_PASSPORT_API_URL = `${HOKAGE_API_BASE}/passaportes?u=hokage22b&include_avatar=false&exclude_socials=whatsapp&exclude_community_links=true`;
+
+export const HOKAGE_OPENAPI_URL = `${HOKAGE_API_BASE}/openapi.json`;
 
 export const HOKAGE_PUBLIC_WALLET =
   "GA5FXF675WIQ47TQJP7X7ZK44ADLTKTKVYECRCVST6V3H5Z2MLB5XPUR";
+
+export function getHokageAvatarUrl(username: string): string {
+  const clean = username.trim().replace(/^@+/, "") || "hokage22b";
+  return `${HOKAGE_API_BASE}/passaportes/avatar?u=${encodeURIComponent(clean)}`;
+}
+
+export function getHokageBadgeUrl(
+  username: string,
+  theme: "dark" | "light" = "dark",
+): string {
+  const clean = username.trim().replace(/^@+/, "") || "hokage22b";
+  return `${HOKAGE_API_BASE}/badge?u=${encodeURIComponent(clean)}&theme=${theme}`;
+}
 
 export const FALLBACK_HOKAGE_PASSPORT: HokagePassportData = {
   username: "hokage22b",
@@ -22,7 +39,7 @@ export const FALLBACK_HOKAGE_PASSPORT: HokagePassportData = {
   levelName: "Fundador Oficial",
   isPiVerified: true,
   bio: "Fundador do HOKAGE22B.COM · Educação Web3, ferramentas para pioneiros e comércio seguro na Pi Network. Aceitando 100% Pi na Mainnet.",
-  avatarUrl: null,
+  avatarUrl: getHokageAvatarUrl("hokage22b"),
   walletAddress: HOKAGE_PUBLIC_WALLET,
   socials: {
     youtubeUrl: "https://www.youtube.com/@justhokage22b",
@@ -70,6 +87,7 @@ interface RawPassportObject {
   is_pi_verified?: boolean;
   bio?: string;
   avatar_url?: string | null;
+  avatar_image_url?: string | null;
   wallet_address?: string | null;
   socials?: {
     whatsapp_url?: string | null;
@@ -107,6 +125,8 @@ export interface HokagePassportFetchResult {
   notFound: boolean;
   error: string | null;
   latencyMs: number;
+  payloadBytes?: number;
+  etag?: string | null;
   rawPreview: unknown;
 }
 
@@ -128,14 +148,20 @@ function normalizeImageUrl(rawUrl: string | null | undefined): string | null {
   return `https://hokage22b.com/${rawUrl.replace(/^\/+/, "")}`;
 }
 
-function normalizeAvatarUrl(rawUrl: string | null | undefined): string | null {
-  if (!rawUrl) {
+function normalizeAvatarUrl(
+  avatarImageUrl: string | null | undefined,
+  avatarUrl: string | null | undefined,
+): string | null {
+  if (avatarImageUrl && /^https?:\/\//i.test(avatarImageUrl)) {
+    return avatarImageUrl;
+  }
+  if (!avatarUrl) {
     return null;
   }
-  if (rawUrl.startsWith("data:image/") || /^https?:\/\//i.test(rawUrl)) {
-    return rawUrl;
+  if (avatarUrl.startsWith("data:image/") || /^https?:\/\//i.test(avatarUrl)) {
+    return avatarUrl;
   }
-  return `https://hokage22b.com/${rawUrl.replace(/^\/+/, "")}`;
+  return `https://hokage22b.com/${avatarUrl.replace(/^\/+/, "")}`;
 }
 
 function normalizeTier(tier: string | undefined): HokageJourneyTier {
@@ -175,9 +201,9 @@ function sanitizeRawPreview(payload: unknown): unknown {
       ...parsed.data,
       passport: {
         ...p,
-        avatar_url: p.avatar_url?.startsWith("data:")
-          ? "[imagem base64]"
-          : p.avatar_url,
+        ...(p.avatar_url?.startsWith("data:")
+          ? { avatar_url: "[imagem base64]" }
+          : {}),
         ...(cleanSocials ? { socials: cleanSocials } : {}),
         ...(cleanProducts ? { products: cleanProducts } : {}),
       },
@@ -186,14 +212,11 @@ function sanitizeRawPreview(payload: unknown): unknown {
 }
 
 /**
- * Sanitiza a resposta da API pública do Hokage22B:
- * - Preserva carteira, selo, preços e redes individuais
- * - Remove links de grupo do WhatsApp (chat.whatsapp.com)
- * - Remove produtos ou mentorias ligados ao grupo da comunidade
+ * Sanitiza a resposta da API pública v1/v2 do Hokage22B.
  */
 export function sanitizeHokagePassport(
   payload: unknown,
-  latencyMs?: number,
+  meta?: { latencyMs?: number; payloadBytes?: number; etag?: string | null },
 ): HokagePassportData | null {
   const parsed = payload as RawPassportPayload | null;
   const passport = parsed?.data?.passport;
@@ -232,7 +255,7 @@ export function sanitizeHokagePassport(
     bio:
       passport.bio?.trim() ||
       "Passaporte digital verificado no ecossistema HOKAGE22B.",
-    avatarUrl: normalizeAvatarUrl(passport.avatar_url),
+    avatarUrl: normalizeAvatarUrl(passport.avatar_image_url, passport.avatar_url),
     walletAddress: passport.wallet_address?.trim() || null,
     socials: {
       youtubeUrl: normalizeHttpUrl(socials.youtube_url),
@@ -251,7 +274,11 @@ export function sanitizeHokagePassport(
           ? FALLBACK_HOKAGE_PASSPORT.products
           : [],
     isLiveFromApi: true,
-    ...(latencyMs !== undefined ? { latencyMs } : {}),
+    ...(meta?.latencyMs !== undefined ? { latencyMs: meta.latencyMs } : {}),
+    ...(meta?.payloadBytes !== undefined
+      ? { payloadBytes: meta.payloadBytes }
+      : {}),
+    ...(meta?.etag !== undefined ? { etag: meta.etag } : {}),
   };
 }
 
@@ -260,7 +287,7 @@ export async function fetchHokagePassportResult(
   signal?: AbortSignal,
 ): Promise<HokagePassportFetchResult> {
   const clean = username.trim().replace(/^@+/, "") || "hokage22b";
-  const url = `${HOKAGE_API_BASE}/passaportes?u=${encodeURIComponent(clean)}`;
+  const url = `${HOKAGE_API_BASE}/passaportes?u=${encodeURIComponent(clean)}&include_avatar=false&exclude_socials=whatsapp&exclude_community_links=true`;
   const start = performance.now();
 
   try {
@@ -272,7 +299,10 @@ export async function fetchHokagePassportResult(
       },
     });
     const latencyMs = Math.max(1, Math.round(performance.now() - start));
-    const json: unknown = await response.json();
+    const rawText = await response.text();
+    const payloadBytes = rawText.length;
+    const etag = response.headers.get("etag");
+    const json: unknown = JSON.parse(rawText);
 
     if (!response.ok || (json as RawPassportPayload | null)?.ok === false) {
       return {
@@ -280,17 +310,25 @@ export async function fetchHokagePassportResult(
         notFound: response.status === 404,
         error: `Nenhum Passaporte encontrado para @${clean}.`,
         latencyMs,
+        payloadBytes,
+        etag,
         rawPreview: json,
       };
     }
 
-    const sanitized = sanitizeHokagePassport(json, latencyMs);
+    const sanitized = sanitizeHokagePassport(json, {
+      latencyMs,
+      payloadBytes,
+      etag,
+    });
     if (!sanitized) {
       return {
         passport: null,
         notFound: true,
         error: `Nenhum Passaporte encontrado para @${clean}.`,
         latencyMs,
+        payloadBytes,
+        etag,
         rawPreview: json,
       };
     }
@@ -300,6 +338,8 @@ export async function fetchHokagePassportResult(
       notFound: false,
       error: null,
       latencyMs,
+      payloadBytes,
+      etag,
       rawPreview: sanitizeRawPreview(json),
     };
   } catch {
@@ -378,18 +418,19 @@ export async function fetchPiPrice(
   }
 }
 
-export async function validatePiWallet(
-  address: string,
+export async function convertPiCurrency(
+  amount: number,
+  from: HokageCurrencyCode,
+  to: HokageCurrencyCode,
   signal?: AbortSignal,
-): Promise<HokageWalletValidationData | null> {
-  const clean = address.trim();
-  if (!clean) {
+): Promise<HokageConversionData | null> {
+  if (!Number.isFinite(amount) || amount <= 0) {
     return null;
   }
   const start = performance.now();
   try {
     const response = await fetch(
-      `${HOKAGE_API_BASE}/tools/validate-wallet?address=${encodeURIComponent(clean)}`,
+      `${HOKAGE_API_BASE}/tools/convert?amount=${encodeURIComponent(String(amount))}&from=${from}&to=${to}`,
       {
         ...(signal ? { signal } : {}),
         headers: {
@@ -401,12 +442,71 @@ export async function validatePiWallet(
     const latencyMs = Math.max(1, Math.round(performance.now() - start));
     const json = (await response.json()) as {
       ok?: boolean;
+      data?: {
+        amount?: number;
+        from?: HokageCurrencyCode;
+        to?: HokageCurrencyCode;
+        converted_amount?: number;
+        rate?: number;
+        pi_price_brl?: number;
+        pi_price_usd?: number;
+        source?: string;
+        updated_at?: string;
+      };
+    };
+
+    if (!response.ok || !json?.ok || !json.data) {
+      return null;
+    }
+
+    return {
+      amount: Number(json.data.amount ?? amount),
+      from: json.data.from ?? from,
+      to: json.data.to ?? to,
+      convertedAmount: Number(json.data.converted_amount ?? 0),
+      rate: Number(json.data.rate ?? 0),
+      piPriceBrl: Number(json.data.pi_price_brl ?? 0),
+      piPriceUsd: Number(json.data.pi_price_usd ?? 0),
+      source: json.data.source ?? "coingecko",
+      updatedAt: json.data.updated_at ?? "",
+      latencyMs,
+      raw: json,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function validatePiWallet(
+  address: string,
+  signal?: AbortSignal,
+): Promise<HokageWalletValidationData | null> {
+  const clean = address.trim();
+  if (!clean) {
+    return null;
+  }
+  const start = performance.now();
+  try {
+    const response = await fetch(`${HOKAGE_API_BASE}/tools/validate-wallet`, {
+      method: "POST",
+      ...(signal ? { signal } : {}),
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+        "X-Hokage-Client": "isar-portfolio",
+      },
+      body: JSON.stringify({ address: clean }),
+    });
+    const latencyMs = Math.max(1, Math.round(performance.now() - start));
+    const json = (await response.json()) as {
+      ok?: boolean;
       error?: string;
       data?: {
         valid?: boolean;
         is_valid?: boolean;
         is_secret_key?: boolean;
         secret_key_detected?: boolean;
+        error_code?: string;
         warning?: string;
         message?: string;
         reason?: string;
@@ -417,13 +517,14 @@ export async function validatePiWallet(
     const isSecretKey =
       Boolean(data.is_secret_key) ||
       Boolean(data.secret_key_detected) ||
+      data.error_code === "SECRET_KEY_DETECTED" ||
       /^S[A-Z2-7]{20,}/i.test(clean);
     const valid = Boolean(data.valid ?? data.is_valid) && !isSecretKey;
 
     const message =
       data.warning ||
-      data.message ||
       data.reason ||
+      data.message ||
       json.error ||
       (isSecretKey
         ? "Alerta Anti-Golpe: chave secreta (S...) detectada e bloqueada."
@@ -435,6 +536,7 @@ export async function validatePiWallet(
       address: clean,
       valid,
       isSecretKey,
+      errorCode: data.error_code,
       message,
       latencyMs,
       raw: json,

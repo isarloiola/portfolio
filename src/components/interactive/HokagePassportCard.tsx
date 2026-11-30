@@ -21,6 +21,7 @@ import {
   Wallet,
 } from "lucide-react";
 import { useEffect, useState, type FormEvent, type MouseEvent } from "react";
+import { AnimatedTabs, type TabOption } from "@/components/ui/AnimatedTabs";
 import { LiveDot } from "@/components/ui/LiveDot";
 import { profileData } from "@/data/profile";
 import { cn } from "@/lib/cn";
@@ -31,6 +32,13 @@ import {
 } from "@/lib/hokage-api";
 import { withBasePath } from "@/lib/paths";
 import type { HokageJourneyTier, HokagePassportData } from "@/types/portfolio";
+
+type WidgetMode = "full" | "compact";
+
+const WIDGET_MODES: Array<TabOption<WidgetMode>> = [
+  { id: "full", label: "Passaporte Completo" },
+  { id: "compact", label: "Widget v2 (Compacto)" },
+];
 
 function HokageEmblem({ className }: { className?: string }) {
   return (
@@ -99,7 +107,7 @@ function tierBadgeStyle(tier: HokageJourneyTier): string {
     return "border-amber-500/45 bg-amber-500/15 text-amber-600 dark:text-amber-300";
   }
   if (tier === "construtor") {
-    return "border-violet-500/45 bg-violet-500/15 text-violet-600 dark:text-violet-300";
+    return "border-sky-500/45 bg-sky-500/15 text-sky-700 dark:text-sky-300";
   }
   return "border-emerald-500/45 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300";
 }
@@ -114,6 +122,7 @@ export function HokagePassportCard({
   const [passport, setPassport] = useState<HokagePassportData>(
     FALLBACK_HOKAGE_PASSPORT,
   );
+  const [mode, setMode] = useState<WidgetMode>("full");
   const [searchInput, setSearchInput] = useState("hokage22b");
   const [loading, setLoading] = useState(false);
   const [lookupError, setLookupError] = useState<string | null>(null);
@@ -121,6 +130,12 @@ export function HokagePassportCard({
   const [brokenImages, setBrokenImages] = useState<Record<string, boolean>>({});
 
   const prefersReducedMotion = useReducedMotion();
+  const isTouchOnly =
+    typeof window !== "undefined" &&
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(pointer: coarse)").matches;
+  const tiltDisabled = Boolean(prefersReducedMotion) || isTouchOnly;
+
   const mouseX = useMotionValue(0.5);
   const mouseY = useMotionValue(0.5);
   const smoothX = useSpring(mouseX, { stiffness: 220, damping: 24 });
@@ -129,7 +144,7 @@ export function HokagePassportCard({
   const rotateY = useTransform(smoothX, [0, 1], [-3.5, 3.5]);
   const glareX = useTransform(smoothX, [0, 1], [0, 100]);
   const glareY = useTransform(smoothY, [0, 1], [0, 100]);
-  const glareBg = useMotionTemplate`radial-gradient(360px circle at ${glareX}% ${glareY}%, rgba(249, 115, 22, 0.12), transparent 65%)`;
+  const glareBg = useMotionTemplate`radial-gradient(360px circle at ${glareX}% ${glareY}%, rgba(249, 115, 22, 0.14), transparent 65%)`;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -186,7 +201,7 @@ export function HokagePassportCard({
   };
 
   const handleMouseMove = (event: MouseEvent<HTMLDivElement>) => {
-    if (prefersReducedMotion) return;
+    if (tiltDisabled) return;
     const rect = event.currentTarget.getBoundingClientRect();
     mouseX.set((event.clientX - rect.left) / Math.max(rect.width, 1));
     mouseY.set((event.clientY - rect.top) / Math.max(rect.height, 1));
@@ -213,8 +228,31 @@ export function HokagePassportCard({
     { label: "Site", href: activePassport.socials.websiteUrl },
   ].filter((item): item is { label: string; href: string } => Boolean(item.href));
 
+  const kbLabel = activePassport.payloadBytes
+    ? `${(activePassport.payloadBytes / 1024).toFixed(1)} KB`
+    : null;
+
   return (
     <div className="space-y-3">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <AnimatedTabs
+          tabs={WIDGET_MODES}
+          activeId={mode}
+          onChange={setMode}
+          layoutId="hokage-widget-mode"
+          ariaLabel="Alternar visualização do Passaporte"
+        />
+        {activePassport.isLiveFromApi && activePassport.latencyMs ? (
+          <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-foreground-muted">
+            <LiveDot color="live" />
+            <span>
+              Ao vivo · {activePassport.latencyMs}ms
+              {kbLabel ? ` · ${kbLabel}` : ""}
+            </span>
+          </span>
+        ) : null}
+      </div>
+
       <form
         onSubmit={handleSearch}
         className="flex flex-wrap items-center gap-2 rounded-xl border border-border bg-surface p-2"
@@ -266,7 +304,7 @@ export function HokagePassportCard({
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
           style={
-            prefersReducedMotion
+            tiltDisabled
               ? undefined
               : {
                   rotateX,
@@ -274,9 +312,9 @@ export function HokagePassportCard({
                   transformStyle: "preserve-3d",
                 }
           }
-          className="relative overflow-hidden rounded-2xl border border-amber-500/35 bg-surface p-5 shadow-lg sm:p-6"
+          className="relative overflow-hidden rounded-2xl border border-amber-500/40 bg-surface p-5 shadow-lg sm:p-6"
         >
-          {!prefersReducedMotion ? (
+          {!tiltDisabled ? (
             <motion.div
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 z-0"
@@ -286,7 +324,7 @@ export function HokagePassportCard({
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -right-6 -bottom-8 z-0 h-40 w-40 opacity-[0.07]"
+            className="pointer-events-none absolute -right-6 -bottom-8 z-0 h-40 w-40 opacity-[0.075]"
           >
             <HokageEmblem className="h-full w-full" />
           </div>
@@ -300,177 +338,209 @@ export function HokagePassportCard({
                 </span>
               </div>
 
-              <div className="flex items-center gap-2">
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
-                    tierBadgeStyle(activePassport.journeyTier),
-                  )}
-                >
-                  {activePassport.levelName}
-                </span>
-                <span className="inline-flex items-center gap-1.5 font-mono text-[10px] text-foreground-muted">
-                  <LiveDot color={activePassport.isLiveFromApi ? "live" : "amber"} />
-                  <span>
-                    {activePassport.isLiveFromApi && activePassport.latencyMs
-                      ? `Ao vivo · ${activePassport.latencyMs}ms`
-                      : "Passaporte"}
-                  </span>
-                </span>
-              </div>
+              <span
+                className={cn(
+                  "inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-semibold",
+                  tierBadgeStyle(activePassport.journeyTier),
+                )}
+              >
+                {activePassport.levelName}
+              </span>
             </div>
 
-            <div className="flex items-start gap-4">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-amber-500/45 bg-surface-elevated">
-                {avatarSrc && !brokenImages[`avatar-${activePassport.username}`] ? (
-                  /* eslint-disable-next-line @next/next/no-img-element -- Suporte dinâmico a avatar retornado pela API ou asset estático com basePath */
-                  <img
-                    src={avatarSrc}
-                    alt={`Avatar de ${activePassport.handle}`}
-                    width={128}
-                    height={128}
-                    onError={() =>
-                      setBrokenImages((prev) => ({
-                        ...prev,
-                        [`avatar-${activePassport.username}`]: true,
-                      }))
-                    }
-                    className="h-full w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-full w-full items-center justify-center font-display text-lg font-bold text-amber-500">
-                    {activePassport.username.slice(0, 2).toUpperCase()}
+            {mode === "compact" ? (
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <div className="h-12 w-12 shrink-0 overflow-hidden rounded-xl border border-amber-500/45 bg-surface-elevated">
+                    {avatarSrc && !brokenImages[`avatar-${activePassport.username}`] ? (
+                      /* eslint-disable-next-line @next/next/no-img-element -- Suporte a avatar cacheável da API v2 ou asset local */
+                      <img
+                        src={avatarSrc}
+                        alt={`Avatar de ${activePassport.handle}`}
+                        width={96}
+                        height={96}
+                        onError={() =>
+                          setBrokenImages((prev) => ({
+                            ...prev,
+                            [`avatar-${activePassport.username}`]: true,
+                          }))
+                        }
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center font-display text-sm font-bold text-amber-500">
+                        {activePassport.username.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
                   </div>
-                )}
-              </div>
-
-              <div className="min-w-0 flex-1 space-y-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display text-xl font-bold text-foreground">
-                    {activePassport.handle}
-                  </h3>
-                  {activePassport.isPiVerified ? (
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
-                      <ShieldCheck className="h-3 w-3" aria-hidden="true" />
-                      <span>Verificado</span>
-                    </span>
-                  ) : null}
+                  <div className="min-w-0">
+                    <h3 className="font-display text-lg font-bold text-foreground">
+                      {activePassport.handle}
+                    </h3>
+                    <p className="line-clamp-2 text-xs text-foreground-secondary">
+                      {activePassport.bio.slice(0, 110)}
+                    </p>
+                  </div>
                 </div>
-                <p className="text-xs leading-relaxed text-foreground-secondary sm:text-sm">
-                  {activePassport.bio}
+                <p className="rounded-lg border border-border/80 bg-canvas/60 px-3 py-2 font-mono text-[11px] text-foreground-muted">
+                  Prévia do modo compacto incorporável em qualquer site com 2 linhas de HTML.
                 </p>
               </div>
-            </div>
+            ) : (
+              <>
+                <div className="flex items-start gap-4">
+                  <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl border-2 border-amber-500/45 bg-surface-elevated">
+                    {avatarSrc && !brokenImages[`avatar-${activePassport.username}`] ? (
+                      /* eslint-disable-next-line @next/next/no-img-element -- Suporte dinâmico a avatar da API v2 ou asset estático */
+                      <img
+                        src={avatarSrc}
+                        alt={`Avatar de ${activePassport.handle}`}
+                        width={128}
+                        height={128}
+                        onError={() =>
+                          setBrokenImages((prev) => ({
+                            ...prev,
+                            [`avatar-${activePassport.username}`]: true,
+                          }))
+                        }
+                        className="h-full w-full object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center font-display text-lg font-bold text-amber-500">
+                        {activePassport.username.slice(0, 2).toUpperCase()}
+                      </div>
+                    )}
+                  </div>
 
-            {socialItems.length > 0 ? (
-              <div className="flex flex-wrap gap-2">
-                {socialItems.map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group/soc inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated/70 px-3 py-1.5 text-xs font-medium text-foreground-secondary transition-colors hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-300"
-                  >
-                    <span>{social.label}</span>
-                    <ExternalLink
-                      className="h-3 w-3 transition-transform duration-150 group-hover/soc:translate-x-0.5 group-hover/soc:-translate-y-0.5"
-                      aria-hidden="true"
-                    />
-                  </a>
-                ))}
-              </div>
-            ) : null}
+                  <div className="min-w-0 flex-1 space-y-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-display text-xl font-bold text-foreground">
+                        {activePassport.handle}
+                      </h3>
+                      {activePassport.isPiVerified ? (
+                        <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">
+                          <ShieldCheck className="h-3 w-3" aria-hidden="true" />
+                          <span>Verificado</span>
+                        </span>
+                      ) : null}
+                    </div>
+                    <p className="text-xs leading-relaxed text-foreground-secondary sm:text-sm">
+                      {activePassport.bio}
+                    </p>
+                  </div>
+                </div>
 
-            <div className="space-y-2.5 border-t border-border/80 pt-4">
-              <div className="flex items-center justify-between">
-                <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
-                  <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>Produtos &amp; Materiais no Passaporte</span>
-                </span>
-                <span className="font-mono text-[11px] text-foreground-muted">
-                  {activePassport.products.length} itens
-                </span>
-              </div>
-
-              {activePassport.products.length > 0 ? (
-                <div className="space-y-2.5">
-                  {activePassport.products.map((product) => {
-                    const imgBroken = Boolean(
-                      product.imageUrl && brokenImages[product.imageUrl],
-                    );
-                    return (
+                {socialItems.length > 0 ? (
+                  <div className="flex flex-wrap gap-2">
+                    {socialItems.map((social) => (
                       <a
-                        key={product.title}
-                        href={product.link}
+                        key={social.label}
+                        href={social.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group/prod flex items-center gap-3 rounded-xl border border-border bg-canvas/75 p-2.5 transition-all duration-150 hover:border-amber-500/50 hover:bg-surface-elevated/70"
+                        className="group/soc inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated/70 px-3 py-1.5 text-xs font-medium text-foreground-secondary transition-colors hover:border-amber-500/50 hover:text-amber-600 dark:hover:text-amber-300"
                       >
-                        <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-border bg-surface-elevated">
-                          {product.imageUrl && !imgBroken ? (
-                            /* eslint-disable-next-line @next/next/no-img-element -- Capas remotas vindas da API do Hokage22B */
-                            <img
-                              src={product.imageUrl}
-                              alt={`Capa: ${product.title}`}
-                              width={112}
-                              height={112}
-                              loading="lazy"
-                              onError={() =>
-                                setBrokenImages((prev) => ({
-                                  ...prev,
-                                  [product.imageUrl!]: true,
-                                }))
-                              }
-                              className="h-full w-full object-cover transition-transform duration-200 group-hover/prod:scale-105"
-                            />
-                          ) : (
-                            <div className="flex h-full w-full items-center justify-center text-amber-500">
-                              <BookOpen className="h-5 w-5" aria-hidden="true" />
-                            </div>
-                          )}
-                        </div>
-
-                        <div className="min-w-0 flex-1">
-                          <div className="flex flex-wrap items-center gap-1.5">
-                            {product.badge ? (
-                              <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-700 dark:text-amber-300">
-                                {product.badge}
-                              </span>
-                            ) : null}
-                            {product.priceFiat ? (
-                              <span className="font-mono text-[11px] font-semibold text-status-live">
-                                {product.priceFiat}
-                              </span>
-                            ) : null}
-                            {product.pricePi ? (
-                              <span className="font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-400">
-                                {product.pricePi}
-                              </span>
-                            ) : null}
-                          </div>
-
-                          <p className="mt-1 truncate text-xs font-semibold text-foreground group-hover/prod:text-amber-600 dark:group-hover/prod:text-amber-300 sm:text-sm">
-                            {product.title}
-                          </p>
-                          <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-accent">
-                            <span>{product.cta}</span>
-                            <ArrowUpRight
-                              className="h-3 w-3 transition-transform duration-150 group-hover/prod:translate-x-0.5 group-hover/prod:-translate-y-0.5"
-                              aria-hidden="true"
-                            />
-                          </p>
-                        </div>
+                        <span>{social.label}</span>
+                        <ExternalLink
+                          className="h-3 w-3 transition-transform duration-150 group-hover/soc:translate-x-0.5 group-hover/soc:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
                       </a>
-                    );
-                  })}
+                    ))}
+                  </div>
+                ) : null}
+
+                <div className="space-y-2.5 border-t border-border/80 pt-4">
+                  <div className="flex items-center justify-between">
+                    <span className="inline-flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                      <BookOpen className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>Produtos &amp; Materiais no Passaporte</span>
+                    </span>
+                    <span className="font-mono text-[11px] text-foreground-muted">
+                      {activePassport.products.length} itens
+                    </span>
+                  </div>
+
+                  {activePassport.products.length > 0 ? (
+                    <div className="space-y-2.5">
+                      {activePassport.products.map((product) => {
+                        const imgBroken = Boolean(
+                          product.imageUrl && brokenImages[product.imageUrl],
+                        );
+                        return (
+                          <a
+                            key={product.title}
+                            href={product.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="group/prod flex items-center gap-3 rounded-xl border border-border bg-canvas/75 p-2.5 transition-all duration-150 hover:border-amber-500/50 hover:bg-surface-elevated/70"
+                          >
+                            <div className="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-border bg-surface-elevated">
+                              {product.imageUrl && !imgBroken ? (
+                                /* eslint-disable-next-line @next/next/no-img-element -- Capas absolutas vindas da API v2 do Hokage22B */
+                                <img
+                                  src={product.imageUrl}
+                                  alt={`Capa: ${product.title}`}
+                                  width={112}
+                                  height={112}
+                                  loading="lazy"
+                                  onError={() =>
+                                    setBrokenImages((prev) => ({
+                                      ...prev,
+                                      [product.imageUrl!]: true,
+                                    }))
+                                  }
+                                  className="h-full w-full object-cover transition-transform duration-200 group-hover/prod:scale-105"
+                                />
+                              ) : (
+                                <div className="flex h-full w-full items-center justify-center text-amber-500">
+                                  <BookOpen className="h-5 w-5" aria-hidden="true" />
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                {product.badge ? (
+                                  <span className="rounded bg-amber-500/15 px-1.5 py-0.5 font-mono text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                                    {product.badge}
+                                  </span>
+                                ) : null}
+                                {product.priceFiat ? (
+                                  <span className="font-mono text-[11px] font-semibold text-status-live">
+                                    {product.priceFiat}
+                                  </span>
+                                ) : null}
+                                {product.pricePi ? (
+                                  <span className="font-mono text-[11px] font-semibold text-amber-600 dark:text-amber-400">
+                                    {product.pricePi}
+                                  </span>
+                                ) : null}
+                              </div>
+
+                              <p className="mt-1 truncate text-xs font-semibold text-foreground group-hover/prod:text-amber-600 dark:group-hover/prod:text-amber-300 sm:text-sm">
+                                {product.title}
+                              </p>
+                              <p className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-accent">
+                                <span>{product.cta}</span>
+                                <ArrowUpRight
+                                  className="h-3 w-3 transition-transform duration-150 group-hover/prod:translate-x-0.5 group-hover/prod:-translate-y-0.5"
+                                  aria-hidden="true"
+                                />
+                              </p>
+                            </div>
+                          </a>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <p className="rounded-xl border border-border/80 bg-canvas/50 p-3 text-xs text-foreground-muted">
+                      Este Passaporte ainda não possui produtos públicos listados.
+                    </p>
+                  )}
                 </div>
-              ) : (
-                <p className="rounded-xl border border-border/80 bg-canvas/50 p-3 text-xs text-foreground-muted">
-                  Este Passaporte ainda não possui produtos públicos listados.
-                </p>
-              )}
-            </div>
+              </>
+            )}
 
             <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border/80 pt-4">
               {activePassport.walletAddress ? (

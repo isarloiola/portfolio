@@ -2,9 +2,11 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import {
+  ArrowRightLeft,
   Check,
   Copy,
   ExternalLink,
+  FileCode2,
   Loader2,
   Play,
   ShieldAlert,
@@ -15,44 +17,67 @@ import { AnimatedTabs, type TabOption } from "@/components/ui/AnimatedTabs";
 import { Badge } from "@/components/ui/Badge";
 import { LiveDot } from "@/components/ui/LiveDot";
 import {
+  HOKAGE_OPENAPI_URL,
   HOKAGE_PUBLIC_WALLET,
+  convertPiCurrency,
   fetchHokagePassportResult,
-  fetchPiPrice,
+  getHokageBadgeUrl,
   validatePiWallet,
 } from "@/lib/hokage-api";
 import type {
-  HokagePiPriceData,
+  HokageConversionData,
+  HokageCurrencyCode,
   HokageWalletValidationData,
 } from "@/types/portfolio";
 
-type EndpointTab = "passaporte" | "cotacao" | "validador";
-type CodeTab = "widget" | "fetch" | "sdk";
+type EndpointTab = "passaporte" | "conversor" | "validador" | "badge" | "openapi";
+type CodeTab = "widget" | "esm" | "ts" | "post";
 
 const ENDPOINT_TABS: Array<TabOption<EndpointTab>> = [
-  { id: "passaporte", label: "Passaporte" },
-  { id: "cotacao", label: "Cotação Pi" },
-  { id: "validador", label: "Validador Anti-Golpe" },
+  { id: "passaporte", label: "Passaporte 1,8 KB" },
+  { id: "conversor", label: "Conversor π ↔ R$" },
+  { id: "validador", label: "Validador POST" },
+  { id: "badge", label: "Badge SVG" },
+  { id: "openapi", label: "OpenAPI 3.1" },
 ];
 
 const CODE_TABS: Array<TabOption<CodeTab>> = [
-  { id: "widget", label: "Widget (2 linhas)" },
-  { id: "fetch", label: "JavaScript (fetch)" },
-  { id: "sdk", label: "SDK HokageAPI" },
+  { id: "widget", label: "Widget v2 (2 linhas)" },
+  { id: "esm", label: "SDK ESM" },
+  { id: "ts", label: "TypeScript" },
+  { id: "post", label: "POST Validador" },
 ];
 
 const CODE_SNIPPETS: Record<CodeTab, string> = {
-  widget: `<div data-hokage-passport="hokage22b" data-theme="dark"></div>
+  widget: `<div
+  data-hokage-passport="hokage22b"
+  data-layout="full"
+  data-theme="auto"
+  data-hide="whatsapp"
+></div>
 <script src="https://hokage22b.com/assets/js/hokage-embed.js" async></script>`,
-  fetch: `const res = await fetch(
-  "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/passaportes?u=hokage22b"
+  esm: `import { createClient } from "https://hokage22b.com/assets/js/hokage-sdk.mjs";
+
+const hokage = createClient({ appName: "meu-app" });
+const { passport } = await hokage.getPassport("hokage22b", {
+  includeAvatar: false,
+  excludeSocials: ["whatsapp"],
+  excludeCommunityLinks: true,
+});`,
+  ts: `/// <reference path="./hokage-sdk.d.ts" />
+import type { HokagePassportDetail } from "hokage-sdk";
+
+// Contratos tipados disponíveis em:
+// https://hokage22b.com/assets/js/hokage-sdk.d.ts`,
+  post: `const res = await fetch(
+  "https://yhzoehwkuxteihsnagcj.supabase.co/functions/v1/public-api/v1/tools/validate-wallet",
+  {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ address: carteira }),
+  }
 );
-const { data } = await res.json();
-console.log(data.passport.handle, data.passport.products);`,
-  sdk: `<script src="https://hokage22b.com/assets/js/hokage-sdk.js"></script>
-<script>
-  const { passport } = await HokageAPI.getPassport("hokage22b");
-  const cotacao = await HokageAPI.getPiPrice("BRL");
-</script>`,
+const { data } = await res.json(); // { valid, is_secret_key, error_code }`,
 };
 
 const SAMPLE_SECRET_EXAMPLE =
@@ -64,13 +89,24 @@ export function HokageApiPlayground() {
   const [loading, setLoading] = useState(false);
 
   const [passportJson, setPassportJson] = useState<string | null>(null);
-  const [passportLatency, setPassportLatency] = useState<number | null>(null);
+  const [passportMeta, setPassportMeta] = useState<{
+    latencyMs: number;
+    bytes?: number;
+    etag?: string | null;
+  } | null>(null);
 
-  const [piPrice, setPiPrice] = useState<HokagePiPriceData | null>(null);
+  const [convertAmount, setConvertAmount] = useState("7.5");
+  const [convertPair, setConvertPair] = useState<
+    `${HokageCurrencyCode}->${HokageCurrencyCode}`
+  >("PI->BRL");
+  const [conversion, setConversion] = useState<HokageConversionData | null>(null);
 
   const [walletInput, setWalletInput] = useState(HOKAGE_PUBLIC_WALLET);
   const [walletResult, setWalletResult] =
     useState<HokageWalletValidationData | null>(null);
+
+  const [badgeTheme, setBadgeTheme] = useState<"dark" | "light">("dark");
+  const [badgeCopied, setBadgeCopied] = useState(false);
 
   const [codeCopied, setCodeCopied] = useState(false);
 
@@ -78,18 +114,26 @@ export function HokageApiPlayground() {
     setLoading(true);
     const res = await fetchHokagePassportResult("hokage22b");
     setLoading(false);
-    setPassportLatency(res.latencyMs);
-    setPassportJson(
-      JSON.stringify(res.rawPreview ?? res.passport, null, 2),
-    );
+    setPassportMeta({
+      latencyMs: res.latencyMs,
+      bytes: res.payloadBytes,
+      etag: res.etag,
+    });
+    setPassportJson(JSON.stringify(res.rawPreview ?? res.passport, null, 2));
   };
 
-  const runPiPriceTest = async () => {
+  const runConversionTest = async () => {
+    const amount = Number(convertAmount.replace(",", "."));
+    if (!Number.isFinite(amount) || amount <= 0) return;
+    const [from, to] = convertPair.split("->") as [
+      HokageCurrencyCode,
+      HokageCurrencyCode,
+    ];
     setLoading(true);
-    const res = await fetchPiPrice("BRL");
+    const res = await convertPiCurrency(amount, from, to);
     setLoading(false);
     if (res) {
-      setPiPrice(res);
+      setConversion(res);
     }
   };
 
@@ -107,13 +151,25 @@ export function HokageApiPlayground() {
     }
   };
 
+  const handleCopyBadgeMarkdown = async () => {
+    const url = getHokageBadgeUrl("hokage22b", badgeTheme);
+    const md = `[![Hokage22B](${url})](https://hokage22b.com/pioneiro?u=hokage22b)`;
+    try {
+      await navigator.clipboard.writeText(md);
+      setBadgeCopied(true);
+      window.setTimeout(() => setBadgeCopied(false), 2000);
+    } catch {
+      // Ignora silenciosamente
+    }
+  };
+
   const handleCopyCode = async () => {
     try {
       await navigator.clipboard.writeText(CODE_SNIPPETS[codeTab]);
       setCodeCopied(true);
       window.setTimeout(() => setCodeCopied(false), 2000);
     } catch {
-      // Ignora silenciosamente se clipboard não estiver disponível
+      // Ignora silenciosamente
     }
   };
 
@@ -123,7 +179,7 @@ export function HokageApiPlayground() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface-elevated px-3 py-1 font-mono text-[11px] text-foreground-secondary">
             <LiveDot color="live" />
-            <span>API Aberta · Zero Servidor · CORS *</span>
+            <span>API v2 Aberta · ETag · Zero Servidor</span>
           </div>
           <a
             href="https://hokage22b.com/construir"
@@ -141,7 +197,7 @@ export function HokageApiPlayground() {
             Teste a API Pública do Hokage22B ao vivo
           </h3>
           <p className="text-xs leading-relaxed text-foreground-secondary sm:text-sm">
-            Outros sites, bots e lojas podem consultar Passaportes, cotação Pi e validação de segurança sem precisar de servidor próprio.
+            Experimente as rotas reais: Passaporte enxuto (1,8 KB), conversor π ↔ moeda local, validador seguro via POST, Badge SVG e contrato OpenAPI 3.1.
           </p>
         </div>
 
@@ -165,7 +221,7 @@ export function HokageApiPlayground() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <code className="font-mono text-[11px] text-accent">
-                  GET /v1/passaportes?u=hokage22b
+                  GET /v1/passaportes?u=hokage22b&amp;include_avatar=false
                 </code>
                 <button
                   type="button"
@@ -182,13 +238,22 @@ export function HokageApiPlayground() {
                 </button>
               </div>
 
-              {passportJson ? (
+              {passportJson && passportMeta ? (
                 <div className="space-y-2">
-                  <div className="flex items-center gap-2">
-                    <Badge variant="live">200 OK · {passportLatency}ms</Badge>
-                    <span className="text-[11px] text-foreground-muted">
-                      Resposta real da API
-                    </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="live">
+                      200 OK · {passportMeta.latencyMs}ms
+                    </Badge>
+                    {passportMeta.bytes ? (
+                      <Badge variant="accent">
+                        {(passportMeta.bytes / 1024).toFixed(2)} KB enxuto
+                      </Badge>
+                    ) : null}
+                    {passportMeta.etag ? (
+                      <span className="font-mono text-[10px] text-foreground-muted">
+                        ETag: {passportMeta.etag}
+                      </span>
+                    ) : null}
                   </div>
                   <pre className="max-h-40 overflow-auto rounded-lg border border-border bg-surface p-3 font-mono text-[11px] leading-relaxed text-foreground-secondary">
                     {passportJson}
@@ -196,58 +261,95 @@ export function HokageApiPlayground() {
                 </div>
               ) : (
                 <p className="text-xs text-foreground-muted">
-                  Clique em “Executar consulta ao vivo” para ver o JSON real retornado pela API com perfil, redes e produtos.
+                  Retorna JSON enxuto (~1,8 KB em vez de 19 KB) com avatar em rota cacheável separada, URLs absolutas e ETag.
                 </p>
               )}
             </motion.div>
           ) : null}
 
-          {endpointTab === "cotacao" ? (
+          {endpointTab === "conversor" ? (
             <motion.div
-              key="cotacao"
+              key="conversor"
               initial={{ opacity: 0, y: 6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
               transition={{ duration: 0.16 }}
               className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <code className="font-mono text-[11px] text-accent">
-                  GET /v1/tools/pi-price?currency=BRL
-                </code>
+              <code className="block font-mono text-[11px] text-accent">
+                GET /v1/tools/convert?amount={convertAmount}&amp;from=
+                {convertPair.split("->")[0]}&amp;to={convertPair.split("->")[1]}
+              </code>
+
+              <div className="flex flex-wrap items-center gap-2">
+                <label htmlFor="hokage-convert-amount" className="sr-only">
+                  Valor para converter
+                </label>
+                <input
+                  id="hokage-convert-amount"
+                  type="number"
+                  min="0.01"
+                  step="any"
+                  value={convertAmount}
+                  onChange={(e) => setConvertAmount(e.target.value)}
+                  className="w-24 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-foreground focus:border-accent focus:outline-none"
+                />
+
+                <label htmlFor="hokage-convert-pair" className="sr-only">
+                  Par de moedas
+                </label>
+                <select
+                  id="hokage-convert-pair"
+                  value={convertPair}
+                  onChange={(e) =>
+                    setConvertPair(
+                      e.target.value as `${HokageCurrencyCode}->${HokageCurrencyCode}`,
+                    )
+                  }
+                  className="rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-foreground focus:border-accent focus:outline-none"
+                >
+                  <option value="PI->BRL">PI → BRL (R$)</option>
+                  <option value="BRL->PI">BRL (R$) → PI</option>
+                  <option value="PI->USD">PI → USD ($)</option>
+                  <option value="PI->EUR">PI → EUR (€)</option>
+                </select>
+
                 <button
                   type="button"
-                  onClick={runPiPriceTest}
+                  onClick={runConversionTest}
                   disabled={loading}
                   className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground transition-all hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
                 >
                   {loading ? (
                     <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
                   ) : (
-                    <Play className="h-3 w-3" aria-hidden="true" />
+                    <ArrowRightLeft className="h-3.5 w-3.5" aria-hidden="true" />
                   )}
-                  <span>Consultar cotação agora</span>
+                  <span>Converter ao vivo</span>
                 </button>
               </div>
 
-              {piPrice ? (
-                <div className="space-y-2.5">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <Badge variant="live">200 OK · {piPrice.latencyMs}ms</Badge>
-                    <span className="font-display text-sm font-bold text-foreground">
-                      1 π = R$ {piPrice.price.toFixed(4)}
+              {conversion ? (
+                <div className="space-y-2 rounded-lg border border-border bg-surface p-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-display text-base font-bold text-foreground">
+                      {conversion.amount} {conversion.from} ={" "}
+                      <span className="text-accent">
+                        {conversion.convertedAmount} {conversion.to}
+                      </span>
                     </span>
-                    <span className="font-mono text-xs text-foreground-muted">
-                      (${piPrice.priceUsd.toFixed(4)} USD)
-                    </span>
+                    <Badge variant="live">
+                      {conversion.latencyMs}ms · {conversion.source}
+                    </Badge>
                   </div>
-                  <pre className="max-h-36 overflow-auto rounded-lg border border-border bg-surface p-3 font-mono text-[11px] leading-relaxed text-foreground-secondary">
-                    {JSON.stringify(piPrice.raw, null, 2)}
-                  </pre>
+                  <p className="font-mono text-[11px] text-foreground-muted">
+                    1 π = R$ {conversion.piPriceBrl.toFixed(4)} · $
+                    {conversion.piPriceUsd.toFixed(4)} USD
+                  </p>
                 </div>
               ) : (
                 <p className="text-xs text-foreground-muted">
-                  Consulta a cotação normalizada da Pi Network em Reais e Dólares com cache em borda de 60s.
+                  Converte valores entre Pi e moedas locais em tempo real com cache compartilhado e fallback automático.
                 </p>
               )}
             </motion.div>
@@ -264,7 +366,7 @@ export function HokageApiPlayground() {
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <code className="font-mono text-[11px] text-accent">
-                  GET /v1/tools/validate-wallet
+                  POST /v1/tools/validate-wallet
                 </code>
                 <div className="flex flex-wrap gap-1.5">
                   <button
@@ -301,7 +403,7 @@ export function HokageApiPlayground() {
                   disabled={loading}
                   className="shrink-0 cursor-pointer rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground hover:opacity-90 active:scale-[0.98] disabled:opacity-60"
                 >
-                  Validar
+                  Validar POST
                 </button>
               </div>
 
@@ -320,12 +422,124 @@ export function HokageApiPlayground() {
                   )}
                   <div className="space-y-1">
                     <p className="font-semibold">{walletResult.message}</p>
-                    <p className="font-mono text-[10px] opacity-80">
-                      Latência: {walletResult.latencyMs}ms
+                    <p className="font-mono text-[10px] opacity-85">
+                      {walletResult.errorCode ? `code: ${walletResult.errorCode} · ` : ""}
+                      {walletResult.latencyMs}ms · enviado via POST (sem vazar na URL)
                     </p>
                   </div>
                 </div>
-              ) : null}
+              ) : (
+                <p className="text-xs text-foreground-muted">
+                  A validação via POST evita que chaves secretas (S...) fiquem gravadas em históricos ou logs de URL.
+                </p>
+              )}
+            </motion.div>
+          ) : null}
+
+          {endpointTab === "badge" ? (
+            <motion.div
+              key="badge"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16 }}
+              className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <code className="font-mono text-[11px] text-accent">
+                  GET /v1/badge?u=hokage22b&amp;theme={badgeTheme}
+                </code>
+                <div className="flex gap-1.5">
+                  <button
+                    type="button"
+                    onClick={() => setBadgeTheme("dark")}
+                    className={
+                      badgeTheme === "dark"
+                        ? "cursor-pointer rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold text-accent-foreground"
+                        : "cursor-pointer rounded-md border border-border bg-surface px-2.5 py-1 text-[11px] text-foreground-secondary"
+                    }
+                  >
+                    Escuro
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setBadgeTheme("light")}
+                    className={
+                      badgeTheme === "light"
+                        ? "cursor-pointer rounded-md bg-accent px-2.5 py-1 text-[11px] font-semibold text-accent-foreground"
+                        : "cursor-pointer rounded-md border border-border bg-surface px-2.5 py-1 text-[11px] text-foreground-secondary"
+                    }
+                  >
+                    Claro
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-border bg-surface p-3.5">
+                {/* eslint-disable-next-line @next/next/no-img-element -- Badge SVG dinâmico servido pela API pública */}
+                <img
+                  src={getHokageBadgeUrl("hokage22b", badgeTheme)}
+                  alt="Badge oficial Hokage22B gerado pela API"
+                  width={220}
+                  height={28}
+                  className="h-7 w-auto"
+                />
+
+                <button
+                  type="button"
+                  onClick={handleCopyBadgeMarkdown}
+                  className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3 py-1.5 font-mono text-[11px] text-foreground-secondary hover:border-accent/50 hover:text-foreground"
+                >
+                  {badgeCopied ? (
+                    <Check className="h-3.5 w-3.5 text-status-live" aria-hidden="true" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                  )}
+                  <span>{badgeCopied ? "Markdown copiado" : "Copiar Markdown"}</span>
+                </button>
+              </div>
+            </motion.div>
+          ) : null}
+
+          {endpointTab === "openapi" ? (
+            <motion.div
+              key="openapi"
+              initial={{ opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.16 }}
+              className="space-y-3 rounded-xl border border-border bg-canvas/75 p-4"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <code className="font-mono text-[11px] text-accent">
+                  GET /v1/openapi.json
+                </code>
+                <Badge variant="accent">OpenAPI 3.1 · 13 rotas</Badge>
+              </div>
+              <p className="text-xs leading-relaxed text-foreground-secondary">
+                Especificação completa da API em JSON padrão OpenAPI 3.1 para importar no Postman, Insomnia, Swagger ou gerar clientes automáticos.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                <a
+                  href={HOKAGE_OPENAPI_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3 py-1.5 text-xs font-semibold text-accent-foreground hover:opacity-90"
+                >
+                  <FileCode2 className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>Abrir openapi.json</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+                <a
+                  href="https://hokage22b.com/assets/js/hokage-sdk.d.ts"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface px-3 py-1.5 font-mono text-xs text-foreground-secondary hover:border-border-strong hover:text-foreground"
+                >
+                  <span>hokage-sdk.d.ts</span>
+                  <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                </a>
+              </div>
             </motion.div>
           ) : null}
         </AnimatePresence>
@@ -385,7 +599,7 @@ export function HokageApiPlayground() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-1 font-medium text-accent hover:underline"
           >
-            <span>Documentação completa (/construir)</span>
+            <span>Documentação e gerador visual (/construir)</span>
             <ExternalLink className="h-3 w-3" aria-hidden="true" />
           </a>
           <a

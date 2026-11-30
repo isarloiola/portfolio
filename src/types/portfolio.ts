@@ -174,6 +174,7 @@ export interface ProfileData {
 }
 
 export type HokageJourneyTier = "hokage" | "construtor" | "pioneiro";
+export type HokageCurrencyCode = "PI" | "BRL" | "USD" | "EUR";
 
 export interface HokageSocials {
   youtubeUrl?: string;
@@ -210,6 +211,8 @@ export interface HokagePassportData {
   products: HokageProduct[];
   isLiveFromApi: boolean;
   latencyMs?: number;
+  payloadBytes?: number;
+  etag?: string | null;
 }
 
 export interface HokagePiPriceData {
@@ -223,10 +226,25 @@ export interface HokagePiPriceData {
   raw: unknown;
 }
 
+export interface HokageConversionData {
+  amount: number;
+  from: HokageCurrencyCode;
+  to: HokageCurrencyCode;
+  convertedAmount: number;
+  rate: number;
+  piPriceBrl: number;
+  piPriceUsd: number;
+  source: string;
+  updatedAt: string;
+  latencyMs: number;
+  raw: unknown;
+}
+
 export interface HokageWalletValidationData {
   address: string;
   valid: boolean;
   isSecretKey: boolean;
+  errorCode?: string;
   message: string;
   latencyMs: number;
   raw: unknown;

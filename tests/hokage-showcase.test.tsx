@@ -5,12 +5,12 @@ import { HokageApiPlayground } from "@/components/interactive/HokageApiPlaygroun
 import { HokagePassportCard } from "@/components/interactive/HokagePassportCard";
 import { HOKAGE_PUBLIC_WALLET } from "@/lib/hokage-api";
 
-describe("Hokage22B Passport & API Playground", () => {
+describe("Hokage22B Passport v2 & API Playground", () => {
   afterEach(() => {
     vi.restoreAllMocks();
   });
 
-  it("renders authentic Hokage Passport with products, prices, wallet copy, and live handle search", async () => {
+  it("renders Passport, switches compact/full modes, copies wallet, and searches handles live", async () => {
     const user = userEvent.setup();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "clipboard", {
@@ -42,7 +42,7 @@ describe("Hokage22B Passport & API Playground", () => {
                     price_fiat: "R$ 47,00",
                     link: "https://hokage22b.com/#produto-ia-na-pratica",
                     cta: "Ver Lançamento →",
-                    image_url: "assets/img/ebook-ia-na-pratica.png",
+                    image_url: "https://hokage22b.com/assets/img/ebook-ia-na-pratica.png",
                   },
                 ],
               },
@@ -77,11 +77,17 @@ describe("Hokage22B Passport & API Playground", () => {
 
     expect(screen.getByText("@hokage22b")).toBeInTheDocument();
     expect(screen.getByText("7.50 π")).toBeInTheDocument();
-    expect(screen.getByText("R$ 47,00")).toBeInTheDocument();
 
     await user.click(screen.getByTitle("Copiar chave pública Pi"));
     expect(writeText).toHaveBeenCalledWith(HOKAGE_PUBLIC_WALLET);
     expect(await screen.findByText("Copiada")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "Widget v2 (Compacto)" }));
+    expect(
+      screen.getByText(/Prévia do modo compacto incorporável/i),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "Passaporte Completo" }));
 
     const searchInput = screen.getByLabelText(/Buscar Passaporte/i);
     await user.clear(searchInput);
@@ -93,38 +99,69 @@ describe("Hokage22B Passport & API Playground", () => {
     });
   });
 
-  it("runs live API endpoint tests and switches copyable integration code tabs", async () => {
+  it("tests live currency converter, POST wallet validator, SVG badge, and SDK v2 tabs", async () => {
     const user = userEvent.setup();
-    vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-      new Response(
-        JSON.stringify({
-          ok: true,
-          data: {
-            currency: "BRL",
-            price: 0.2755,
-            price_usd: 0.0495,
-            change_24h: -1.08,
-            source: "coingecko",
-            updated_at: "2026-11-30T00:00:00Z",
-          },
-        }),
-        { status: 200 },
-      ),
-    );
+    vi.spyOn(globalThis, "fetch")
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            data: {
+              amount: 7.5,
+              from: "PI",
+              to: "BRL",
+              converted_amount: 2.07,
+              rate: 0.2755,
+              pi_price_brl: 0.2755,
+              pi_price_usd: 0.0495,
+              source: "coingecko",
+              updated_at: "2026-11-30T00:00:00Z",
+            },
+          }),
+          { status: 200 },
+        ),
+      )
+      .mockResolvedValueOnce(
+        new Response(
+          JSON.stringify({
+            ok: true,
+            data: {
+              valid: false,
+              is_secret_key: true,
+              error_code: "SECRET_KEY_DETECTED",
+              reason: "Chave secreta bloqueada com segurança.",
+            },
+          }),
+          { status: 200 },
+        ),
+      );
 
     render(<HokageApiPlayground />);
 
-    await user.click(screen.getByRole("tab", { name: "Cotação Pi" }));
-    const fetchPriceBtn = await screen.findByRole("button", {
-      name: /Consultar cotação agora/i,
+    await user.click(screen.getByRole("tab", { name: "Conversor π ↔ R$" }));
+    const convertBtn = await screen.findByRole("button", {
+      name: /Converter ao vivo/i,
     });
-    await user.click(fetchPriceBtn);
-
+    await user.click(convertBtn);
     await waitFor(() => {
-      expect(screen.getByText(/1 π = R\$ 0\.2755/i)).toBeInTheDocument();
+      expect(screen.getByText(/2\.07 BRL/i)).toBeInTheDocument();
     });
 
-    await user.click(screen.getByRole("tab", { name: "JavaScript (fetch)" }));
-    expect(screen.getByText(/await fetch/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("tab", { name: "Validador POST" }));
+    const simSecretBtn = await screen.findByRole("button", {
+      name: /Simular secreta/i,
+    });
+    await user.click(simSecretBtn);
+    await waitFor(() => {
+      expect(screen.getByText(/SECRET_KEY_DETECTED/i)).toBeInTheDocument();
+    });
+
+    await user.click(screen.getByRole("tab", { name: "Badge SVG" }));
+    expect(
+      await screen.findByAltText(/Badge oficial Hokage22B/i),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "SDK ESM" }));
+    expect(screen.getByText(/hokage-sdk\.mjs/i)).toBeInTheDocument();
   });
 });

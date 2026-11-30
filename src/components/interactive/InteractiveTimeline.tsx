@@ -1,8 +1,8 @@
 "use client";
 
-import { AnimatePresence, motion } from "motion/react";
+import { AnimatePresence, motion, useScroll, useSpring } from "motion/react";
 import { ChevronDown } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnimatedTabs, type TabOption } from "@/components/ui/AnimatedTabs";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
@@ -24,6 +24,17 @@ const FILTERS: Array<TabOption<FilterOption>> = [
 export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
   const [filter, setFilter] = useState<FilterOption>("todos");
   const [activeId, setActiveId] = useState<string>(entries[0]?.id ?? "");
+  const listRef = useRef<HTMLOListElement | null>(null);
+
+  const { scrollYProgress } = useScroll({
+    target: listRef,
+    offset: ["start 80%", "end 60%"],
+  });
+  const railScaleY = useSpring(scrollYProgress, {
+    stiffness: 180,
+    damping: 28,
+    restDelta: 0.001,
+  });
 
   const visibleEntries =
     filter === "todos"
@@ -51,7 +62,17 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
         ariaLabel="Filtrar linha do tempo por categoria"
       />
 
-      <ol className="relative space-y-4 border-l border-border pl-6 sm:pl-8">
+      <ol ref={listRef} className="relative space-y-4 pl-6 sm:pl-8">
+        <span
+          aria-hidden="true"
+          className="absolute top-2 bottom-2 left-0 w-px bg-border"
+        />
+        <motion.span
+          aria-hidden="true"
+          style={{ scaleY: railScaleY }}
+          className="absolute top-2 bottom-2 left-0 w-[2px] origin-top rounded-full bg-accent"
+        />
+
         {visibleEntries.map((entry) => {
           const isOpen = activeId === entry.id;
           return (
@@ -68,8 +89,10 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
 
               <div
                 className={cn(
-                  "rounded-2xl border bg-surface transition-colors",
-                  isOpen ? "border-accent/40" : "border-border hover:border-border-strong",
+                  "rounded-2xl border bg-surface transition-all duration-200",
+                  isOpen
+                    ? "border-accent/45 shadow-sm"
+                    : "border-border hover:-translate-y-0.5 hover:border-border-strong",
                 )}
               >
                 <button

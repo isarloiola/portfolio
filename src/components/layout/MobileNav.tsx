@@ -4,6 +4,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { Terminal, X } from "lucide-react";
 import Link from "next/link";
 import { useEffect } from "react";
+import { PaletteSwitcher } from "@/components/layout/PaletteSwitcher";
 import { MonogramLogo } from "@/components/ui/BrandIcons";
 import { Button } from "@/components/ui/Button";
 import { cn } from "@/lib/cn";
@@ -113,7 +114,14 @@ export function MobileNav({
               })}
             </ul>
 
-            <div className="border-t border-border pt-4">
+            <div className="space-y-3 border-t border-border pt-4">
+              <div className="flex items-center justify-between">
+                <span className="text-xs font-medium text-foreground-secondary">
+                  Paleta de cores
+                </span>
+                <PaletteSwitcher />
+              </div>
+
               <Button
                 variant="ghost"
                 className="w-full justify-center text-xs"

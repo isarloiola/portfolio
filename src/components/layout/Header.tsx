@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { useMemo, useState } from "react";
 import { DevModeModal } from "@/components/interactive/DevModeModal";
 import { MobileNav } from "@/components/layout/MobileNav";
+import { PaletteSwitcher } from "@/components/layout/PaletteSwitcher";
 import { ThemeToggle } from "@/components/layout/ThemeToggle";
 import { MonogramLogo } from "@/components/ui/BrandIcons";
 import { Button } from "@/components/ui/Button";
@@ -79,6 +80,8 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-2">
+            <PaletteSwitcher className="hidden md:inline-flex" />
+
             <Button
               variant="ghost"
               size="sm"

@@ -155,12 +155,33 @@ export function ContactForm() {
     }
   };
 
+  const completedSteps = [
+    values.name.trim().length >= 2,
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()),
+    Boolean(values.subject),
+    values.message.trim().length >= 10,
+  ].filter(Boolean).length;
+
   return (
     <div className="rounded-2xl border border-border bg-surface p-5 sm:p-7">
-      <div className="mb-5 space-y-1">
-        <h3 className="font-display text-lg font-semibold text-foreground">
-          Envie sua mensagem
-        </h3>
+      <div className="mb-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-lg font-semibold text-foreground">
+            Envie sua mensagem
+          </h3>
+          <span className="font-mono text-[11px] text-accent">
+            {completedSteps}/4 campos prontos
+          </span>
+        </div>
+        <div
+          aria-hidden="true"
+          className="h-1.5 w-full overflow-hidden rounded-full bg-surface-elevated"
+        >
+          <div
+            className="h-full rounded-full bg-accent transition-all duration-300"
+            style={{ width: `${(completedSteps / 4) * 100}%` }}
+          />
+        </div>
         <p className="text-sm text-foreground-secondary">
           Preencha os campos abaixo e escolha se prefere mandar direto pelo WhatsApp ou por e-mail.
         </p>

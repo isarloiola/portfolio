@@ -2,36 +2,117 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Paleta padrão: Solar Hokage (Executiva Âmbar / Cobre / Grafite) */
 :root {
-  --canvas: #f8f9fb;
+  --canvas: #faf9f7;
   --surface: #ffffff;
-  --surface-elevated: #f1f4f8;
-  --border: #dfe4ec;
-  --border-strong: #c5cedb;
-  --foreground: #0e1116;
-  --foreground-secondary: #434c5e;
-  --foreground-muted: #647084;
-  --accent: #0284c7;
+  --surface-elevated: #f3f0ea;
+  --border: #e4ddd2;
+  --border-strong: #cfc4b4;
+  --foreground: #141210;
+  --foreground-secondary: #4a453f;
+  --foreground-muted: #726a5f;
+  --accent: #d97706;
+  --accent-secondary: #c2410c;
   --accent-foreground: #ffffff;
-  --accent-soft: rgba(2, 132, 199, 0.1);
+  --accent-soft: rgba(217, 119, 6, 0.11);
   --status-live: #059669;
-  --grid-line: rgba(15, 23, 42, 0.045);
+  --grid-line: rgba(20, 18, 16, 0.045);
+  --mesh-a: rgba(217, 119, 6, 0.11);
+  --mesh-b: rgba(194, 65, 12, 0.08);
 }
 
 .dark {
-  --canvas: #09090b;
-  --surface: #111216;
-  --surface-elevated: #171920;
-  --border: #232631;
-  --border-strong: #323747;
-  --foreground: #f4f5f7;
-  --foreground-secondary: #a1a8b8;
-  --foreground-muted: #7b8498;
-  --accent: #38bdf8;
-  --accent-foreground: #06131c;
-  --accent-soft: rgba(56, 189, 248, 0.12);
+  --canvas: #09090c;
+  --surface: #121217;
+  --surface-elevated: #191922;
+  --border: #272733;
+  --border-strong: #39394a;
+  --foreground: #f6f4f0;
+  --foreground-secondary: #b4afa7;
+  --foreground-muted: #847e75;
+  --accent: #f59e0b;
+  --accent-secondary: #ea580c;
+  --accent-foreground: #09090c;
+  --accent-soft: rgba(245, 158, 11, 0.14);
   --status-live: #10b981;
-  --grid-line: rgba(255, 255, 255, 0.035);
+  --grid-line: rgba(245, 158, 11, 0.045);
+  --mesh-a: rgba(245, 158, 11, 0.12);
+  --mesh-b: rgba(234, 88, 12, 0.08);
+}
+
+/* Paleta alternativa: Ocean Steel (Azul Petróleo / Cobalto) */
+:root[data-palette="ocean"] {
+  --canvas: #f7f9fc;
+  --surface: #ffffff;
+  --surface-elevated: #eef3f9;
+  --border: #dce4ef;
+  --border-strong: #c0cede;
+  --foreground: #0e131b;
+  --foreground-secondary: #3f4b5e;
+  --foreground-muted: #647287;
+  --accent: #0284c7;
+  --accent-secondary: #1d4ed8;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(2, 132, 199, 0.11);
+  --grid-line: rgba(15, 23, 42, 0.045);
+  --mesh-a: rgba(2, 132, 199, 0.12);
+  --mesh-b: rgba(29, 78, 216, 0.08);
+}
+
+.dark[data-palette="ocean"] {
+  --canvas: #080a0f;
+  --surface: #10141c;
+  --surface-elevated: #161c28;
+  --border: #232b3b;
+  --border-strong: #323e54;
+  --foreground: #f3f6fb;
+  --foreground-secondary: #a1aec2;
+  --foreground-muted: #76849b;
+  --accent: #38bdf8;
+  --accent-secondary: #3b82f6;
+  --accent-foreground: #06131c;
+  --accent-soft: rgba(56, 189, 248, 0.14);
+  --grid-line: rgba(56, 189, 248, 0.04);
+  --mesh-a: rgba(56, 189, 248, 0.12);
+  --mesh-b: rgba(59, 130, 246, 0.09);
+}
+
+/* Paleta alternativa: Emerald Carbon (Esmeralda / Titânio) */
+:root[data-palette="emerald"] {
+  --canvas: #f7faf8;
+  --surface: #ffffff;
+  --surface-elevated: #edf4f0;
+  --border: #d9e5de;
+  --border-strong: #bccfc4;
+  --foreground: #0d1511;
+  --foreground-secondary: #3c4d44;
+  --foreground-muted: #62756b;
+  --accent: #059669;
+  --accent-secondary: #0f766e;
+  --accent-foreground: #ffffff;
+  --accent-soft: rgba(5, 150, 105, 0.11);
+  --grid-line: rgba(13, 21, 17, 0.045);
+  --mesh-a: rgba(5, 150, 105, 0.12);
+  --mesh-b: rgba(15, 118, 110, 0.08);
+}
+
+.dark[data-palette="emerald"] {
+  --canvas: #080b0a;
+  --surface: #101614;
+  --surface-elevated: #161f1c;
+  --border: #22302b;
+  --border-strong: #31453d;
+  --foreground: #f2f7f4;
+  --foreground-secondary: #a2b4ab;
+  --foreground-muted: #75887f;
+  --accent: #10b981;
+  --accent-secondary: #14b8a6;
+  --accent-foreground: #051610;
+  --accent-soft: rgba(16, 185, 129, 0.14);
+  --grid-line: rgba(16, 185, 129, 0.04);
+  --mesh-a: rgba(16, 185, 129, 0.12);
+  --mesh-b: rgba(20, 184, 166, 0.08);
 }
 
 @theme inline {
@@ -44,6 +125,7 @@
   --color-foreground-secondary: var(--foreground-secondary);
   --color-foreground-muted: var(--foreground-muted);
   --color-accent: var(--accent);
+  --color-accent-secondary: var(--accent-secondary);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-soft: var(--accent-soft);
   --color-status-live: var(--status-live);
@@ -91,6 +173,28 @@
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 48px 48px;
+}
+
+.bg-ambient-mesh {
+  background-image:
+    radial-gradient(ellipse 65% 50% at 15% 12%, var(--mesh-a), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 88% 22%, var(--mesh-b), transparent 72%);
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+.animate-flow-dash {
+  animation: flow-dash 1.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-flow-dash {
+    animation: none;
+  }
 }
 
 .skip-link {

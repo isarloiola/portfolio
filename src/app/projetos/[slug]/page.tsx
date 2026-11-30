@@ -8,6 +8,8 @@ import {
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HokageApiPlayground } from "@/components/interactive/HokageApiPlayground";
+import { HokagePassportCard } from "@/components/interactive/HokagePassportCard";
 import { ProjectSchematic } from "@/components/interactive/ProjectSchematic";
 import { Badge } from "@/components/ui/Badge";
 import { GitHubIcon, WhatsAppIcon } from "@/components/ui/BrandIcons";
@@ -302,6 +304,25 @@ export default async function ProjectDetailPage({
             )}
           </div>
         </section>
+
+        {project.slug === "hokage22b" ? (
+          <section
+            aria-label="Passaporte e API pública ao vivo"
+            className="mt-10 space-y-4"
+          >
+            <h2 className="font-display text-xl font-semibold text-foreground">
+              Experimente ao vivo: Passaporte + API Pública
+            </h2>
+            <div className="grid items-stretch gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-6">
+                <HokagePassportCard />
+              </div>
+              <div className="lg:col-span-6">
+                <HokageApiPlayground />
+              </div>
+            </div>
+          </section>
+        ) : null}
 
         <nav
           aria-label="Navegação entre projetos"

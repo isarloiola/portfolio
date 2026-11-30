@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence, motion } from "motion/react";
 import { Bot, Blocks, Cpu, Server, Workflow } from "lucide-react";
 import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
@@ -49,7 +50,7 @@ export function LabSection() {
                   aria-selected={isSelected}
                   onClick={() => setSelectedId(track.id)}
                   className={cn(
-                    "flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-colors",
+                    "flex cursor-pointer items-start gap-3.5 rounded-xl border p-4 text-left transition-all duration-150",
                     isSelected
                       ? "border-accent/50 bg-surface shadow-sm"
                       : "border-border bg-surface/60 hover:border-border-strong hover:bg-surface",
@@ -57,7 +58,7 @@ export function LabSection() {
                 >
                   <div
                     className={cn(
-                      "mt-0.5 rounded-lg border p-2",
+                      "mt-0.5 rounded-lg border p-2 transition-colors",
                       isSelected
                         ? "border-accent/40 bg-accent-soft text-accent"
                         : "border-border bg-surface-elevated text-foreground-muted",
@@ -88,57 +89,66 @@ export function LabSection() {
             aria-label={activeTrack.area}
             className="flex flex-col justify-between rounded-2xl border border-border bg-surface p-6 sm:p-8 lg:col-span-7"
           >
-            <div className="space-y-5">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div className="flex items-center gap-3">
-                  <div className="rounded-xl border border-accent/30 bg-accent-soft p-2.5 text-accent">
-                    <ActiveIcon className="h-5 w-5" aria-hidden="true" />
+            <AnimatePresence mode="wait" initial={false}>
+              <motion.div
+                key={activeTrack.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                className="space-y-5"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div className="rounded-xl border border-accent/30 bg-accent-soft p-2.5 text-accent">
+                      <ActiveIcon className="h-5 w-5" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="font-mono text-xs uppercase tracking-wider text-accent">
+                        {activeTrack.area}
+                      </p>
+                      <h3 className="font-display text-xl font-semibold text-foreground">
+                        {activeTrack.title}
+                      </h3>
+                    </div>
                   </div>
-                  <div>
-                    <p className="font-mono text-xs uppercase tracking-wider text-accent">
-                      {activeTrack.area}
-                    </p>
-                    <h3 className="font-display text-xl font-semibold text-foreground">
-                      {activeTrack.title}
-                    </h3>
-                  </div>
+                  <Badge variant="accent">{activeTrack.status}</Badge>
                 </div>
-                <Badge variant="accent">{activeTrack.status}</Badge>
-              </div>
 
-              <div className="rounded-xl border border-border/80 bg-surface-elevated/60 px-4 py-3">
-                <span className="font-mono text-[11px] uppercase tracking-wider text-foreground-muted">
-                  Objetivo
-                </span>
-                <p className="mt-0.5 text-sm font-medium text-foreground">
-                  {activeTrack.focus}
+                <div className="rounded-xl border border-border/80 bg-surface-elevated/60 px-4 py-3">
+                  <span className="font-mono text-[11px] uppercase tracking-wider text-foreground-muted">
+                    Objetivo
+                  </span>
+                  <p className="mt-0.5 text-sm font-medium text-foreground">
+                    {activeTrack.focus}
+                  </p>
+                </div>
+
+                <p className="text-sm leading-relaxed text-foreground-secondary sm:text-base">
+                  {activeTrack.description}
                 </p>
-              </div>
 
-              <p className="text-sm leading-relaxed text-foreground-secondary sm:text-base">
-                {activeTrack.description}
-              </p>
-
-              <div>
-                <p className="mb-2.5 font-mono text-xs uppercase tracking-wider text-foreground-muted">
-                  Exemplos na prática
-                </p>
-                <ul className="space-y-2">
-                  {activeTrack.explorations.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm text-foreground-secondary"
-                    >
-                      <span
-                        className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                        aria-hidden="true"
-                      />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
+                <div>
+                  <p className="mb-2.5 font-mono text-xs uppercase tracking-wider text-foreground-muted">
+                    Exemplos na prática
+                  </p>
+                  <ul className="space-y-2">
+                    {activeTrack.explorations.map((item) => (
+                      <li
+                        key={item}
+                        className="flex items-start gap-2.5 text-sm text-foreground-secondary"
+                      >
+                        <span
+                          className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
+                          aria-hidden="true"
+                        />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </motion.div>
+            </AnimatePresence>
           </div>
         </div>
       </div>

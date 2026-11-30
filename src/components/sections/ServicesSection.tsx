@@ -9,7 +9,7 @@ import {
   Workflow,
 } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
-import { Reveal } from "@/components/ui/Reveal";
+import { StaggerContainer, StaggerItem } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { serviceOfferings } from "@/data/services";
 import type { ContactSubjectKey, ServiceIconName } from "@/types/portfolio";
@@ -51,15 +51,15 @@ export function ServicesSection() {
           description="Conversamos primeiro sobre a sua necessidade para entender o que realmente faz sentido construir — sem promessas irreais e com foco em resolver o problema."
         />
 
-        <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-          {serviceOfferings.map((service, index) => {
+        <StaggerContainer className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {serviceOfferings.map((service) => {
             const Icon = SERVICE_ICONS[service.iconName];
             return (
-              <Reveal key={service.id} delay={index * 0.04}>
-                <article className="flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-colors hover:border-border-strong">
+              <StaggerItem key={service.id}>
+                <article className="group flex h-full flex-col justify-between rounded-2xl border border-border bg-surface p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between gap-2">
-                      <div className="rounded-xl border border-border bg-surface-elevated p-2.5 text-accent">
+                      <div className="rounded-xl border border-border bg-surface-elevated p-2.5 text-accent transition-transform duration-200 group-hover:scale-105">
                         <Icon className="h-5 w-5" aria-hidden="true" />
                       </div>
                       <Badge variant="subtle">{service.scopeStatus}</Badge>
@@ -94,17 +94,20 @@ export function ServicesSection() {
                     <button
                       type="button"
                       onClick={() => handleSelectService(service.subjectKey)}
-                      className="inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-accent transition-opacity hover:opacity-80"
+                      className="group/btn inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-accent transition-opacity hover:opacity-85"
                     >
                       <span>Quero conversar sobre isso</span>
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
+                      <ArrowRight
+                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-1"
+                        aria-hidden="true"
+                      />
                     </button>
                   </div>
                 </article>
-              </Reveal>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerContainer>
       </div>
     </section>
   );

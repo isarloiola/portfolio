@@ -173,15 +173,24 @@ export interface ProfileData {
   };
 }
 
+export type HokageJourneyTier = "hokage" | "construtor" | "pioneiro";
+
 export interface HokageSocials {
   youtubeUrl?: string;
   twitterUrl?: string;
   instagramUrl?: string;
+  githubUrl?: string;
+  linkedinUrl?: string;
+  websiteUrl?: string;
+  telegramUrl?: string;
+  tiktokUrl?: string;
 }
 
 export interface HokageProduct {
   title: string;
   badge: string | null;
+  pricePi: string | null;
+  priceFiat: string | null;
   link: string;
   cta: string;
   imageUrl: string | null;
@@ -191,9 +200,34 @@ export interface HokagePassportData {
   username: string;
   handle: string;
   profileUrl: string;
+  journeyTier: HokageJourneyTier;
   levelName: string;
+  isPiVerified: boolean;
   bio: string;
+  avatarUrl: string | null;
+  walletAddress: string | null;
   socials: HokageSocials;
   products: HokageProduct[];
   isLiveFromApi: boolean;
+  latencyMs?: number;
+}
+
+export interface HokagePiPriceData {
+  currency: string;
+  price: number;
+  priceUsd: number;
+  change24h: number;
+  source: string;
+  updatedAt: string;
+  latencyMs: number;
+  raw: unknown;
+}
+
+export interface HokageWalletValidationData {
+  address: string;
+  valid: boolean;
+  isSecretKey: boolean;
+  message: string;
+  latencyMs: number;
+  raw: unknown;
 }

@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
+import { AnimatedTabs, type TabOption } from "@/components/ui/AnimatedTabs";
 import { Badge } from "@/components/ui/Badge";
 import { cn } from "@/lib/cn";
 import type { TimelineEntry, TimelineKind } from "@/types/portfolio";
@@ -13,7 +14,7 @@ interface InteractiveTimelineProps {
 
 type FilterOption = "todos" | TimelineKind;
 
-const FILTERS: Array<{ id: FilterOption; label: string }> = [
+const FILTERS: Array<TabOption<FilterOption>> = [
   { id: "todos", label: "Tudo" },
   { id: "profissional", label: "Experiência" },
   { id: "academico", label: "Formação" },
@@ -29,43 +30,26 @@ export function InteractiveTimeline({ entries }: InteractiveTimelineProps) {
       ? entries
       : entries.filter((entry) => entry.kind === filter);
 
+  const handleFilterChange = (nextFilter: FilterOption) => {
+    setFilter(nextFilter);
+    const firstVisible =
+      nextFilter === "todos"
+        ? entries[0]
+        : entries.find((e) => e.kind === nextFilter);
+    if (firstVisible) {
+      setActiveId(firstVisible.id);
+    }
+  };
+
   return (
     <div className="space-y-6">
-      <div
-        role="tablist"
-        aria-label="Filtrar linha do tempo por categoria"
-        className="flex flex-wrap gap-2"
-      >
-        {FILTERS.map((item) => {
-          const selected = filter === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={selected}
-              onClick={() => {
-                setFilter(item.id);
-                const firstVisible =
-                  item.id === "todos"
-                    ? entries[0]
-                    : entries.find((e) => e.kind === item.id);
-                if (firstVisible) {
-                  setActiveId(firstVisible.id);
-                }
-              }}
-              className={cn(
-                "cursor-pointer rounded-lg border px-3.5 py-2 font-mono text-xs transition-colors",
-                selected
-                  ? "border-accent/50 bg-accent-soft text-accent"
-                  : "border-border bg-surface text-foreground-secondary hover:border-border-strong hover:text-foreground",
-              )}
-            >
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
+      <AnimatedTabs
+        tabs={FILTERS}
+        activeId={filter}
+        onChange={handleFilterChange}
+        layoutId="timeline-filter-tab"
+        ariaLabel="Filtrar linha do tempo por categoria"
+      />
 
       <ol className="relative space-y-4 border-l border-border pl-6 sm:pl-8">
         {visibleEntries.map((entry) => {

@@ -36,7 +36,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
     <article
       onMouseMove={handleMouseMove}
       className={cn(
-        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 transition-colors duration-200 hover:border-border-strong sm:p-6",
+        "group relative flex flex-col justify-between overflow-hidden rounded-2xl border border-border bg-surface p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-border-strong sm:p-6",
         "before:pointer-events-none before:absolute before:inset-0 before:opacity-0 before:transition-opacity before:duration-300 group-hover:before:opacity-100",
         "before:bg-[radial-gradient(420px_circle_at_var(--mx,50%)_var(--my,50%),var(--accent-soft),transparent_65%)]",
         className,
@@ -198,10 +198,13 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
 
           <Link
             href={`/projetos/${project.slug}/`}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:text-accent"
+            className="group/btn inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:text-accent"
           >
             <span>Ver projeto</span>
-            <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+            <ArrowUpRight
+              className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+              aria-hidden="true"
+            />
           </Link>
         </div>
       </div>

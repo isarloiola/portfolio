@@ -2,14 +2,14 @@
 
 import { useState } from "react";
 import { ProjectCard } from "@/components/interactive/ProjectCard";
+import { AnimatedTabs, type TabOption } from "@/components/ui/AnimatedTabs";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { projects } from "@/data/projects";
-import { cn } from "@/lib/cn";
 import type { ProjectCategory } from "@/types/portfolio";
 
 type FilterValue = "todos" | ProjectCategory;
 
-const PROJECT_FILTERS: Array<{ id: FilterValue; label: string }> = [
+const PROJECT_FILTERS: Array<TabOption<FilterValue>> = [
   { id: "todos", label: "Todos" },
   { id: "sistemas-corporativos", label: "Sistema em Produção" },
   { id: "ecossistema-digital", label: "Plataforma Digital" },
@@ -34,32 +34,14 @@ export function ProjectsSection() {
           description="Veja o que cada projeto resolve na prática para quem usa. Se você for recrutador ou da área técnica, clique em “Ver detalhes técnicos” em qualquer card."
         />
 
-        <div
-          role="tablist"
-          aria-label="Filtrar projetos por categoria"
-          className="mb-8 flex flex-wrap gap-2"
-        >
-          {PROJECT_FILTERS.map((filter) => {
-            const selected = selectedCategory === filter.id;
-            return (
-              <button
-                key={filter.id}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => setSelectedCategory(filter.id)}
-                className={cn(
-                  "cursor-pointer rounded-lg border px-3.5 py-2 text-xs font-medium transition-colors",
-                  selected
-                    ? "border-accent/50 bg-accent-soft text-accent"
-                    : "border-border bg-surface text-foreground-secondary hover:border-border-strong hover:text-foreground",
-                )}
-              >
-                {filter.label}
-              </button>
-            );
-          })}
-        </div>
+        <AnimatedTabs
+          tabs={PROJECT_FILTERS}
+          activeId={selectedCategory}
+          onChange={setSelectedCategory}
+          layoutId="project-filter-tab"
+          ariaLabel="Filtrar projetos por categoria"
+          className="mb-8"
+        />
 
         <div className="grid gap-6 md:grid-cols-2">
           {filteredProjects.map((project) => (

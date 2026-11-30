@@ -6,7 +6,8 @@ import {
   WhatsAppIcon,
 } from "@/components/ui/BrandIcons";
 import { buttonVariants } from "@/components/ui/Button";
-import { Reveal } from "@/components/ui/Reveal";
+import { LiveDot } from "@/components/ui/LiveDot";
+import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/Reveal";
 import {
   DEFAULT_WHATSAPP_HREF,
   PRIMARY_EMAIL,
@@ -35,10 +36,7 @@ export function HeroSection() {
           <div className="space-y-6 lg:col-span-7">
             <Reveal>
               <div className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/90 px-3.5 py-1.5 text-xs text-foreground-secondary">
-                <span
-                  className="h-2 w-2 rounded-full bg-status-live"
-                  aria-hidden="true"
-                />
+                <LiveDot color="live" />
                 <span>{profileData.availabilityBanner}</span>
               </div>
             </Reveal>
@@ -83,10 +81,16 @@ export function HeroSection() {
 
                 <a
                   href="#projetos"
-                  className={cn(buttonVariants({ variant: "secondary", size: "lg" }))}
+                  className={cn(
+                    buttonVariants({ variant: "secondary", size: "lg" }),
+                    "group/proj",
+                  )}
                 >
                   <span>Ver projetos</span>
-                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  <ArrowRight
+                    className="h-4 w-4 transition-transform duration-150 group-hover/proj:translate-x-0.5"
+                    aria-hidden="true"
+                  />
                 </a>
 
                 <a
@@ -133,24 +137,26 @@ export function HeroSection() {
                   <p className="font-mono text-[11px] uppercase tracking-[0.14em] text-foreground-muted">
                     O que eu resolvo na prática
                   </p>
-                  <ul className="space-y-3">
+                  <StaggerContainer className="space-y-3">
                     {profileData.heroHighlights.map((item) => (
-                      <li key={item.title} className="flex items-start gap-2.5">
-                        <CheckCircle2
-                          className="mt-0.5 h-4 w-4 shrink-0 text-accent"
-                          aria-hidden="true"
-                        />
-                        <div>
-                          <p className="text-sm font-medium text-foreground">
-                            {item.title}
-                          </p>
-                          <p className="text-xs leading-relaxed text-foreground-secondary">
-                            {item.description}
-                          </p>
+                      <StaggerItem key={item.title}>
+                        <div className="flex items-start gap-2.5">
+                          <CheckCircle2
+                            className="mt-0.5 h-4 w-4 shrink-0 text-accent"
+                            aria-hidden="true"
+                          />
+                          <div>
+                            <p className="text-sm font-medium text-foreground">
+                              {item.title}
+                            </p>
+                            <p className="text-xs leading-relaxed text-foreground-secondary">
+                              {item.description}
+                            </p>
+                          </div>
                         </div>
-                      </li>
+                      </StaggerItem>
                     ))}
-                  </ul>
+                  </StaggerContainer>
                 </div>
 
                 <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-border/80 pt-4 text-xs">
@@ -192,10 +198,7 @@ export function HeroSection() {
                 <div className="flex flex-wrap items-center gap-2">
                   <Badge variant="accent">Destaque em operação</Badge>
                   <Badge variant="live">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full bg-status-live"
-                      aria-hidden="true"
-                    />
+                    <LiveDot color="live" />
                     {featured.statusLabel}
                   </Badge>
                   {featured.confidential ? (

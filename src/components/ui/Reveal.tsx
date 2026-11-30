@@ -27,3 +27,57 @@ export function Reveal({ children, className, delay = 0 }: RevealProps) {
     </motion.div>
   );
 }
+
+export function StaggerContainer({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, amount: "some" }}
+      variants={{
+        hidden: {},
+        visible: {
+          transition: {
+            staggerChildren: 0.055,
+          },
+        },
+      }}
+      className={cn(className)}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function StaggerItem({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      variants={{
+        hidden: { opacity: 0, y: 12 },
+        visible: {
+          opacity: 1,
+          y: 0,
+          transition: {
+            duration: 0.38,
+            ease: [0.22, 1, 0.36, 1],
+          },
+        },
+      }}
+      className={cn(className)}
+    >
+      {children}
+    </motion.div>
+  );
+}

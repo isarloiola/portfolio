@@ -27,19 +27,19 @@ interface ProjectCardProps {
 
 const AUTODOCS_STEPS = [
   {
-    title: "1. PDF enviado",
-    detail: "A equipe sobe a DANFE ou proposta comercial do veículo.",
+    title: "1. Chatbot ou Painel",
+    detail: "Vendedor agenda a entrega conversando no chatbot ou pelo painel.",
   },
   {
-    title: "2. Leitura automática",
-    detail: "O sistema extrai chassi, cliente e loja sem digitação manual.",
+    title: "2. PDF ou XML lido",
+    detail: "Extração automática de chassi, cliente e NF-e sem digitação manual.",
   },
   {
-    title: "3. Documentos prontos",
-    detail: "Gera Word, Excel/LibreOffice e PDF em pacote .zip na hora.",
+    title: "3. Pacote pronto",
+    detail: "Preenche Word, Excel/LibreOffice e gera .zip ou PDF na hora.",
   },
   {
-    title: "4. Confirmações",
+    title: "4. Tudo confirmado",
     detail: "Envia para Google Forms da filial e confirma via WhatsApp/E-mail.",
   },
 ];
@@ -47,6 +47,7 @@ const AUTODOCS_STEPS = [
 function toneForProject(slug: string): CardTone {
   if (slug === "hokage22b") return "amber";
   if (slug === "cpd-core") return "emerald";
+  if (slug === "orion-vision") return "accent";
   return "blue";
 }
 

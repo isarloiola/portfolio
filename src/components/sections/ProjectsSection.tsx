@@ -14,6 +14,7 @@ const PROJECT_FILTERS: Array<TabOption<FilterValue>> = [
   { id: "sistemas-corporativos", label: "Sistema em Produção" },
   { id: "ecossistema-digital", label: "Plataforma Digital" },
   { id: "ferramentas-internas", label: "Produtividade Interna" },
+  { id: "landing-page", label: "Landing Page & UI" },
 ];
 
 export function ProjectsSection() {
@@ -45,15 +46,7 @@ export function ProjectsSection() {
 
         <div className="grid gap-6 md:grid-cols-2">
           {filteredProjects.map((project) => (
-            <ProjectCard
-              key={project.slug}
-              project={project}
-              className={
-                selectedCategory === "todos" && project.featured
-                  ? "md:col-span-2"
-                  : undefined
-              }
-            />
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
       </div>

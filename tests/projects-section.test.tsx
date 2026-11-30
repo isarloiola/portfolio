@@ -20,7 +20,7 @@ vi.mock("next/link", () => ({
 }));
 
 describe("ProjectsSection", () => {
-  it("renders the unified flagship AutoDocs Ultimate project plus Hokage22B and CPD Core", async () => {
+  it("renders all four projects, runs AutoDocs simulator, filters by category, and opens tech details", async () => {
     const user = userEvent.setup();
     render(<ProjectsSection />);
 
@@ -35,21 +35,27 @@ describe("ProjectsSection", () => {
     expect(
       screen.getByRole("heading", { name: "CPD Core" }),
     ).toBeInTheDocument();
-
-    await user.click(screen.getByRole("tab", { name: "Sistema em Produção" }));
     expect(
-      screen.getByRole("heading", {
-        name: "AutoDocs Ultimate — Sistema de Entregas Técnicas",
-      }),
+      screen.getByRole("heading", { name: "Orion Vision — EPI Connect" }),
+    ).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: /simular entrega/i }));
+    expect(await screen.findByText("1. Chatbot ou Painel")).toBeInTheDocument();
+    expect(screen.getByText("2. PDF ou XML lido")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("tab", { name: "Landing Page & UI" }));
+    expect(
+      screen.getByRole("heading", { name: "Orion Vision — EPI Connect" }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("heading", { name: "CPD Core" }),
     ).not.toBeInTheDocument();
 
+    await user.click(screen.getByRole("tab", { name: "Sistema em Produção" }));
     await user.click(
       screen.getByRole("button", { name: /ver detalhes técnicos/i }),
     );
-    expect(screen.getByText("pdfplumber")).toBeInTheDocument();
+    expect(screen.getByText("XML (NF-e)")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: /código no github/i }),
     ).toHaveAttribute("href", "https://github.com/isarloiola/autodocs_ultimate");

@@ -5,29 +5,26 @@ export const projects: ProjectItem[] = [
     slug: "autodocs-ultimate",
     title: "AutoDocs Ultimate — Sistema de Entregas Técnicas",
     subtitle:
-      "Plataforma completa de agendamento, gestão de entregas de veículos e automação de documentos",
+      "Plataforma completa de agendamento via chatbot/web, leitura de XML e PDFs, e automação documental",
     featured: true,
     category: "sistemas-corporativos",
     categoryLabel: "Sistema em Produção",
     status: "em-producao",
     statusLabel: "Em uso real",
-    confidential: true,
-    confidentialityNote:
-      "Sistema em uso real em um grupo de concessionárias. Dados internos de filiais, clientes e modelos proprietários de documentos (pasta lojas/) são mantidos privados; a arquitetura e o código-base da plataforma estão abertos no GitHub.",
     summary:
-      "Plataforma web usada na rotina de entregas técnicas em um grupo de concessionárias: organiza agendamentos, lê PDFs automaticamente (DANFE e propostas), gera os documentos prontos da entrega e dispara confirmações por WhatsApp, e-mail e Google Forms.",
+      "Plataforma web usada na rotina de entregas técnicas de veículos: permite agendar pelo painel ou via chatbot, lê automaticamente XMLs de NF-e e PDFs (DANFE e propostas), gera os documentos prontos da entrega e dispara confirmações por WhatsApp, e-mail e Google Forms.",
     plainBenefit:
-      "Reúne em um único sistema o controle das entregas do dia e o preenchimento automático da papelada — evitando digitação manual, erros e retrabalho entre setores.",
+      "Reúne em um único sistema o agendamento das entregas (inclusive por chatbot) e o preenchimento automático da papelada a partir de XML e PDF — sem digitação manual.",
     problem:
-      "A rotina de entregas técnicas envolve controlar horários, chassis, acessórios, pendências financeiras ou de oficina e ainda preencher diversos documentos por veículo — o que, sem automação, consome horas e gera erros manuais.",
+      "A rotina de entregas técnicas envolve controlar horários, chassis, acessórios, pendências e ainda preencher diversos documentos por veículo — o que, sem automação, consome horas e gera erros manuais.",
     objective:
-      "Unificar o acompanhamento das entregas técnicas e a geração automática de documentos em uma plataforma web única, organizada por filial e fácil de usar pela equipe.",
+      "Unificar o agendamento das entregas (via web e chatbot) e a geração automática de documentos em uma plataforma única, organizada por filial e simples para a equipe.",
     solution:
-      "Sistema completo que lê automaticamente PDFs (DANFE e propostas comerciais), preenche modelos Word/Excel/LibreOffice por loja e gera pacotes .zip ou PDFs prontos para impressão, além de integrar envio com Google Forms, WhatsApp, e-mail e chat interno.",
+      "Sistema completo que importa dados direto de arquivos XML de NF-e e PDFs (DANFE e propostas), agenda entregas por chatbot ou painel, preenche modelos Word/Excel/LibreOffice e gera pacotes .zip ou PDFs prontos, integrando Google Forms, WhatsApp e e-mail.",
     features: [
-      "Agendamento e controle completo de entregas (horários, chassis, propostas, acessórios, revisões e pendências)",
-      "Leitura automática de PDFs (DANFE e propostas comerciais) sem digitação manual",
-      "Preenchimento automático de documentos Word, Excel e LibreOffice (.docx, .odt, .ods, .xlsx) com download em .zip ou impressão direta em PDF",
+      "Agendamento de entregas pelo painel web ou via Chatbot guiado",
+      "Leitura automática de arquivos XML (NF-e) e PDFs (DANFE e propostas) sem digitação manual",
+      "Preenchimento automático de documentos Word, Excel e LibreOffice (.docx, .odt, .ods, .xlsx) com download em .zip ou impressão em PDF",
       "Integração automática com Google Forms configurável por filial (envio unitário ou em lote)",
       "Confirmações por WhatsApp e e-mail (SMTP por loja), chat interno e histórico auditável",
       "Gestão multi-loja com perfis de acesso e cadastro flexível de vendedores com migração em 1 clique",
@@ -37,74 +34,78 @@ export const projects: ProjectItem[] = [
       "Flask",
       "Gunicorn",
       "SQLite (WAL)",
+      "XML (NF-e)",
+      "pdfplumber",
+      "Chatbot",
       "Tailwind CSS",
       "Alpine.js",
       "HTMX",
-      "pdfplumber",
       "LibreOffice Headless",
       "Redis",
     ],
     technologyNote:
-      "Plataforma web em Python/Flask com leitura de PDFs (pdfplumber), conversão via LibreOffice Headless, SQLite em modo WAL e suporte opcional a Redis.",
+      "Plataforma web em Python/Flask com leitura de XML (NF-e) e PDFs (pdfplumber), agendamento via chatbot, conversão via LibreOffice Headless, SQLite em modo WAL e suporte opcional a Redis.",
     technicalNotes:
       "Plataforma 100% web stateless e API-First (/api/v1/* com OpenAPI e healthchecks /healthz e /readyz), segurança Zero Trust com revalidação no banco a cada requisição, RBAC em 5 níveis com proteção Anti-IDOR por loja, PBKDF2-SHA256 (260 mil iterações), CSRF, rate limiting e suíte de testes automatizados (unittest).",
     repoUrl: "https://github.com/isarloiola/autodocs_ultimate",
     liveUrl: null,
     apiDocsUrl: null,
     currentState:
-      "Sistema em uso real no ambiente corporativo, com código-base e suíte de testes mantidos no GitHub (sem dados internos de clientes ou filiais).",
+      "Sistema em uso real no ambiente corporativo, com código-base e suíte de testes mantidos no GitHub.",
     screenshot: {
       src: null,
       alt: "Esquema visual do fluxo completo do AutoDocs Ultimate — Sistema de Entregas Técnicas",
       caption:
-        "Visão ilustrativa do fluxo completo: entrada de agendamentos e PDFs, geração automática de documentos e confirmações — telas internas privadas omitidas por confidencialidade.",
+        "Visão ilustrativa do fluxo completo (Chatbot/Web + XML/PDF + Geração de Documentos) — por boas práticas de proteção de dados (LGPD), exemplos operacionais são apresentados de forma ilustrativa.",
       isConceptualFallback: true,
       schematicVariant: "autodocs",
     },
     demo: {
       url: "https://github.com/isarloiola/autodocs_ultimate",
       label: "Ver código no GitHub",
-      note: "Código-base e documentação técnica públicos no GitHub (sem dados internos de clientes ou filiais). Também posso apresentar o funcionamento em conversa.",
+      note: "Código-base e documentação técnica públicos no GitHub. Também posso apresentar o funcionamento em conversa.",
     },
   },
   {
     slug: "hokage22b",
     title: "Hokage22B",
-    subtitle: "Plataforma digital de conhecimento, e-books, perfis verificados e API aberta",
+    subtitle: "Plataforma digital de conhecimento, Passaporte verificado, Bot no Telegram e API aberta",
     category: "ecossistema-digital",
     categoryLabel: "Plataforma Digital",
     status: "em-producao",
     statusLabel: "No ar",
     summary:
-      "Projeto digital criado do zero reunindo publicações práticas sobre Inteligência Artificial e Web3, página de perfil verificado (Passaporte) e ferramentas abertas para outros desenvolvedores.",
+      "Projeto digital criado do zero reunindo publicações práticas sobre Inteligência Artificial e Web3, página de perfil verificado (Passaporte), Bot no Telegram com Supabase Edge Functions e uma API aberta gratuita.",
     plainBenefit:
-      "Reúne conteúdos educativos, vitrine digital e uma infraestrutura aberta que já funciona no ar com custo zero de servidor.",
+      "Reúne conteúdos educativos, automação via Bot do Telegram e uma infraestrutura aberta que já roda ao vivo com custo zero de servidor.",
     problem:
       "Muitas pessoas têm dificuldade para entender na prática temas novos como Inteligência Artificial e Web3/Pi Network sem cair em conteúdos confusos ou inseguros.",
     objective:
-      "Criar um portal claro com materiais educativos acessíveis, perfil digital verificável e ferramentas prontas para quem quer integrar recursos sem precisar montar um servidor do zero.",
+      "Criar um portal claro com materiais educativos acessíveis, perfil digital verificável, bot no Telegram e ferramentas prontas para integrar recursos sem precisar manter servidor dedicado.",
     solution:
-      "Portal publicado online com sistema de Passaporte do Pioneiro, catálogo de materiais (como o guia IA na Prática) e área /construir com API pública e componentes prontos.",
+      "Portal publicado online com sistema de Passaporte do Pioneiro, catálogo de materiais (como o guia IA na Prática), Bot do Telegram rodando em Edge Functions e área /construir com API pública e Widget v2.",
     features: [
       "Página de Passaporte digital com perfil, redes e materiais públicos",
+      "Bot do Telegram integrado com Supabase Edge Functions",
       "Publicações e guias práticos sobre IA e ecossistema Pi Network",
-      "Validador de segurança para endereços digitais e cotação em tempo real",
-      "Área /construir permitindo integrar o Passaporte em outros sites",
+      "API aberta (/construir) com validador POST Anti-Golpe, conversor e Widget v2",
     ],
     confirmedTechnologies: [
       "JavaScript",
       "HTML5",
       "CSS3",
       "Supabase",
+      "Edge Functions",
+      "Telegram Bot",
       "GitHub Pages",
       "REST API",
       "Web3",
       "Pi Network",
     ],
     technologyNote:
-      "Opera em produção com GitHub Pages + Supabase Edge Functions, oferecendo API aberta (CORS *) e mini-SDK leve.",
+      "Opera em produção com GitHub Pages + Supabase Edge Functions (incluindo Bot do Telegram, API v2 aberta, Widget v2 e SDK ESM/TypeScript).",
     technicalNotes:
-      "Arquitetura de custo zero (GitHub Pages + Supabase Edge Functions), API pública com cache de borda em /construir, SDK de ~3KB sem dependências e Starter Kit open source.",
+      "Arquitetura de custo zero (GitHub Pages + Supabase Edge Functions), Bot do Telegram em Edge Function, API pública com ETag e cache em borda (/construir), SDK ESM + .d.ts e Starter Kit open source.",
     repoUrl: "https://github.com/isarloiola/hokage22b",
     liveUrl: "https://hokage22b.com",
     apiDocsUrl: "https://hokage22b.com/construir",
@@ -114,7 +115,7 @@ export const projects: ProjectItem[] = [
       src: null,
       alt: "Esquema visual da plataforma Hokage22B",
       caption:
-        "Estrutura da plataforma conectando conteúdos educativos, Passaporte digital e API aberta em hokage22b.com/construir.",
+        "Estrutura da plataforma conectando conteúdos educativos, Passaporte digital, Bot no Telegram e API aberta em hokage22b.com/construir.",
       isConceptualFallback: true,
       schematicVariant: "hokage",
     },
@@ -170,6 +171,55 @@ export const projects: ProjectItem[] = [
       url: "https://github.com/isarloiola/cpd_core",
       label: "Ver código no GitHub",
       note: "Projeto aberto no GitHub com instruções para rodar localmente em segundos.",
+    },
+  },
+  {
+    slug: "orion-vision",
+    title: "Orion Vision — EPI Connect",
+    subtitle:
+      "Landing page conceitual de produto para tecnologia vestível e segurança industrial",
+    category: "landing-page",
+    categoryLabel: "Landing Page & UI",
+    status: "em-evolucao",
+    statusLabel: "Conceito Front-end",
+    summary:
+      "Landing page comercial criada como estudo conceitual para apresentar um capacete inteligente de segurança industrial com sensores e telemetria — demonstrando design de interface, narrativa de produto e layout responsivo.",
+    plainBenefit:
+      "Demonstra na prática a criação de páginas comerciais de alto impacto visual para apresentar produtos e serviços com clareza.",
+    problem:
+      "Produtos técnicos ou inovadores precisam ser explicados de forma visual e convincente em poucos segundos para despertar interesse comercial.",
+    objective:
+      "Criar uma página de apresentação de alto impacto visual que traduza recursos complexos de hardware/IoT em benefícios fáceis de entender.",
+    solution:
+      "Landing page estruturada em blocos narrativos (visão, hardware, sensores, setores e planos), combinando tipografia de contraste, estética tecnológica escura e navegação responsiva.",
+    features: [
+      "Narrativa visual estruturada por seções de produto e benefícios",
+      "Layout escuro de alto contraste voltado à apresentação comercial",
+      "Seções dedicadas a sensores, especificações técnicas e setores de aplicação",
+      "Estrutura responsiva em HTML semântico e Tailwind CSS",
+    ],
+    confirmedTechnologies: ["HTML5", "Tailwind CSS", "CSS3", "JavaScript"],
+    technologyNote:
+      "Desenvolvido em HTML5, Tailwind CSS e JavaScript puro para carregamento leve em hospedagem estática.",
+    technicalNotes:
+      "Projeto conceitual de front-end e apresentação comercial focado em storytelling visual de produto, em evolução para atualização estética ao padrão atual.",
+    repoUrl: "https://github.com/isarloiola/cyber-hat",
+    liveUrl: null,
+    apiDocsUrl: null,
+    currentState:
+      "Conceito front-end publicado no GitHub com previsão de refinamento visual para portfólio comercial.",
+    screenshot: {
+      src: null,
+      alt: "Esquema visual da estrutura da landing page Orion Vision — EPI Connect",
+      caption:
+        "Estrutura conceitual da landing page de apresentação comercial de produto.",
+      isConceptualFallback: true,
+      schematicVariant: "orion",
+    },
+    demo: {
+      url: "https://github.com/isarloiola/cyber-hat",
+      label: "Ver código no GitHub",
+      note: "Código-fonte do estudo conceitual disponível publicamente no GitHub.",
     },
   },
 ];

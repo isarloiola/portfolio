@@ -39,11 +39,11 @@ export const timelineEntries: TimelineEntry[] = [
     title: "AutoDocs Ultimate — Sistema de Entregas Técnicas",
     context: "Grupo de concessionárias · Plataforma completa em operação",
     summary:
-      "Plataforma completa desenvolvida para a rotina de entregas técnicas de veículos: agendamento, leitura automática de PDFs, geração de documentos por filial e confirmações multicanal.",
+      "Plataforma completa desenvolvida para a rotina de entregas técnicas de veículos: agendamento via painel web ou chatbot, leitura automática de PDFs e XMLs de NF-e, geração de documentos e confirmações multicanal.",
     highlights: [
-      "Utilizado por usuários reais no fluxo diário das entregas",
-      "Automação completa de documentos (.docx, .odt, .xlsx e .pdf) e Google Forms",
-      "Arquitetura multi-loja com segurança de acesso e proteção de dados internos",
+      "Agendamento pelo painel web e via Chatbot guiado",
+      "Leitura automática de XML (NF-e) e PDFs com geração de pacotes .docx/.xlsx/.pdf",
+      "Integração multi-loja com Google Forms, WhatsApp e e-mail",
     ],
   },
   {
@@ -51,14 +51,14 @@ export const timelineEntries: TimelineEntry[] = [
     kind: "projetos",
     kindLabel: "Criações próprias",
     periodLabel: "Construção contínua",
-    title: "Hokage22B e CPD Core",
-    context: "Plataforma digital no ar e ferramentas internas em código aberto",
+    title: "Hokage22B, CPD Core e Estudos Front-end",
+    context: "Plataforma digital, bot no Telegram, painel interno e landing pages",
     summary:
-      "Projetos autorais que combinam uma plataforma digital própria publicada online (com guias de IA e API aberta) e um painel corporativo leve para equipes de TI.",
+      "Projetos autorais que combinam plataforma digital publicada online (com guias de IA, Bot do Telegram via Edge Functions e API aberta), painel corporativo leve e estudos de interface comercial.",
     highlights: [
-      "Hokage22B: portal publicado, e-books práticos e API aberta (/construir)",
+      "Hokage22B: portal no ar, Bot do Telegram (Edge Functions) e API v2 (/construir)",
       "CPD Core: painel leve para equipes com status de sistemas, CEP/CNPJ e avisos",
-      "Soluções mantidas com documentação clara e foco em utilidade real",
+      "Orion Vision: conceito de landing page comercial com narrativa visual de produto",
     ],
   },
 ];

@@ -18,12 +18,13 @@ describe("terminal-engine", () => {
     expect(joined).toContain("Python");
   });
 
-  it("lists the three unified real projects", () => {
+  it("lists the four published projects", () => {
     const result = executeTerminalCommand("projects");
     const joined = result.output.map((l) => l.text).join("\n");
     expect(joined).toContain("autodocs-ultimate");
     expect(joined).toContain("hokage22b");
     expect(joined).toContain("cpd-core");
+    expect(joined).toContain("orion-vision");
     expect(joined).not.toContain("entregas-tecnicas");
     expect(joined).not.toContain("marcenaria-pro");
   });

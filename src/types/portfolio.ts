@@ -6,12 +6,14 @@ export type ProjectStatus =
 export type ProjectCategory =
   | "sistemas-corporativos"
   | "ecossistema-digital"
-  | "ferramentas-internas";
+  | "ferramentas-internas"
+  | "landing-page";
 
 export type SchematicVariant =
   | "autodocs"
   | "hokage"
-  | "cpd";
+  | "cpd"
+  | "orion";
 
 export interface ProjectScreenshot {
   src: string | null;

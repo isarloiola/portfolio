@@ -17,14 +17,14 @@ export const serviceOfferings: ServiceOffering[] = [
   },
   {
     id: "automacao-processos",
-    title: "Automação de tarefas e documentos",
+    title: "Automação de documentos, tarefas e bots",
     scopeStatus: "Sob avaliação",
     summary:
-      "Reduza erros e horas perdidas com digitação: automatize leitura de PDFs, preenchimento de documentos e conferências repetitivas.",
+      "Reduza erros e horas perdidas com digitação: automatize leitura de PDFs e XMLs de NF-e, preenchimento de documentos, bots para Telegram e fluxos de agendamento interno.",
     deliverables: [
-      "Mapeamento das tarefas que mais tomam tempo hoje",
-      "Geração automática de arquivos e relatórios padronizados",
-      "Mais velocidade com menos chance de erro humano",
+      "Leitura automática de PDFs e XMLs com geração de documentos",
+      "Bots para Telegram (Edge Functions) e fluxos guiados de agendamento",
+      "Mais velocidade com menos erro manual e escopo transparente",
     ],
     subjectKey: "automacao-processos",
     iconName: "workflow",

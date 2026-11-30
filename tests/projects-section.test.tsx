@@ -48,6 +48,15 @@ describe("ProjectsSection", () => {
       screen.getByRole("heading", { name: "Orion Vision — EPI Connect" }),
     ).toBeInTheDocument();
     expect(
+      screen.getByRole("link", { name: /acessar site/i }),
+    ).toHaveAttribute("href", "https://isarloiola.github.io/cyber-hat");
+    await user.click(
+      screen.getByRole("button", { name: /ver detalhes técnicos/i }),
+    );
+    expect(
+      screen.getByRole("link", { name: /código no github/i }),
+    ).toHaveAttribute("href", "https://github.com/isarloiola/cyber-hat");
+    expect(
       screen.queryByRole("heading", { name: "CPD Core" }),
     ).not.toBeInTheDocument();
 

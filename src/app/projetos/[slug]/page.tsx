@@ -238,6 +238,17 @@ export default async function ProjectDetailPage({
                       <span>Repositório</span>
                     </a>
                   ) : null}
+                  {project.liveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 font-mono text-xs text-accent hover:underline"
+                    >
+                      <span>Acessar site</span>
+                      <ExternalLink className="h-3 w-3" aria-hidden="true" />
+                    </a>
+                  ) : null}
                   {project.apiDocsUrl ? (
                     <a
                       href={project.apiDocsUrl}

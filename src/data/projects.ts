@@ -204,10 +204,10 @@ export const projects: ProjectItem[] = [
     technicalNotes:
       "Projeto conceitual de front-end e apresentação comercial focado em storytelling visual de produto, em evolução para atualização estética ao padrão atual.",
     repoUrl: "https://github.com/isarloiola/cyber-hat",
-    liveUrl: null,
+    liveUrl: "https://isarloiola.github.io/cyber-hat",
     apiDocsUrl: null,
     currentState:
-      "Conceito front-end publicado no GitHub com previsão de refinamento visual para portfólio comercial.",
+      "Landing page publicada no GitHub Pages e código-fonte aberto no GitHub, em evolução visual e interativa para padrão comercial de alta conversão.",
     screenshot: {
       src: null,
       alt: "Esquema visual da estrutura da landing page Orion Vision — EPI Connect",
@@ -217,9 +217,9 @@ export const projects: ProjectItem[] = [
       schematicVariant: "orion",
     },
     demo: {
-      url: "https://github.com/isarloiola/cyber-hat",
-      label: "Ver código no GitHub",
-      note: "Código-fonte do estudo conceitual disponível publicamente no GitHub.",
+      url: "https://isarloiola.github.io/cyber-hat",
+      label: "Acessar página online",
+      note: "Landing page publicada no GitHub Pages — código-fonte disponível publicamente no GitHub.",
     },
   },
 ];

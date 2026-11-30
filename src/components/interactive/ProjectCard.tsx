@@ -210,7 +210,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
                     {project.technicalNotes || project.technologyNote}
                   </p>
 
-                  {project.repoUrl || project.liveUrl || project.apiDocsUrl ? (
+                  {project.repoUrl || project.apiDocsUrl ? (
                     <div className="flex flex-wrap gap-3 pt-1">
                       {project.repoUrl ? (
                         <a
@@ -221,17 +221,6 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
                         >
                           <GitHubIcon className="h-3.5 w-3.5" />
                           <span>Código no GitHub</span>
-                        </a>
-                      ) : null}
-                      {project.liveUrl ? (
-                        <a
-                          href={project.liveUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="inline-flex items-center gap-1 font-mono text-[11px] text-accent hover:underline"
-                        >
-                          <span>Acessar site</span>
-                          <ExternalLink className="h-3 w-3" aria-hidden="true" />
                         </a>
                       ) : null}
                       {project.apiDocsUrl ? (
@@ -286,16 +275,30 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
               </button>
             </div>
 
-            <Link
-              href={`/projetos/${project.slug}/`}
-              className="group/btn inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:text-accent"
-            >
-              <span>Ver projeto</span>
-              <ArrowUpRight
-                className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </Link>
+            <div className="flex flex-wrap items-center gap-2">
+              {project.liveUrl ? (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-xs font-semibold text-accent-foreground transition-opacity hover:opacity-90"
+                >
+                  <span>Acessar site</span>
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
+              ) : null}
+
+              <Link
+                href={`/projetos/${project.slug}/`}
+                className="group/btn inline-flex items-center gap-1.5 rounded-lg border border-border bg-surface-elevated px-3.5 py-2 text-xs font-medium text-foreground transition-colors hover:border-accent/60 hover:text-accent"
+              >
+                <span>Ver projeto</span>
+                <ArrowUpRight
+                  className="h-3.5 w-3.5 transition-transform duration-150 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5"
+                  aria-hidden="true"
+                />
+              </Link>
+            </div>
           </div>
         </div>
       </article>
